@@ -49,6 +49,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$onboarding$en onboarding = Translations$onboarding$en._(_root);
 	late final Translations$auth$en auth = Translations$auth$en._(_root);
 	late final Translations$crm$en crm = Translations$crm$en._(_root);
+	late final Translations$hr$en hr = Translations$hr$en._(_root);
 }
 
 // Path: app
@@ -311,6 +312,24 @@ class Translations$crm$en {
 	late final Translations$crm$crmOpportunities$en crmOpportunities = Translations$crm$crmOpportunities$en._(_root);
 	late final Translations$crm$crmInteractions$en crmInteractions = Translations$crm$crmInteractions$en._(_root);
 	late final Translations$crm$crmNotes$en crmNotes = Translations$crm$crmNotes$en._(_root);
+}
+
+// Path: hr
+class Translations$hr$en {
+	Translations$hr$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'HR'
+	String get title => 'HR';
+
+	late final Translations$hr$common$en common = Translations$hr$common$en._(_root);
+	late final Translations$hr$hub$en hub = Translations$hr$hub$en._(_root);
+	late final Translations$hr$employees$en employees = Translations$hr$employees$en._(_root);
+	late final Translations$hr$skillCategories$en skillCategories = Translations$hr$skillCategories$en._(_root);
+	late final Translations$hr$skills$en skills = Translations$hr$skills$en._(_root);
 }
 
 // Path: app.homePlaceholder
@@ -949,6 +968,200 @@ class Translations$crm$crmNotes$en {
 	late final Translations$crm$crmNotes$relative$en relative = Translations$crm$crmNotes$relative$en._(_root);
 }
 
+// Path: hr.common
+class Translations$hr$common$en {
+	Translations$hr$common$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Clear search'
+	String get searchClear => 'Clear search';
+
+	/// en: 'Filters'
+	String get filtersButton => 'Filters';
+
+	/// en: 'Filters, {count} active'
+	String filtersActive({required Object count}) => 'Filters, ${count} active';
+
+	/// en: 'Clear all'
+	String get clearAll => 'Clear all';
+
+	/// en: 'Remove filter'
+	String get removeFilter => 'Remove filter';
+
+	/// en: 'Show results'
+	String get applyFilters => 'Show results';
+
+	/// en: 'Reset'
+	String get resetFilters => 'Reset';
+
+	/// en: 'Retry'
+	String get retry => 'Retry';
+
+	/// en: 'Loading'
+	String get loading => 'Loading';
+
+	/// en: 'Clear filters'
+	String get clearFilters => 'Clear filters';
+
+	/// en: 'No matches'
+	String get filteredEmptyTitle => 'No matches';
+
+	/// en: 'Nothing fits your search or filters. Try removing one of them.'
+	String get filteredEmptyMessage => 'Nothing fits your search or filters. Try removing one of them.';
+
+	/// en: 'Clear date'
+	String get clearDate => 'Clear date';
+
+	/// en: 'Copied to clipboard'
+	String get copied => 'Copied to clipboard';
+
+	/// en: 'Show'
+	String get show => 'Show';
+
+	/// en: 'Hide'
+	String get hide => 'Hide';
+
+	/// en: 'Not provided'
+	String get notProvided => 'Not provided';
+
+	/// en: 'Unknown'
+	String get unknown => 'Unknown';
+
+	/// en: 'Not found'
+	String get notFound => 'Not found';
+
+	/// en: 'This link isn't valid.'
+	String get invalidId => 'This link isn\'t valid.';
+
+	/// en: 'Back'
+	String get back => 'Back';
+}
+
+// Path: hr.hub
+class Translations$hr$hub$en {
+	Translations$hr$hub$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Human resources'
+	String get title => 'Human resources';
+
+	/// en: 'People, skills and records in one place'
+	String get subtitle => 'People, skills and records in one place';
+
+	late final Translations$hr$hub$employees$en employees = Translations$hr$hub$employees$en._(_root);
+	late final Translations$hr$hub$skillCategories$en skillCategories = Translations$hr$hub$skillCategories$en._(_root);
+	late final Translations$hr$hub$skills$en skills = Translations$hr$hub$skills$en._(_root);
+}
+
+// Path: hr.employees
+class Translations$hr$employees$en {
+	Translations$hr$employees$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Employees'
+	String get title => 'Employees';
+
+	/// en: 'Search by {field}'
+	String searchLabel({required Object field}) => 'Search by ${field}';
+
+	/// en: 'Search by'
+	String get searchBy => 'Search by';
+
+	late final Translations$hr$employees$searchFields$en searchFields = Translations$hr$employees$searchFields$en._(_root);
+
+	/// en: '(one) {1 employee} (other) {{n} employees}'
+	String summary({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '1 employee',
+		other: '${n} employees',
+	);
+
+	/// en: 'No employees yet'
+	String get emptyTitle => 'No employees yet';
+
+	/// en: 'Employees you add will show up here.'
+	String get emptyMessage => 'Employees you add will show up here.';
+
+	late final Translations$hr$employees$filter$en filter = Translations$hr$employees$filter$en._(_root);
+	late final Translations$hr$employees$gender$en gender = Translations$hr$employees$gender$en._(_root);
+	late final Translations$hr$employees$status$en status = Translations$hr$employees$status$en._(_root);
+	late final Translations$hr$employees$type$en type = Translations$hr$employees$type$en._(_root);
+	late final Translations$hr$employees$chips$en chips = Translations$hr$employees$chips$en._(_root);
+	late final Translations$hr$employees$details$en details = Translations$hr$employees$details$en._(_root);
+}
+
+// Path: hr.skillCategories
+class Translations$hr$skillCategories$en {
+	Translations$hr$skillCategories$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Skill categories'
+	String get title => 'Skill categories';
+
+	/// en: 'Search by name'
+	String get searchLabel => 'Search by name';
+
+	/// en: '(one) {1 category} (other) {{n} categories}'
+	String summary({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '1 category',
+		other: '${n} categories',
+	);
+
+	/// en: 'No skill categories'
+	String get emptyTitle => 'No skill categories';
+
+	/// en: 'Categories you add will show up here.'
+	String get emptyMessage => 'Categories you add will show up here.';
+
+	/// en: 'No description'
+	String get noDescription => 'No description';
+
+	late final Translations$hr$skillCategories$chips$en chips = Translations$hr$skillCategories$chips$en._(_root);
+
+	/// en: 'View skills in {name}'
+	String viewSkills({required Object name}) => 'View skills in ${name}';
+}
+
+// Path: hr.skills
+class Translations$hr$skills$en {
+	Translations$hr$skills$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Skills'
+	String get title => 'Skills';
+
+	/// en: 'Search by name'
+	String get searchLabel => 'Search by name';
+
+	/// en: '(one) {1 skill} (other) {{n} skills}'
+	String summary({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '1 skill',
+		other: '${n} skills',
+	);
+
+	/// en: 'No skills yet'
+	String get emptyTitle => 'No skills yet';
+
+	/// en: 'Skills you add will show up here.'
+	String get emptyMessage => 'Skills you add will show up here.';
+
+	late final Translations$hr$skills$chips$en chips = Translations$hr$skills$chips$en._(_root);
+}
+
 // Path: auth.login.a11y
 class Translations$auth$login$a11y$en {
 	Translations$auth$login$a11y$en._(this._root);
@@ -1513,6 +1726,273 @@ class Translations$crm$crmNotes$relative$en {
 	String daysAgo({required Object n}) => '${n} days ago';
 }
 
+// Path: hr.hub.employees
+class Translations$hr$hub$employees$en {
+	Translations$hr$hub$employees$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Employees'
+	String get title => 'Employees';
+
+	/// en: 'Directory, roles and employment details'
+	String get description => 'Directory, roles and employment details';
+}
+
+// Path: hr.hub.skillCategories
+class Translations$hr$hub$skillCategories$en {
+	Translations$hr$hub$skillCategories$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Skill categories'
+	String get title => 'Skill categories';
+
+	/// en: 'How your team's skills are grouped'
+	String get description => 'How your team\'s skills are grouped';
+}
+
+// Path: hr.hub.skills
+class Translations$hr$hub$skills$en {
+	Translations$hr$hub$skills$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Skills'
+	String get title => 'Skills';
+
+	/// en: 'Every skill tracked across the company'
+	String get description => 'Every skill tracked across the company';
+}
+
+// Path: hr.employees.searchFields
+class Translations$hr$employees$searchFields$en {
+	Translations$hr$employees$searchFields$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'First name'
+	String get firstName => 'First name';
+
+	/// en: 'Last name'
+	String get lastName => 'Last name';
+
+	/// en: 'Employee code'
+	String get employeeCode => 'Employee code';
+
+	/// en: 'Work email'
+	String get workEmail => 'Work email';
+
+	/// en: 'Phone'
+	String get phone => 'Phone';
+
+	/// en: 'National ID'
+	String get nationalId => 'National ID';
+}
+
+// Path: hr.employees.filter
+class Translations$hr$employees$filter$en {
+	Translations$hr$employees$filter$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Filter employees'
+	String get title => 'Filter employees';
+
+	/// en: 'Gender'
+	String get gender => 'Gender';
+
+	/// en: 'Status'
+	String get status => 'Status';
+
+	/// en: 'Employment type'
+	String get type => 'Employment type';
+
+	/// en: 'Hire date'
+	String get hireDate => 'Hire date';
+}
+
+// Path: hr.employees.gender
+class Translations$hr$employees$gender$en {
+	Translations$hr$employees$gender$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Male'
+	String get male => 'Male';
+
+	/// en: 'Female'
+	String get female => 'Female';
+
+	/// en: 'Not specified'
+	String get unknown => 'Not specified';
+}
+
+// Path: hr.employees.status
+class Translations$hr$employees$status$en {
+	Translations$hr$employees$status$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Active'
+	String get active => 'Active';
+
+	/// en: 'On leave'
+	String get onLeave => 'On leave';
+
+	/// en: 'Suspended'
+	String get suspended => 'Suspended';
+
+	/// en: 'Terminated'
+	String get terminated => 'Terminated';
+
+	/// en: 'On probation'
+	String get probation => 'On probation';
+
+	/// en: 'Unknown'
+	String get unknown => 'Unknown';
+}
+
+// Path: hr.employees.type
+class Translations$hr$employees$type$en {
+	Translations$hr$employees$type$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Full time'
+	String get fullTime => 'Full time';
+
+	/// en: 'Part time'
+	String get partTime => 'Part time';
+
+	/// en: 'Contract'
+	String get contract => 'Contract';
+
+	/// en: 'Intern'
+	String get intern => 'Intern';
+
+	/// en: 'Unknown'
+	String get unknown => 'Unknown';
+}
+
+// Path: hr.employees.chips
+class Translations$hr$employees$chips$en {
+	Translations$hr$employees$chips$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: '{field}: {value}'
+	String search({required Object field, required Object value}) => '${field}: ${value}';
+
+	/// en: 'Gender: {value}'
+	String gender({required Object value}) => 'Gender: ${value}';
+
+	/// en: 'Status: {value}'
+	String status({required Object value}) => 'Status: ${value}';
+
+	/// en: 'Type: {value}'
+	String type({required Object value}) => 'Type: ${value}';
+
+	/// en: 'Hired {date}'
+	String hireDate({required Object date}) => 'Hired ${date}';
+}
+
+// Path: hr.employees.details
+class Translations$hr$employees$details$en {
+	Translations$hr$employees$details$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Employee'
+	String get title => 'Employee';
+
+	/// en: 'Loading employee'
+	String get loadingLabel => 'Loading employee';
+
+	/// en: 'Contact'
+	String get sectionContact => 'Contact';
+
+	/// en: 'Employment'
+	String get sectionEmployment => 'Employment';
+
+	/// en: 'Personal'
+	String get sectionPersonal => 'Personal';
+
+	/// en: 'Work email'
+	String get workEmail => 'Work email';
+
+	/// en: 'Phone'
+	String get phone => 'Phone';
+
+	/// en: 'Employee code'
+	String get employeeCode => 'Employee code';
+
+	/// en: 'Role'
+	String get role => 'Role';
+
+	/// en: 'Status'
+	String get status => 'Status';
+
+	/// en: 'Employment type'
+	String get type => 'Employment type';
+
+	/// en: 'Hire date'
+	String get hireDate => 'Hire date';
+
+	/// en: 'Gender'
+	String get gender => 'Gender';
+
+	/// en: 'National ID'
+	String get nationalId => 'National ID';
+}
+
+// Path: hr.skillCategories.chips
+class Translations$hr$skillCategories$chips$en {
+	Translations$hr$skillCategories$chips$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Name: {value}'
+	String name({required Object value}) => 'Name: ${value}';
+}
+
+// Path: hr.skills.chips
+class Translations$hr$skills$chips$en {
+	Translations$hr$skills$chips$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Name: {value}'
+	String name({required Object value}) => 'Name: ${value}';
+
+	/// en: 'Category: {name}'
+	String category({required Object name}) => 'Category: ${name}';
+}
+
 // Path: crm.crmOpportunities.detail.tabs
 class Translations$crm$crmOpportunities$detail$tabs$en {
 	Translations$crm$crmOpportunities$detail$tabs$en._(this._root);
@@ -1960,6 +2440,101 @@ extension on Translations {
 			'crm.crmNotes.relative.hoursAgo' => ({required Object n}) => '${n} hours ago',
 			'crm.crmNotes.relative.dayAgo' => '1 day ago',
 			'crm.crmNotes.relative.daysAgo' => ({required Object n}) => '${n} days ago',
+			'hr.title' => 'HR',
+			'hr.common.searchClear' => 'Clear search',
+			'hr.common.filtersButton' => 'Filters',
+			'hr.common.filtersActive' => ({required Object count}) => 'Filters, ${count} active',
+			'hr.common.clearAll' => 'Clear all',
+			'hr.common.removeFilter' => 'Remove filter',
+			'hr.common.applyFilters' => 'Show results',
+			'hr.common.resetFilters' => 'Reset',
+			'hr.common.retry' => 'Retry',
+			'hr.common.loading' => 'Loading',
+			'hr.common.clearFilters' => 'Clear filters',
+			'hr.common.filteredEmptyTitle' => 'No matches',
+			'hr.common.filteredEmptyMessage' => 'Nothing fits your search or filters. Try removing one of them.',
+			'hr.common.clearDate' => 'Clear date',
+			'hr.common.copied' => 'Copied to clipboard',
+			'hr.common.show' => 'Show',
+			'hr.common.hide' => 'Hide',
+			'hr.common.notProvided' => 'Not provided',
+			'hr.common.unknown' => 'Unknown',
+			'hr.common.notFound' => 'Not found',
+			'hr.common.invalidId' => 'This link isn\'t valid.',
+			'hr.common.back' => 'Back',
+			'hr.hub.title' => 'Human resources',
+			'hr.hub.subtitle' => 'People, skills and records in one place',
+			'hr.hub.employees.title' => 'Employees',
+			'hr.hub.employees.description' => 'Directory, roles and employment details',
+			'hr.hub.skillCategories.title' => 'Skill categories',
+			'hr.hub.skillCategories.description' => 'How your team\'s skills are grouped',
+			'hr.hub.skills.title' => 'Skills',
+			'hr.hub.skills.description' => 'Every skill tracked across the company',
+			'hr.employees.title' => 'Employees',
+			'hr.employees.searchLabel' => ({required Object field}) => 'Search by ${field}',
+			'hr.employees.searchBy' => 'Search by',
+			'hr.employees.searchFields.firstName' => 'First name',
+			'hr.employees.searchFields.lastName' => 'Last name',
+			'hr.employees.searchFields.employeeCode' => 'Employee code',
+			'hr.employees.searchFields.workEmail' => 'Work email',
+			'hr.employees.searchFields.phone' => 'Phone',
+			'hr.employees.searchFields.nationalId' => 'National ID',
+			'hr.employees.summary' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '1 employee', other: '${n} employees', ), 
+			'hr.employees.emptyTitle' => 'No employees yet',
+			'hr.employees.emptyMessage' => 'Employees you add will show up here.',
+			'hr.employees.filter.title' => 'Filter employees',
+			'hr.employees.filter.gender' => 'Gender',
+			'hr.employees.filter.status' => 'Status',
+			'hr.employees.filter.type' => 'Employment type',
+			'hr.employees.filter.hireDate' => 'Hire date',
+			'hr.employees.gender.male' => 'Male',
+			'hr.employees.gender.female' => 'Female',
+			'hr.employees.gender.unknown' => 'Not specified',
+			'hr.employees.status.active' => 'Active',
+			'hr.employees.status.onLeave' => 'On leave',
+			'hr.employees.status.suspended' => 'Suspended',
+			'hr.employees.status.terminated' => 'Terminated',
+			'hr.employees.status.probation' => 'On probation',
+			'hr.employees.status.unknown' => 'Unknown',
+			'hr.employees.type.fullTime' => 'Full time',
+			'hr.employees.type.partTime' => 'Part time',
+			'hr.employees.type.contract' => 'Contract',
+			'hr.employees.type.intern' => 'Intern',
+			'hr.employees.type.unknown' => 'Unknown',
+			'hr.employees.chips.search' => ({required Object field, required Object value}) => '${field}: ${value}',
+			'hr.employees.chips.gender' => ({required Object value}) => 'Gender: ${value}',
+			'hr.employees.chips.status' => ({required Object value}) => 'Status: ${value}',
+			'hr.employees.chips.type' => ({required Object value}) => 'Type: ${value}',
+			'hr.employees.chips.hireDate' => ({required Object date}) => 'Hired ${date}',
+			'hr.employees.details.title' => 'Employee',
+			'hr.employees.details.loadingLabel' => 'Loading employee',
+			'hr.employees.details.sectionContact' => 'Contact',
+			'hr.employees.details.sectionEmployment' => 'Employment',
+			'hr.employees.details.sectionPersonal' => 'Personal',
+			'hr.employees.details.workEmail' => 'Work email',
+			'hr.employees.details.phone' => 'Phone',
+			'hr.employees.details.employeeCode' => 'Employee code',
+			'hr.employees.details.role' => 'Role',
+			'hr.employees.details.status' => 'Status',
+			'hr.employees.details.type' => 'Employment type',
+			'hr.employees.details.hireDate' => 'Hire date',
+			'hr.employees.details.gender' => 'Gender',
+			'hr.employees.details.nationalId' => 'National ID',
+			'hr.skillCategories.title' => 'Skill categories',
+			'hr.skillCategories.searchLabel' => 'Search by name',
+			'hr.skillCategories.summary' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '1 category', other: '${n} categories', ), 
+			'hr.skillCategories.emptyTitle' => 'No skill categories',
+			'hr.skillCategories.emptyMessage' => 'Categories you add will show up here.',
+			'hr.skillCategories.noDescription' => 'No description',
+			'hr.skillCategories.chips.name' => ({required Object value}) => 'Name: ${value}',
+			'hr.skillCategories.viewSkills' => ({required Object name}) => 'View skills in ${name}',
+			'hr.skills.title' => 'Skills',
+			'hr.skills.searchLabel' => 'Search by name',
+			'hr.skills.summary' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '1 skill', other: '${n} skills', ), 
+			'hr.skills.emptyTitle' => 'No skills yet',
+			'hr.skills.emptyMessage' => 'Skills you add will show up here.',
+			'hr.skills.chips.name' => ({required Object value}) => 'Name: ${value}',
+			'hr.skills.chips.category' => ({required Object name}) => 'Category: ${name}',
 			_ => null,
 		};
 	}

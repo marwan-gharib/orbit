@@ -4,6 +4,14 @@ import 'package:orbit/core/di/auth_injection.dart';
 import 'package:orbit/core/di/core_module.dart';
 import 'package:orbit/core/di/customer_notes_injection.dart';
 import 'package:orbit/core/di/dashboard_injection.dart';
+import 'package:orbit/core/di/hr_attendance_injection.dart';
+import 'package:orbit/core/di/hr_employee_documents_injection.dart';
+import 'package:orbit/core/di/hr_employee_history_injection.dart';
+import 'package:orbit/core/di/hr_employee_skills_injection.dart';
+import 'package:orbit/core/di/hr_employees_injection.dart';
+import 'package:orbit/core/di/hr_employment_contracts_injection.dart';
+import 'package:orbit/core/di/hr_skill_categories_injection.dart';
+import 'package:orbit/core/di/hr_skills_injection.dart';
 import 'package:orbit/core/di/interactions_injection.dart';
 import 'package:orbit/core/di/onboarding_injection.dart';
 import 'package:orbit/core/di/opportunities_injection.dart';
@@ -20,4 +28,12 @@ Future<void> initDependencies() async {
   await initCustomerNotesModule(getIt);
   await initOpportunitiesModule(getIt);
   await initDashboardModule(getIt);
+  await initHrEmployeesModule(getIt);
+  await initHrSkillCategoriesModule(getIt);
+  await initHrSkillsModule(getIt);
+  await initHrEmployeeSkillsModule(getIt);
+  await initHrAttendanceModule(getIt);
+  await initHrEmploymentContractsModule(getIt);
+  await initHrEmployeeDocumentsModule(getIt);
+  await initHrEmployeeHistoryModule(getIt);
 }

@@ -445,5 +445,145 @@
           "daysAgo": "{n} days ago"
         }
       }
+    },
+  "hr": {
+    "title": "HR",
+    "common": {
+      "searchClear": "Clear search",
+      "filtersButton": "Filters",
+      "filtersActive": "Filters, {count} active",
+      "clearAll": "Clear all",
+      "removeFilter": "Remove filter",
+      "applyFilters": "Show results",
+      "resetFilters": "Reset",
+      "retry": "Retry",
+      "loading": "Loading",
+      "clearFilters": "Clear filters",
+      "filteredEmptyTitle": "No matches",
+      "filteredEmptyMessage": "Nothing fits your search or filters. Try removing one of them.",
+      "clearDate": "Clear date",
+      "copied": "Copied to clipboard",
+      "show": "Show",
+      "hide": "Hide",
+      "notProvided": "Not provided",
+      "unknown": "Unknown",
+      "notFound": "Not found",
+      "invalidId": "This link isn't valid.",
+      "back": "Back"
+    },
+    "hub": {
+      "title": "Human resources",
+      "subtitle": "People, skills and records in one place",
+      "employees": {
+        "title": "Employees",
+        "description": "Directory, roles and employment details"
+      },
+      "skillCategories": {
+        "title": "Skill categories",
+        "description": "How your team's skills are grouped"
+      },
+      "skills": {
+        "title": "Skills",
+        "description": "Every skill tracked across the company"
+      }
+    },
+    "employees": {
+      "title": "Employees",
+      "searchLabel": "Search by {field}",
+      "searchBy": "Search by",
+      "searchFields": {
+        "firstName": "First name",
+        "lastName": "Last name",
+        "employeeCode": "Employee code",
+        "workEmail": "Work email",
+        "phone": "Phone",
+        "nationalId": "National ID"
+      },
+      "summary": {
+        "one": "1 employee",
+        "other": "{n} employees"
+      },
+      "emptyTitle": "No employees yet",
+      "emptyMessage": "Employees you add will show up here.",
+      "filter": {
+        "title": "Filter employees",
+        "gender": "Gender",
+        "status": "Status",
+        "type": "Employment type",
+        "hireDate": "Hire date"
+      },
+      "gender": {
+        "male": "Male",
+        "female": "Female",
+        "unknown": "Not specified"
+      },
+      "status": {
+        "active": "Active",
+        "onLeave": "On leave",
+        "suspended": "Suspended",
+        "terminated": "Terminated",
+        "probation": "On probation",
+        "unknown": "Unknown"
+      },
+      "type": {
+        "fullTime": "Full time",
+        "partTime": "Part time",
+        "contract": "Contract",
+        "intern": "Intern",
+        "unknown": "Unknown"
+      },
+      "chips": {
+        "search": "{field}: {value}",
+        "gender": "Gender: {value}",
+        "status": "Status: {value}",
+        "type": "Type: {value}",
+        "hireDate": "Hired {date}"
+      },
+      "details": {
+        "title": "Employee",
+        "loadingLabel": "Loading employee",
+        "sectionContact": "Contact",
+        "sectionEmployment": "Employment",
+        "sectionPersonal": "Personal",
+        "workEmail": "Work email",
+        "phone": "Phone",
+        "employeeCode": "Employee code",
+        "role": "Role",
+        "status": "Status",
+        "type": "Employment type",
+        "hireDate": "Hire date",
+        "gender": "Gender",
+        "nationalId": "National ID"
+      }
+    },
+    "skillCategories": {
+      "title": "Skill categories",
+      "searchLabel": "Search by name",
+      "summary": {
+        "one": "1 category",
+        "other": "{n} categories"
+      },
+      "emptyTitle": "No skill categories",
+      "emptyMessage": "Categories you add will show up here.",
+      "noDescription": "No description",
+      "chips": {
+        "name": "Name: {value}"
+      },
+      "viewSkills": "View skills in {name}"
+    },
+    "skills": {
+      "title": "Skills",
+      "searchLabel": "Search by name",
+      "summary": {
+        "one": "1 skill",
+        "other": "{n} skills"
+      },
+      "emptyTitle": "No skills yet",
+      "emptyMessage": "Skills you add will show up here.",
+      "chips": {
+        "name": "Name: {value}",
+        "category": "Category: {name}"
+      }
     }
   }
+}
