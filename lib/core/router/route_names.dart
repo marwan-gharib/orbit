@@ -23,4 +23,14 @@ abstract final class RouteNames {
 
   /// CRM opportunity detail route name.
   static const String crmOpportunityDetails = 'crmOpportunityDetails';
+
+  static const String hr = 'hr';
+
+  static const String hrEmployees = 'hrEmployees';
+
+  static const String hrEmployeeDetails = 'hrEmployeeDetails';
+
+  static const String hrSkillCategories = 'hrSkillCategories';
+
+  static const String hrSkills = 'hrSkills';
 }

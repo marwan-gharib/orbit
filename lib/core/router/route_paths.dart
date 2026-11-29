@@ -23,4 +23,14 @@ abstract final class RoutePaths {
 
   /// CRM opportunity detail route path.
   static const String crmOpportunityDetails = '/crm/opportunities/:id';
+
+  static const String hr = '/hr';
+
+  static const String hrEmployees = '/hr/employees';
+
+  static const String hrEmployeeDetails = '/hr/employees/:id';
+
+  static const String hrSkillCategories = '/hr/skill-categories';
+
+  static const String hrSkills = '/hr/skills';
 }
