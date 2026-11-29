@@ -43,4 +43,34 @@ abstract final class AppConsts {
 
   /// Wait between CRM list keystrokes before a search request fires.
   static const Duration crmSearchDebounce = Duration(milliseconds: 300);
+
+  /// First page number of every paginated list (the backend starts at 1).
+  static const int firstPage = 1;
+
+  /// Page size of a lookup that expects exactly one row (an item fetched
+  /// through a filtered list endpoint).
+  static const int singleItemPageSize = 1;
+
+  /// HR list page size sent as `page_size` (backend default is 10, max 100).
+  static const int hrListPageSize = 20;
+
+  /// Wait between HR list keystrokes before a search request fires.
+  static const Duration hrSearchDebounce = Duration(milliseconds: 300);
+
+  /// App-documents sub-folder that holds downloaded HR documents.
+  static const String hrDocumentsDirectory = 'hr_documents';
+
+  /// Employee-name lookups that may run at the same time.
+  static const int hrNameLookupConcurrency = 4;
+
+  /// File-name prefix used when neither the server nor the caller names a
+  /// downloaded document (`document_<id>`).
+  static const String downloadFallbackFileNamePrefix = 'document_';
+
+  /// Progress is reported every this many bytes when the server sends no
+  /// content length (percent steps are used otherwise).
+  static const int downloadUnknownTotalStepBytes = 65536;
+
+  /// Longest file name (characters) kept for a downloaded file.
+  static const int downloadMaxFileNameLength = 120;
 }
