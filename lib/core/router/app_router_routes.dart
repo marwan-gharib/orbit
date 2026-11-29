@@ -2,32 +2,32 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:orbit/core/animations/animations.dart';
+import 'package:orbit/core/di/injection_container.dart';
 import 'package:orbit/core/i18n/strings.g.dart';
+import 'package:orbit/core/router/hr_routes.dart';
+import 'package:orbit/core/router/pending_signup_session.dart';
 import 'package:orbit/core/router/route_names.dart';
 import 'package:orbit/core/router/route_paths.dart';
 import 'package:orbit/core/theme/app_spacing.dart';
 import 'package:orbit/core/theme/extensions/colors_extension.dart';
 import 'package:orbit/core/theme/extensions/text_styles_extension.dart';
 import 'package:orbit/core/widgets/app_button.dart';
+import 'package:orbit/features/auth/presentation/cubits/employee_status/employee_status_cubit.dart';
+import 'package:orbit/features/auth/presentation/cubits/google_sign_in/google_sign_in_cubit.dart';
+import 'package:orbit/features/auth/presentation/cubits/login/login_cubit.dart';
+import 'package:orbit/features/auth/presentation/cubits/signup/signup_cubit.dart';
+import 'package:orbit/features/auth/presentation/screens/login_screen.dart';
+import 'package:orbit/features/auth/presentation/screens/pending_screen.dart';
+import 'package:orbit/features/auth/presentation/screens/signup_screen.dart';
+import 'package:orbit/features/crm_shell/presentation/widgets/crm_shell.dart';
 import 'package:orbit/features/onboarding/presentation/cubit/onboarding_cubit.dart';
 import 'package:orbit/features/onboarding/presentation/screens/onboarding_screen.dart';
+import 'package:orbit/features/opportunities/presentation/blocs/opportunities_list/opportunities_list_bloc.dart';
+import 'package:orbit/features/opportunities/presentation/blocs/opportunities_list/opportunities_list_event.dart';
 import 'package:orbit/features/opportunities/presentation/cubits/opportunity_details/opportunity_details_cubit.dart';
+import 'package:orbit/features/opportunities/presentation/widgets/opportunity_detail_page.dart';
 import 'package:orbit/features/splash/presentation/cubit/splash_cubit.dart';
 import 'package:orbit/features/splash/presentation/screens/splash_screen.dart';
-
-import '../../features/auth/presentation/cubits/employee_status/employee_status_cubit.dart';
-import '../../features/auth/presentation/cubits/google_sign_in/google_sign_in_cubit.dart';
-import '../../features/auth/presentation/cubits/login/login_cubit.dart';
-import '../../features/auth/presentation/cubits/signup/signup_cubit.dart';
-import '../../features/auth/presentation/screens/login_screen.dart';
-import '../../features/auth/presentation/screens/pending_screen.dart';
-import '../../features/auth/presentation/screens/signup_screen.dart';
-import '../../features/crm_shell/presentation/widgets/crm_shell.dart';
-import '../../features/opportunities/presentation/blocs/opportunities_list/opportunities_list_bloc.dart';
-import '../../features/opportunities/presentation/blocs/opportunities_list/opportunities_list_event.dart';
-import '../../features/opportunities/presentation/widgets/opportunity_detail_page.dart';
-import '../di/injection_container.dart';
-import 'pending_signup_session.dart';
 
 /// Holds the app's route table.
 abstract final class AppRouterRoutes {
@@ -120,10 +120,12 @@ abstract final class AppRouterRoutes {
         );
       },
     ),
+    // HR hub and its sections (own route table, see hr_routes.dart).
+    ...HrRoutes.routes,
   ];
 }
 
-/// Home screen with CRM entry.
+/// Home screen with CRM and HR entries (temporary entry point for testing).
 class _HomeScreen extends StatelessWidget {
   const _HomeScreen();
 
@@ -140,6 +142,18 @@ class _HomeScreen extends StatelessWidget {
               icon: const Icon(Icons.people_alt_rounded),
               label: Text(t.crm.title),
               onPressed: () => context.push(RoutePaths.crm),
+              style: FilledButton.styleFrom(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 32,
+                  vertical: 16,
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+            FilledButton.icon(
+              icon: const Icon(Icons.badge_rounded),
+              label: Text(t.hr.title),
+              onPressed: () => context.push(RoutePaths.hr),
               style: FilledButton.styleFrom(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 32,
