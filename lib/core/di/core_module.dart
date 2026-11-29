@@ -14,6 +14,8 @@ import 'package:orbit/core/network/refresh/token_refresh_service_impl.dart';
 import 'package:orbit/core/network/session/session_cleaner.dart';
 import 'package:orbit/core/network/session/session_expired_notifier.dart';
 import 'package:orbit/core/router/pending_signup_session.dart';
+import 'package:orbit/core/services/app_directories.dart';
+import 'package:orbit/core/services/app_directories_impl.dart';
 import 'package:orbit/core/services/crm_data_change_service.dart';
 import 'package:orbit/core/services/stream_crm_data_change_service.dart';
 import 'package:orbit/core/services/url_launcher_service.dart';
@@ -75,4 +77,8 @@ Future<void> initCoreModule(GetIt getIt) async {
   getIt.registerLazySingleton<UrlLauncherService>(
     () => UrlLauncherServiceImpl(),
   );
+
+  // App-specific file locations over `path_provider`; features that save
+  // files (HR document downloads) ask this instead of the package.
+  getIt.registerLazySingleton<AppDirectories>(() => const AppDirectoriesImpl());
 }

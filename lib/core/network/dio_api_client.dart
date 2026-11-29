@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:orbit/core/constants/api_keys.dart';
@@ -5,6 +7,7 @@ import 'package:orbit/core/errors/dio_error_handler.dart';
 import 'package:orbit/core/errors/exceptions.dart';
 import 'package:orbit/core/local/secure/secure_storage_client.dart';
 import 'package:orbit/core/network/base_api_client.dart';
+import 'package:orbit/core/network/downloaded_file.dart';
 import 'package:orbit/core/network/interceptors/auth_interceptor.dart';
 import 'package:orbit/core/network/interceptors/error_interceptor.dart';
 import 'package:orbit/core/network/interceptors/network_logging_interceptor.dart';
@@ -12,6 +15,7 @@ import 'package:orbit/core/network/interceptors/token_refresh_interceptor.dart';
 import 'package:orbit/core/network/refresh/token_refresh_service.dart';
 import 'package:orbit/core/network/session/session_cleaner.dart';
 import 'package:orbit/core/network/session/session_expired_notifier.dart';
+import 'package:orbit/core/utils/download_cancel_token.dart';
 
 /// Dio-backed [BaseApiClient]: callers receive the decoded body on success
 /// or an [AppException] subtype on failure — never a raw `DioException`.
@@ -127,6 +131,47 @@ final class DioApiClient implements BaseApiClient {
     headers: headers,
     extra: extra,
   );
+
+  @override
+  Future<DownloadedFile> downloadToFile(
+    String path, {
+    required DownloadPathBuilder savePath,
+    Map<String, dynamic>? queryParameters,
+    Map<String, String>? headers,
+    Map<String, Object>? extra,
+    DownloadProgressCallback? onProgress,
+    DownloadCancelToken? cancelToken,
+  }) async {
+    final dioToken = CancelToken();
+    unawaited(cancelToken?.whenCancelled.then((_) => dioToken.cancel()));
+    String? savedPath;
+    try {
+      // Dio streams the body to disk and deletes the partial file when the
+      // download fails or is cancelled (`deleteOnError` defaults to true).
+      final response = await _dio.download(
+        path,
+        (Headers responseHeaders) async {
+          final target = await savePath(responseHeaders.map);
+          savedPath = target;
+          return target;
+        },
+        queryParameters: queryParameters,
+        cancelToken: dioToken,
+        onReceiveProgress: onProgress,
+        options: Options(method: 'GET', headers: headers, extra: extra),
+      );
+      final target = savedPath;
+      if (target == null) {
+        throw const UnexpectedResponseException(statusCode: 200);
+      }
+      return DownloadedFile(
+        path: target,
+        headers: Map<String, List<String>>.of(response.headers.map),
+      );
+    } catch (error, stackTrace) {
+      throw DioErrorHandler.handle(error, stackTrace);
+    }
+  }
 
   /// Single choke point for all verbs: runs the request and normalizes any
   /// thrown error into an [AppException].
