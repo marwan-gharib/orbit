@@ -5,16 +5,21 @@ Update it whenever `core/` gains, loses, or changes a reusable piece (DOC-6).
 
 ## Constants (ARCH-10: the ONLY place string keys, paths, routes, assets live)
 - `ApiKeys` — core/constants/api_keys.dart — JSON / request / header field names.
-- `Endpoints` — core/constants/endpoints.dart — API paths.
+- `HrApiKeys` — core/constants/hr_api_keys.dart — wire field names, query filters and single-item wrappers of the HR module (names shared with other modules stay in `ApiKeys`).
+- `HrWireValues` — core/constants/hr_wire_values.dart — HR enum values exactly as the backend sends them (strings, plus the integer skill levels); domain enums stay free of wire text.
+- `MimeTypes` — core/constants/mime_types.dart — MIME types recognized by downloads and the extension each one gets.
+- `HttpHeaderNames` — core/constants/http_header_names.dart — lower-case response header names read by core (`content-disposition`, `content-type`).
+- `Endpoints` — core/constants/endpoints.dart — API paths (HR: `authEmployees`, `hrSkillCategories`, `hrSkills`, `hrEmployeeSkills`, `hrAttendance`, `hrContracts`, `hrDocuments`, `hrDocumentDownload`, `hrEmployeeHistory`).
 - `Assets` — core/constants/assets.dart — asset paths (`OnboardingSvgs` holds the layered onboarding illustration SVGs).
 - `AppLottieAssets` — core/constants/app_lottie_assets.dart — Lottie file paths (`assets/animations/`), consumed by `AppLottie`.
-- `AppConsts` — core/constants/app_consts.dart — other shared constants (storage keys, env names, durations, CRM page size / search debounce).
+- `AppConsts` — core/constants/app_consts.dart — other shared constants (storage keys, env names, durations, CRM page size / search debounce, `firstPage`, HR list page size / search debounce / documents folder / name-lookup concurrency, download file-name limits).
 - `DateFormats` — core/constants/date_formats.dart — wire date format patterns (`apiDate` `yyyy-MM-dd`).
 - `HeroTags` — core/constants/hero_tags.dart — the prefix that namespaces every `AppHero` flight tag.
 - `LogTags` — core/constants/log_tags.dart — `AppLogger` tags (`auth`), so a tag is never a literal at the call site.
 
 ## Network
 - `BaseApiClient` — core/network/… — abstract HTTP client; its implementation and interceptors are the only `dio` importers. GET accepts a request body (`data`) for GET-with-body APIs; every verb takes typed `extra` (interceptor opt-outs).
+- `BaseApiClient.downloadToFile` — core/network/base_api_client.dart (+ `DioApiClient`) — streams a GET response straight to disk: target path chosen by a `DownloadPathBuilder` once the headers are known, progress callback, `DownloadCancelToken` cancellation, partial file deleted on failure/cancel; same interceptors and `ErrorMapper` path as every other verb. Types `DownloadedFile`, `DownloadHeaders` (+ case-insensitive `firstValue`), `DownloadPathBuilder` — core/network/downloaded_file.dart.
 - `DioApiClient.buildDio` — core/network/dio_api_client.dart (@visibleForTesting) — the single static stack builder (JSON defaults, `X-Client-Type: Flutter` header, interceptor chain, timeouts).
 - `RefreshDioClient.create` — core/network/refresh/refresh_dio_client.dart — minimal isolated Dio client (no interceptors) for token refresh calls.
 - `TokenRefreshService` — core/network/refresh/token_refresh_service.dart (+ impl) — executes refresh endpoint call, token rotation, and atomic secure storage update.
@@ -37,16 +42,35 @@ Update it whenever `core/` gains, loses, or changes a reusable piece (DOC-6).
 - `ApiResult<T>` (with `fold`) — core/utils/api_result.dart
 - `PagedResult<T>` — core/utils/paged_result.dart — now carries optional `totalItems` (display-only)
 - `Logger` — core/utils/logger.dart
+- `DownloadCancelToken` + `DownloadProgressCallback` — core/utils/download_cancel_token.dart — client-agnostic cancel handle and progress signature for downloads.
+- `PagedResultMapping.mapItems` — core/utils/paged_result_extensions.dart — converts a `PagedResult<Model>` into `PagedResult<Entity>` keeping the paging state.
 - `Validators` — core/utils/validators.dart
 - `Formatters` — core/utils/formatters.dart — `currency`/`money`/`compact` (compact for chart axes and count chips), the single CRM date format (`crmDate`, e.g. `19 Oct 2026`) and locale-free relative timestamps (`relativeParts` → `RelativeTimeUnit`/`RelativeTimeParts`, so features choose the localized copy)
 - `diffList<T>()` — core/utils/list_diff.dart — pure id-based list diff for animated list views (used by the notes thread, interactions feed and opportunities highlight ids)
 
 ## Helpers
 - `WireDates` — core/helpers/wire_dates.dart — CRM date-only wire handling: parse/normalize to a UTC calendar day (`tryParseDateOnly`, `parseDateOnly`) and format (`yyyy-MM-dd`, pattern in `DateFormats`).
+- `JsonReader` — core/helpers/json_reader.dart — defensive readers for decoded JSON (`requiredInt`/`optionalInt`/`requiredString`/`stringOrEmpty`/`requiredNum`/dates/UTC instants, `wrapped` for `{key: {...}}` responses); a bad payload throws `FormatException`, which the error mapper turns into a `ParsingFailure`.
+- `QueryParams` — core/helpers/query_params.dart — `compact` drops unset filters from a query map; `date` formats a date filter.
+- `PagedEnvelope` — core/helpers/paged_envelope.dart — parses the `{count, next, previous, results}` page envelope into a `PagedResult` (`hasMore` from `next`).
+- `DownloadFileNames` — core/helpers/download_file_names.dart — `Content-Disposition` parsing (quoted and RFC 5987 forms), safe file-name sanitizing, extension from content type, bare MIME type.
 
 ## Services
 - `CrmDataChange` (+ `CrmDataKind`) — core/services/crm_data_change.dart — one successful CRM mutation (kind + customer id + optional opportunity id); never serialized.
 - `CrmDataChangeService` (+ `StreamCrmDataChangeService` impl) — core/services/crm_data_change_service.dart / stream_crm_data_change_service.dart — in-memory broadcast of CRM mutations; repositories publish on success, screen holders subscribe and silently refetch; lazy singleton in `core_module.dart` (no replay, not persisted).
+- `AppDirectories` (+ `AppDirectoriesImpl`) — core/services/app_directories.dart / app_directories_impl.dart — path of a file inside the app-private documents folder (folders created on demand, no storage permission); the only `path_provider` importer; lazy singleton in `core_module.dart`.
+- `EmployeeNameProvider` — core/services/employee_name_provider.dart — resolves employee ids to full names for payloads that carry only `employee_id`; implemented by `hr_employees` (`EmployeeNameProviderImpl`, registered in `hr_employees_injection.dart`): cached, de-duplicated, globally bounded concurrency, failures not cached, cache dropped when the session generation changes.
+
+## HR list and details widgets
+- List kit (`core/widgets/lists/`, exported by `widgets.dart`): `PagedListView<T>` (renders a `PagedListState`: shimmer skeleton, error, empty / "clear filters", items with staggered entrance, pull-to-refresh, load-more footer; a refresh failure keeps the list and shows an `InlineErrorBanner`), `PagedListFooter` (next-page skeleton that requests the page when built, or the error with retry under the kept items), `InlineErrorBanner`, `ListSearchField`, `SyncedSearchField` (follows the filter's search text), `ListFilterButton` (animated count badge), `ActiveFilterChips` + `ActiveFilter`, `FilterSheetScaffold`, `FilterChoiceGroup` + `FilterChoice`, `FilterDateField`, `FixedLinesText`, `ScrollableCenter`, `SkeletonText` (+ `lineHeight`), `SkeletonPill`.
+- Details kit (`core/widgets/details/`, exported by `widgets.dart`): `InitialsAvatar`, `SectionCard`, `InfoRow` (copy on long press, optional mask with reveal), plus `InfoRowSkeleton` and `SectionCardSkeleton` with the same layout.
+- `HrRouteLocations` — core/router/hr_route_locations.dart — builds HR navigation targets (employee details, skills filtered by category) and holds their parameter names; `HrRoutes` — core/router/hr_routes.dart — the HR route table spread into `AppRouterRoutes`.
+
+## Paging (state for paginated lists, `core/paging/`)
+- `PagedListState<T>` (`PagedListInitial`/`Loading`/`Success`/`Empty`/`Error`) — core/paging/paged_list_state.dart — one sealed state family for every paginated list; `Success` carries items, `hasMore`, `nextPage`, `totalItems`, `isLoadingMore`, `loadMoreFailure`.
+- `PagedListCubit<T, F>` — core/paging/paged_list_cubit.dart — base Cubit for filtered lists without search (`load`, `applyFilter`, `refresh`, `loadMore`); a subclass only implements `fetchPage` through its use case; overtaken requests are dropped.
+- `PagedListBloc<T, F>` + `PagedListEvent` — core/paging/paged_list_bloc.dart / paged_list_event.dart — base Bloc for lists with search-as-you-type (debounced search, restartable reloads, droppable load-more); a subclass implements `fetchPage` and `withSearch`.
+- `debounceRestartable<E>` — core/paging/debounce_transformer.dart — debounce + switch event transformer.
 
 ## Local storage
 - Secure storage abstraction — core/local/secure/secure_storage_client.dart (+ impl)
@@ -96,7 +120,7 @@ Update it whenever `core/` gains, loses, or changes a reusable piece (DOC-6).
 - `AppTheme.light/dark` — core/theme/app_theme.dart (Material 3; registers `AppColorsExtension` + `AppTextStylesExtension`, full component themes, per-mode system overlay style; every font size, spacing and radius goes through `Responsive`, so `ResponsiveScope` must wrap `MaterialApp` — see main.dart)
 - `context.colors` / `context.textStyles` — core/theme/extensions/…; raw palette `AppColors`, type scale `AppTextStyles`, `AppSpacing`, `AppRadius` — core/theme/…; font-family switch `Fonts.family` — core/constants/fonts.dart (placeholder, pubspec registers no font yet)
 - go_router configuration — core/router/… (route table in `app_router_routes.dart` incl. the home/CRM/CRM-detail routes and the invalid-id page, route names in `route_names.dart`, paths in `route_paths.dart`, auth guard `RouteGuards.authRedirect` in `route_guards.dart`, in-memory pending flow in `pending_signup_session.dart`)
-- Injection container — core/di/injection_container.dart (`initCoreModule` + one module file per feature: `splash_injection.dart`, `onboarding_injection.dart`, `auth_injection.dart`, `interactions_injection.dart`, `customer_notes_injection.dart`, `opportunities_injection.dart`, `dashboard_injection.dart`; the pattern is described in `feature_module_registry.md`)
+- Injection container — core/di/injection_container.dart (`initCoreModule` + one module file per feature: `splash_injection.dart`, `onboarding_injection.dart`, `auth_injection.dart`, `interactions_injection.dart`, `customer_notes_injection.dart`, `opportunities_injection.dart`, `dashboard_injection.dart`, and the eight HR modules `hr_employees_injection.dart`, `hr_skill_categories_injection.dart`, `hr_skills_injection.dart`, `hr_employee_skills_injection.dart`, `hr_attendance_injection.dart`, `hr_employment_contracts_injection.dart`, `hr_employee_documents_injection.dart`, `hr_employee_history_injection.dart`; the pattern is described in `feature_module_registry.md`)
 
 ## i18n
 - slang generated strings — core/i18n/strings.g.dart, strings_en.g.dart (keys in assets/i18n/…; run `dart run slang` to regenerate)
