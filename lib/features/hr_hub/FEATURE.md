@@ -7,7 +7,7 @@
 Entry screen of the HR module: a header and one card per HR section. It only navigates (by route path); it has no data of its own.
 
 ## 2. Screens & routes
-- `/hr` — `HrHubScreen`: header card and a card per section (Employees, Skill categories, Skills).
+- `/hr` — `HrHubScreen`: header card and a card per section (Employees, Attendance, Contracts, Documents, Career history, Skill categories, Skills, Employee skills).
 - `HrInvalidRouteScreen` — shown by the HR route table when an id in a link is not a number.
 
 ## 3. File map
@@ -44,7 +44,8 @@ Strings live under `hr.hub.*` and `hr.common.*`.
 None. Skipped on purpose for this delivery (explicit request).
 
 ## 12. Known issues / TODO
-- Sections of later stages (attendance, employee skills, contracts, documents, history) are added when their screens exist.
+- none
 
 ## 13. Changelog
+- 2026-12-01 — Added Attendance, Contracts, Documents, Career history and Employee skills sections.
 - 2026-11-29 — Created with the Employees, Skill categories and Skills sections.

@@ -32,6 +32,38 @@ class HrHubScreen extends StatelessWidget {
         route: RoutePaths.hrEmployees,
       ),
       _HubSection(
+        icon: Icons.event_available_rounded,
+        title: t.hub.attendance.title,
+        description: t.hub.attendance.description,
+        accent: colors.successContainer,
+        onAccent: colors.onSuccessContainer,
+        route: RoutePaths.hrAttendance,
+      ),
+      _HubSection(
+        icon: Icons.description_rounded,
+        title: t.hub.contracts.title,
+        description: t.hub.contracts.description,
+        accent: colors.secondaryContainer,
+        onAccent: colors.onSecondaryContainer,
+        route: RoutePaths.hrContracts,
+      ),
+      _HubSection(
+        icon: Icons.folder_rounded,
+        title: t.hub.documents.title,
+        description: t.hub.documents.description,
+        accent: colors.warningContainer,
+        onAccent: colors.onWarningContainer,
+        route: RoutePaths.hrDocuments,
+      ),
+      _HubSection(
+        icon: Icons.history_rounded,
+        title: t.hub.history.title,
+        description: t.hub.history.description,
+        accent: colors.primaryContainer,
+        onAccent: colors.onPrimaryContainer,
+        route: RoutePaths.hrHistory,
+      ),
+      _HubSection(
         icon: Icons.category_rounded,
         title: t.hub.skillCategories.title,
         description: t.hub.skillCategories.description,
@@ -46,6 +78,14 @@ class HrHubScreen extends StatelessWidget {
         accent: colors.successContainer,
         onAccent: colors.onSuccessContainer,
         route: RoutePaths.hrSkills,
+      ),
+      _HubSection(
+        icon: Icons.stars_rounded,
+        title: t.hub.employeeSkills.title,
+        description: t.hub.employeeSkills.description,
+        accent: colors.warningContainer,
+        onAccent: colors.onWarningContainer,
+        route: RoutePaths.hrEmployeeSkills,
       ),
     ];
 
