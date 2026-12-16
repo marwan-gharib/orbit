@@ -1,13 +1,13 @@
 # HR Employee Skills
 
-> Last verified: 2026-11-27
+> Last verified: 2026-12-15
 > Path: `lib/features/hr_employee_skills/`
 
 ## 1. Purpose
 Read-only list of the skills each employee has, with proficiency level and years of experience.
 
 ## 2. Screens & routes
-None yet. This feature ships data, domain and state layers only; screens and routes come in the UI phase.
+- `/hr/employee-skills` (query `employeeId`, `employeeName`, `skillId`, `skillName`) — `EmployeeSkillListScreen`: level chip row (All first) with a years-of-experience counter beside it, chips for the employee / skill the list was opened for, paginated list with a level progress bar.
 
 ## 3. File map
 | Layer | Key files (relative to feature root) | Responsibility |
@@ -15,6 +15,7 @@ None yet. This feature ships data, domain and state layers only; screens and rou
 | presentation | cubits/employee_skill_list/employee_skill_list_cubit.dart | list holder over `PagedListCubit` |
 | domain | entities/employee_skill_entity.dart + skill_level.dart, repositories/employee_skills_repository.dart, usecases/get_employee_skills_usecase.dart, params/employee_skills_filter.dart + get_employee_skills_params.dart | contract, use case, name enrichment |
 | data | datasources/remote/employee_skills_remote_data_source.dart, models/employee_skill_model.dart + employee_skill_wire.dart, repositories/employee_skills_repository_impl.dart | HTTP, parsing, enum mapping |
+| presentation (UI) | screens/employee_skill_list_screen.dart; widgets/employee_skill_card(+_skeleton), employee_skill_filter_bar, employee_skill_years_counter; mappers/employee_skill_view_mapper, employee_skill_labels, employee_skill_active_filters; view_models/employee_skill_view_model | screen and skeleton |
 
 ## 4. Entities & models
 | Entity | Key fields | Model (data) | Notes |
@@ -39,13 +40,13 @@ None yet. This feature ships data, domain and state layers only; screens and rou
 - Pagination: page number, `AppConsts.hrListPageSize`, `hasMore` from `next`
 
 ## 8. Dependencies
-- Depends on (core): core/network (BaseApiClient), core/errors (ErrorMapper), core/constants (Endpoints, ApiKeys, HrApiKeys, HrWireValues, AppConsts), core/helpers (JsonReader, QueryParams, PagedEnvelope), core/utils (ApiResult, PagedResult, PagedResultMapping), core/paging, core/di, core/services (EmployeeNameProvider)
+- Depends on (core): core/widgets (lists and details kits), core/animations, core/router (HrRouteLocations), core/i18n, core/network (BaseApiClient), core/errors (ErrorMapper), core/constants (Endpoints, ApiKeys, HrApiKeys, HrWireValues, AppConsts), core/helpers (JsonReader, QueryParams, PagedEnvelope), core/utils (ApiResult, PagedResult, PagedResultMapping), core/paging, core/di, core/services (EmployeeNameProvider)
 - Depends on (features): none directly: names come through the core `EmployeeNameProvider` (implemented by `hr_employees`)
 - Used by (features): none yet
 - DI file: `core/di/hr_employee_skills_injection.dart`
 
 ## 9. Localization
-None yet (no UI). Failure copy is produced by `ErrorMapper`.
+Strings live under `hr.employeeSkills.*` and `hr.common.*`; new keys `hr.common.all` and `hr.employeeSkills.filter.yearsAny / yearsDecrease / yearsIncrease`.
 
 ## 10. Business rules & edge cases
 - Level filter is an integer on the wire (1 Beginner to 4 Expert); the entity uses `SkillLevel`, unknown levels map to `unknown`.
@@ -60,4 +61,6 @@ None. Skipped on purpose for this delivery (explicit request); add them before r
 - Backend now returns the standard page envelope for this endpoint (it did not at first); no wrapper handling remains.
 
 ## 13. Changelog
+- 2026-12-01 — UI added: employee skills list with level / years filters and skeletons.
 - 2026-11-27 — Created: data, domain and Cubit/Bloc layers from the HR Postman collection (part 1); no UI.
+- 2026-12-15 — Filter sheet removed: level is a scrollable chip row and years of experience a counter (− / value / +, "Any" when off).
