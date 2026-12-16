@@ -452,6 +452,7 @@
       "searchClear": "Clear search",
       "filtersButton": "Filters",
       "filtersActive": "Filters, {count} active",
+      "all": "All",
       "clearAll": "Clear all",
       "removeFilter": "Remove filter",
       "applyFilters": "Show results",
@@ -469,7 +470,11 @@
       "unknown": "Unknown",
       "notFound": "Not found",
       "invalidId": "This link isn't valid.",
-      "back": "Back"
+      "back": "Back",
+      "employeeChip": "Employee: {name}",
+      "employeeFallback": "Employee #{id}",
+      "dash": "—",
+      "viewEmployee": "View employee"
     },
     "hub": {
       "title": "Human resources",
@@ -485,6 +490,26 @@
       "skills": {
         "title": "Skills",
         "description": "Every skill tracked across the company"
+      },
+      "attendance": {
+        "title": "Attendance",
+        "description": "Check-ins, hours and absences by day"
+      },
+      "employeeSkills": {
+        "title": "Employee skills",
+        "description": "Who has which skill, and how well"
+      },
+      "contracts": {
+        "title": "Contracts",
+        "description": "Employment contracts, terms and status"
+      },
+      "documents": {
+        "title": "Documents",
+        "description": "IDs, certificates and files, ready to download"
+      },
+      "history": {
+        "title": "Career history",
+        "description": "Promotions, transfers and other changes"
       }
     },
     "employees": {
@@ -553,7 +578,15 @@
         "type": "Employment type",
         "hireDate": "Hire date",
         "gender": "Gender",
-        "nationalId": "National ID"
+        "nationalId": "National ID",
+        "sectionRelated": "Related records",
+        "related": {
+          "attendance": "Attendance",
+          "skills": "Skills",
+          "contracts": "Contracts",
+          "documents": "Documents",
+          "history": "Career history"
+        }
       }
     },
     "skillCategories": {
@@ -583,6 +616,273 @@
       "chips": {
         "name": "Name: {value}",
         "category": "Category: {name}"
+      },
+      "viewPeople": "See who has {name}"
+    },
+    "attendance": {
+      "title": "Attendance",
+      "summary": {
+        "one": "1 record",
+        "other": "{n} records"
+      },
+      "emptyTitle": "No attendance records",
+      "emptyMessage": "Records for the selected day will show up here.",
+      "emptyAllMessage": "Attendance records will show up here.",
+      "noTime": "—",
+      "duration": "{hours}h {minutes}m",
+      "day": {
+        "today": "Today",
+        "allDates": "All dates",
+        "previous": "Previous day",
+        "next": "Next day",
+        "pick": "Pick a day"
+      },
+      "card": {
+        "checkIn": "In",
+        "checkOut": "Out",
+        "worked": "Worked",
+        "overtime": "Overtime"
+      },
+      "filter": {
+        "title": "Filter attendance",
+        "status": "Status"
+      },
+      "status": {
+        "present": "Present",
+        "absent": "Absent",
+        "late": "Late",
+        "halfDay": "Half day",
+        "onLeave": "On leave",
+        "holiday": "Holiday",
+        "unknown": "Unknown"
+      },
+      "chips": {
+        "status": "Status: {value}"
+      }
+    },
+    "employeeSkills": {
+      "title": "Employee skills",
+      "summary": {
+        "one": "1 skill record",
+        "other": "{n} skill records"
+      },
+      "emptyTitle": "No employee skills yet",
+      "emptyMessage": "Skills assigned to employees will show up here.",
+      "years": {
+        "one": "1 year",
+        "other": "{n} years"
+      },
+      "filter": {
+        "title": "Filter employee skills",
+        "level": "Level",
+        "years": "Years of experience",
+        "yearsHint": "Exact number of years",
+        "yearsAny": "Any",
+        "yearsDecrease": "Decrease years of experience",
+        "yearsIncrease": "Increase years of experience"
+      },
+      "level": {
+        "beginner": "Beginner",
+        "intermediate": "Intermediate",
+        "advanced": "Advanced",
+        "expert": "Expert",
+        "unknown": "Unknown"
+      },
+      "chips": {
+        "level": "Level: {value}",
+        "years": "Experience: {years} years",
+        "skill": "Skill: {name}"
+      }
+    },
+    "contracts": {
+      "title": "Contracts",
+      "searchLabel": "Search contracts",
+      "summary": {
+        "one": "1 contract",
+        "other": "{n} contracts"
+      },
+      "emptyTitle": "No contracts yet",
+      "emptyMessage": "Employment contracts will show up here.",
+      "openEnded": "Open-ended",
+      "period": "{start} – {end}",
+      "filter": {
+        "title": "Filter contracts",
+        "type": "Contract type",
+        "status": "Status",
+        "currency": "Currency",
+        "startFrom": "Starts from",
+        "startTo": "Starts until",
+        "endFrom": "Ends from",
+        "endTo": "Ends until"
+      },
+      "type": {
+        "permanent": "Permanent",
+        "fixedTerm": "Fixed term",
+        "temporary": "Temporary",
+        "intern": "Intern",
+        "contractor": "Contractor",
+        "unknown": "Unknown"
+      },
+      "status": {
+        "draft": "Draft",
+        "running": "Running",
+        "expired": "Expired",
+        "terminated": "Terminated",
+        "unknown": "Unknown"
+      },
+      "currency": {
+        "egp": "EGP",
+        "usd": "USD",
+        "unknown": "Unknown"
+      },
+      "chips": {
+        "search": "Search: {value}",
+        "type": "Type: {value}",
+        "status": "Status: {value}",
+        "currency": "Currency: {value}",
+        "startFrom": "Starts from {date}",
+        "startTo": "Starts until {date}",
+        "endFrom": "Ends from {date}",
+        "endTo": "Ends until {date}"
+      },
+      "details": {
+        "title": "Contract",
+        "loadingLabel": "Loading contract",
+        "sectionContract": "Contract",
+        "sectionPeriod": "Period",
+        "sectionCompensation": "Compensation",
+        "sectionRecord": "Record",
+        "number": "Contract number",
+        "type": "Type",
+        "status": "Status",
+        "position": "Position",
+        "schedule": "Schedule",
+        "startDate": "Start date",
+        "endDate": "End date",
+        "wage": "Wage",
+        "employee": "Employee",
+        "created": "Created",
+        "updated": "Last updated"
+      }
+    },
+    "documents": {
+      "title": "Documents",
+      "searchLabel": "Search documents",
+      "summary": {
+        "one": "1 document",
+        "other": "{n} documents"
+      },
+      "emptyTitle": "No documents yet",
+      "emptyMessage": "Employee documents will show up here.",
+      "uploadedBy": "Uploaded by {name}",
+      "uploadedOn": "Uploaded {date}",
+      "download": "Download",
+      "cancelDownload": "Cancel download",
+      "downloading": "Downloading",
+      "expiry": {
+        "expired": "Expired",
+        "expiresSoon": {
+          "one": "Expires in 1 day",
+          "other": "Expires in {n} days"
+        },
+        "valid": "Valid until {date}",
+        "none": "No expiry"
+      },
+      "filter": {
+        "title": "Filter documents",
+        "type": "Document type",
+        "expiryFrom": "Expires from",
+        "expiryTo": "Expires until"
+      },
+      "type": {
+        "nationalId": "National ID",
+        "passport": "Passport",
+        "contract": "Contract",
+        "cv": "CV",
+        "certificate": "Certificate",
+        "other": "Other",
+        "unknown": "Unknown"
+      },
+      "chips": {
+        "search": "Search: {value}",
+        "type": "Type: {value}",
+        "expiryFrom": "Expires from {date}",
+        "expiryTo": "Expires until {date}"
+      },
+      "saved": {
+        "title": "Document saved",
+        "body": "{name} is on this device.",
+        "open": "Open",
+        "share": "Share",
+        "done": "Done"
+      },
+      "fileProblem": {
+        "noAppToOpen": "No app can open this file. Try sharing it instead.",
+        "fileNotFound": "The file is no longer on this device. Download it again.",
+        "permissionDenied": "The file couldn't be opened. Try sharing it instead.",
+        "openFailed": "The file couldn't be opened.",
+        "shareUnavailable": "Sharing isn't available right now."
+      },
+      "details": {
+        "title": "Document",
+        "loadingLabel": "Loading document",
+        "sectionDocument": "Document",
+        "sectionValidity": "Validity",
+        "sectionUpload": "Upload",
+        "name": "Name",
+        "type": "Type",
+        "employee": "Employee",
+        "expiryDate": "Expiry date",
+        "uploadedBy": "Uploaded by",
+        "uploadedAt": "Uploaded on"
+      }
+    },
+    "history": {
+      "title": "Career history",
+      "searchLabel": "Search history",
+      "summary": {
+        "one": "1 change",
+        "other": "{n} changes"
+      },
+      "emptyTitle": "No history yet",
+      "emptyMessage": "Promotions, transfers and other changes will show up here.",
+      "change": "{previous} → {next}",
+      "recordedBy": "Recorded by {name}",
+      "filter": {
+        "title": "Filter history",
+        "type": "Change type",
+        "from": "Changed from",
+        "to": "Changed until"
+      },
+      "type": {
+        "promotion": "Promotion",
+        "transfer": "Transfer",
+        "salaryChange": "Salary change",
+        "statusChange": "Status change",
+        "positionChange": "Position change",
+        "other": "Other",
+        "unknown": "Unknown"
+      },
+      "chips": {
+        "search": "Search: {value}",
+        "type": "Type: {value}",
+        "from": "From {date}",
+        "to": "Until {date}"
+      },
+      "details": {
+        "title": "History entry",
+        "loadingLabel": "Loading history entry",
+        "sectionChange": "Change",
+        "sectionRecord": "Record",
+        "type": "Change type",
+        "previous": "Previous value",
+        "next": "New value",
+        "notes": "Notes",
+        "date": "Change date",
+        "employee": "Employee",
+        "code": "Employee code",
+        "recordedBy": "Recorded by",
+        "recordedAt": "Recorded on"
       }
     }
   }
