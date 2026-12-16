@@ -6,10 +6,12 @@ Update it whenever `core/` gains, loses, or changes a reusable piece (DOC-6).
 ## Constants (ARCH-10: the ONLY place string keys, paths, routes, assets live)
 - `ApiKeys` — core/constants/api_keys.dart — JSON / request / header field names.
 - `HrApiKeys` — core/constants/hr_api_keys.dart — wire field names, query filters and single-item wrappers of the HR module (names shared with other modules stay in `ApiKeys`).
+- `HrOrgApiKeys`, `HrLeaveApiKeys`, `HrDashboardApiKeys` — core/constants/ — wire keys of the organisation/recruitment/payroll, leave and dashboard endpoints.
+- `HrOrgWireValues` — core/constants/hr_org_wire_values.dart — enum values of the leave, recruitment, appraisal and payroll endpoints.
 - `HrWireValues` — core/constants/hr_wire_values.dart — HR enum values exactly as the backend sends them (strings, plus the integer skill levels); domain enums stay free of wire text.
 - `MimeTypes` — core/constants/mime_types.dart — MIME types recognized by downloads and the extension each one gets.
 - `HttpHeaderNames` — core/constants/http_header_names.dart — lower-case response header names read by core (`content-disposition`, `content-type`).
-- `Endpoints` — core/constants/endpoints.dart — API paths (HR: `authEmployees`, `hrSkillCategories`, `hrSkills`, `hrEmployeeSkills`, `hrAttendance`, `hrContracts`, `hrDocuments`, `hrDocumentDownload`, `hrEmployeeHistory`).
+- `Endpoints` — core/constants/endpoints.dart — API paths (HR: `authEmployees`, `hrSkillCategories`, `hrSkills`, `hrEmployeeSkills`, `hrAttendance`, `hrContracts`, `hrDocuments`, `hrDocumentDownload`, `hrEmployeeHistory`, `hrWorkSchedules`, `hrPublicHolidays`, `hrLeaveTypes`, `hrLeaveBalances`, `hrLeaveRequests`, `hrLeavePreview`, `hrDepartments`, `hrJobPositions`, `hrRecruitmentJobs`, `hrApplicants`, `hrApplicantCv`, `hrAppraisals`, `hrPayrolls`, `hrDashboard`).
 - `Assets` — core/constants/assets.dart — asset paths (`OnboardingSvgs` holds the layered onboarding illustration SVGs).
 - `AppLottieAssets` — core/constants/app_lottie_assets.dart — Lottie file paths (`assets/animations/`), consumed by `AppLottie`.
 - `AppConsts` — core/constants/app_consts.dart — other shared constants (storage keys, env names, durations, CRM page size / search debounce, `firstPage`, HR list page size / search debounce / documents folder / name-lookup concurrency, download file-name limits).
@@ -50,7 +52,7 @@ Update it whenever `core/` gains, loses, or changes a reusable piece (DOC-6).
 
 ## Helpers
 - `WireDates` — core/helpers/wire_dates.dart — CRM date-only wire handling: parse/normalize to a UTC calendar day (`tryParseDateOnly`, `parseDateOnly`) and format (`yyyy-MM-dd`, pattern in `DateFormats`).
-- `JsonReader` — core/helpers/json_reader.dart — defensive readers for decoded JSON (`requiredInt`/`optionalInt`/`requiredString`/`stringOrEmpty`/`requiredNum`/dates/UTC instants, `wrapped` for `{key: {...}}` responses); a bad payload throws `FormatException`, which the error mapper turns into a `ParsingFailure`.
+- `JsonReader` — core/helpers/json_reader.dart — defensive readers for decoded JSON (`requiredInt`/`optionalInt`/`requiredString`/`stringOrEmpty`/`requiredNum`/`optionalNum`/`requiredBool`/`requiredList`/`objectList`/dates/UTC instants, `wrapped` for `{key: {...}}` responses); a bad payload throws `FormatException`, which the error mapper turns into a `ParsingFailure`.
 - `QueryParams` — core/helpers/query_params.dart — `compact` drops unset filters from a query map; `date` formats a date filter.
 - `PagedEnvelope` — core/helpers/paged_envelope.dart — parses the `{count, next, previous, results}` page envelope into a `PagedResult` (`hasMore` from `next`).
 - `DownloadFileNames` — core/helpers/download_file_names.dart — `Content-Disposition` parsing (quoted and RFC 5987 forms), safe file-name sanitizing, extension from content type, bare MIME type.
