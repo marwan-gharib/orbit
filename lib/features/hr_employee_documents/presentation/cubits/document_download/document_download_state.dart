@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 
 import 'package:orbit/core/errors/failures.dart';
 import 'package:orbit/features/hr_employee_documents/domain/entities/downloaded_document_entity.dart';
+import 'package:orbit/features/hr_employee_documents/presentation/cubits/document_download/document_file_problem.dart';
 
 /// State of the document download flow (one download at a time).
 sealed class DocumentDownloadState extends Equatable {
@@ -36,13 +37,18 @@ final class DocumentDownloadLoading extends DocumentDownloadState {
   List<Object?> get props => [documentId, received, total];
 }
 
+/// The file is on the device. [problem] reports a failed open or share
+/// attempt; [attempt] counts the attempts so that repeating the same failure
+/// still produces a new state.
 final class DocumentDownloadSuccess extends DocumentDownloadState {
-  const DocumentDownloadSuccess(this.file);
+  const DocumentDownloadSuccess(this.file, {this.problem, this.attempt = 0});
 
   final DownloadedDocumentEntity file;
+  final DocumentFileProblem? problem;
+  final int attempt;
 
   @override
-  List<Object?> get props => [file];
+  List<Object?> get props => [file, problem, attempt];
 }
 
 final class DocumentDownloadError extends DocumentDownloadState {

@@ -1,13 +1,15 @@
 # HR Employee Documents
 
-> Last verified: 2026-11-27
+> Last verified: 2026-12-15
 > Path: `lib/features/hr_employee_documents/`
 
 ## 1. Purpose
 Read-only employee document metadata (searchable list, single lookup) plus downloading a document's file to the device with progress and cancellation.
 
 ## 2. Screens & routes
-None yet. This feature ships data, domain and state layers only; screens and routes come in the UI phase.
+- `/hr/documents` (query `employeeId`, `employeeName`) — `DocumentListScreen`: search as you type, filter sheet (type, expiry range), removable chips, paginated list; each row has a download button with a progress bar.
+- `/hr/documents/:id` — `DocumentDetailsScreen`: header, download action, document data, validity, upload, link to the employee.
+- A finished download opens `DownloadedFileSheet` (open / share the file); failures show a snackbar.
 
 ## 3. File map
 | Layer | Key files (relative to feature root) | Responsibility |
@@ -15,6 +17,7 @@ None yet. This feature ships data, domain and state layers only; screens and rou
 | presentation | blocs/document_list/document_list_bloc.dart, cubits/document_details/…, cubits/document_download/document_download_cubit.dart + document_download_state.dart | list, detail and download holders |
 | domain | entities/document_entity.dart + document_type.dart + downloaded_document_entity.dart, repositories/documents_repository.dart, usecases/get_documents_usecase.dart + get_document_usecase.dart + download_document_usecase.dart, params/documents_filter.dart + get_documents_params.dart + download_document_params.dart | contract and use cases |
 | data | datasources/remote/documents_remote_data_source.dart, models/document_model.dart + document_wire.dart + downloaded_document_model.dart, repositories/documents_repository_impl.dart | HTTP, parsing, file naming |
+| presentation (UI) | screens/document_list_screen.dart + document_details_screen.dart; widgets/document_card(+_skeleton), document_details_view(+_skeleton), document_filter_sheet, document_download_button, document_download_progress, document_download_action, document_download_listener, downloaded_file_sheet; mappers/document_view_mapper, document_labels, document_active_filters; view_models/document_view_model | screens, download UI, skeletons |
 
 ## 4. Entities & models
 | Entity | Key fields | Model (data) | Notes |
@@ -44,13 +47,13 @@ None yet. This feature ships data, domain and state layers only; screens and rou
 - Pagination: page number, `AppConsts.hrListPageSize`, `hasMore` from `next`
 
 ## 8. Dependencies
-- Depends on (core): core/network (BaseApiClient), core/errors (ErrorMapper), core/constants (Endpoints, ApiKeys, HrApiKeys, HrWireValues, AppConsts), core/helpers (JsonReader, QueryParams, PagedEnvelope), core/utils (ApiResult, PagedResult, PagedResultMapping), core/paging, core/di, core/services (AppDirectories), core/helpers (DownloadFileNames), core/utils (DownloadCancelToken)
+- Depends on (core): core/widgets (lists and details kits), core/animations, core/router (HrRouteLocations), core/i18n, core/services (FileOpenerService, FileShareService), core/network (BaseApiClient), core/errors (ErrorMapper), core/constants (Endpoints, ApiKeys, HrApiKeys, HrWireValues, AppConsts), core/helpers (JsonReader, QueryParams, PagedEnvelope), core/utils (ApiResult, PagedResult, PagedResultMapping), core/paging, core/di, core/services (AppDirectories), core/helpers (DownloadFileNames), core/utils (DownloadCancelToken)
 - Depends on (features): none
 - Used by (features): none yet
 - DI file: `core/di/hr_employee_documents_injection.dart`
 
 ## 9. Localization
-None yet (no UI). Failure copy is produced by `ErrorMapper`.
+Strings live under `hr.documents.*` and `hr.common.*`.
 
 ## 10. Business rules & edge cases
 - File name: `Content-Disposition` (quoted or RFC 5987 form), then the document's own name, then `document_<id>`; always sanitized (no path parts, no forbidden characters, length capped) and given an extension from the content type when missing.
@@ -67,4 +70,6 @@ None. Skipped on purpose for this delivery (explicit request); add them before r
 - Not verified on a device: the streaming download and its refresh-token retry (checked by reading the interceptor code).
 
 ## 13. Changelog
+- 2026-12-01 — UI added: document list and details with search, filters, download progress, open and share.
 - 2026-11-27 — Created: data, domain and Cubit/Bloc layers from the HR Postman collection (part 1); no UI.
+- 2026-12-15 — Cards show a chevron so the details screen is discoverable; the type badge on details uses the type icon instead of a bare dot.
