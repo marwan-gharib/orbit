@@ -57,6 +57,10 @@ abstract final class AppConsts {
   /// Wait between HR list keystrokes before a search request fires.
   static const Duration hrSearchDebounce = Duration(milliseconds: 300);
 
+  /// Highest number of years of experience the employee skills counter can
+  /// filter by.
+  static const int hrMaxYearsExperience = 60;
+
   /// App-documents sub-folder that holds downloaded HR documents.
   static const String hrDocumentsDirectory = 'hr_documents';
 
@@ -70,6 +74,10 @@ abstract final class AppConsts {
   /// Progress is reported every this many bytes when the server sends no
   /// content length (percent steps are used otherwise).
   static const int downloadUnknownTotalStepBytes = 65536;
+
+  /// A document whose expiry is this many days away or less is flagged as
+  /// expiring soon.
+  static const int hrDocumentExpirySoonDays = 30;
 
   /// Longest file name (characters) kept for a downloaded file.
   static const int downloadMaxFileNameLength = 120;

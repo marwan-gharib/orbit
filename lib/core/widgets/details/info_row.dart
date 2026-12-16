@@ -10,7 +10,7 @@ import 'package:orbit/core/theme/extensions/text_styles_extension.dart';
 /// A label with its value, one row of a details card. Long values wrap.
 ///
 /// - [copiedMessage] set: a long press copies the value and confirms with a
-///   snackbar.
+///   snackbar (a masked value can be copied only after it is revealed).
 /// - [maskedValue] set: the row shows the mask and an eye button reveals or
 ///   hides the value (for ids and amounts that should not sit on screen).
 class InfoRow extends StatefulWidget {
@@ -50,6 +50,10 @@ class _InfoRowState extends State<InfoRow> {
   String get _shown =>
       _isMasked && !_revealed ? widget.maskedValue! : widget.value;
 
+  /// A hidden value is not copied; reveal it first.
+  bool get _canCopy =>
+      widget.copiedMessage != null && (!_isMasked || _revealed);
+
   Future<void> _copy() async {
     final message = widget.copiedMessage;
     if (message == null) return;
@@ -69,7 +73,7 @@ class _InfoRowState extends State<InfoRow> {
     final textStyles = context.textStyles;
 
     return InkWell(
-      onLongPress: widget.copiedMessage == null ? null : _copy,
+      onLongPress: _canCopy ? _copy : null,
       child: Padding(
         padding: EdgeInsetsDirectional.symmetric(vertical: AppSpacing.xs),
         child: Row(

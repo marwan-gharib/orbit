@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:orbit/core/constants/app_consts.dart';
@@ -49,6 +51,14 @@ abstract class PagedListBloc<T, F>
   /// [filter] with [query] as its search text.
   F withSearch(F filter, String query);
 
+  /// Reloads the first page and completes when it is over, for a
+  /// pull-to-refresh indicator.
+  Future<void> refreshAndWait() {
+    final completer = Completer<void>();
+    add(PagedListRefreshRequested(completer: completer));
+    return completer.future;
+  }
+
   Future<void> _onStarted(
     PagedListStarted<F> event,
     Emitter<PagedListState<T>> emit,
@@ -68,15 +78,20 @@ abstract class PagedListBloc<T, F>
     PagedListRefreshRequested event,
     Emitter<PagedListState<T>> emit,
   ) async {
-    final seq = ++_requestSeq;
-    if (state is! PagedListSuccess<T>) emit(PagedListLoading<T>());
-    final result = await fetchPage(
-      filter: _filter,
-      page: AppConsts.firstPage,
-      pageSize: _pageSize,
-    );
-    if (emit.isDone || seq != _requestSeq) return;
-    emit(pagedListFromRefresh<T>(state, result));
+    try {
+      final seq = ++_requestSeq;
+      if (state is! PagedListSuccess<T>) emit(PagedListLoading<T>());
+      final result = await fetchPage(
+        filter: _filter,
+        page: AppConsts.firstPage,
+        pageSize: _pageSize,
+      );
+      if (emit.isDone || seq != _requestSeq) return;
+      emit(pagedListFromRefresh<T>(state, result));
+    } finally {
+      final completer = event.completer;
+      if (completer != null && !completer.isCompleted) completer.complete();
+    }
   }
 
   Future<void> _onLoadMore(

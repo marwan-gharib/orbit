@@ -1,3 +1,5 @@
+import 'dart:async';
+
 /// Events of [PagedListBloc]; a screen sends them, the bloc turns them into
 /// [PagedListState]s.
 sealed class PagedListEvent {
@@ -26,8 +28,12 @@ final class PagedListSearchChanged extends PagedListEvent {
   final String query;
 }
 
+/// Reload the first page. A [completer] is completed when the reload is
+/// over (whatever its result), so a pull-to-refresh spinner can wait for it.
 final class PagedListRefreshRequested extends PagedListEvent {
-  const PagedListRefreshRequested();
+  const PagedListRefreshRequested({this.completer});
+
+  final Completer<void>? completer;
 }
 
 final class PagedListLoadMoreRequested extends PagedListEvent {

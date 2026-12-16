@@ -12,6 +12,7 @@ import 'package:orbit/core/widgets/empty_state.dart';
 import 'package:orbit/core/widgets/error_state.dart';
 import 'package:orbit/core/widgets/lists/inline_error_banner.dart';
 import 'package:orbit/core/widgets/lists/paged_list_footer.dart';
+import 'package:orbit/core/widgets/lists/paged_list_row_entrance.dart';
 import 'package:orbit/core/widgets/lists/scrollable_center.dart';
 
 /// Renders a [PagedListState] as a complete list screen body:
@@ -183,7 +184,7 @@ class PagedListView<T> extends StatelessWidget {
               loadingPlaceholder: skeletonItemBuilder(context),
             );
           }
-          return StaggeredListItem(
+          return PagedListRowEntrance(
             index: index,
             child: Padding(
               padding: EdgeInsetsDirectional.only(bottom: AppSpacing.sm),
