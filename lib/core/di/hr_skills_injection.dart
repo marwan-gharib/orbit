@@ -4,7 +4,7 @@ import 'package:orbit/features/hr_skills/data/datasources/remote/skills_remote_d
 import 'package:orbit/features/hr_skills/data/repositories/skills_repository_impl.dart';
 import 'package:orbit/features/hr_skills/domain/repositories/skills_repository.dart';
 import 'package:orbit/features/hr_skills/domain/usecases/get_skills_usecase.dart';
-import 'package:orbit/features/hr_skills/presentation/cubits/skill_list/skill_list_cubit.dart';
+import 'package:orbit/features/hr_skills/presentation/blocs/skill_list/skill_list_bloc.dart';
 
 /// Registers the hr_skills feature dependencies (DI-5), in dependency order:
 /// datasource → repository → use cases → holders.
@@ -18,7 +18,7 @@ Future<void> initHrSkillsModule(GetIt getIt) async {
   getIt.registerLazySingleton<GetSkillsUseCase>(
     () => GetSkillsUseCase(getIt<SkillsRepository>()),
   );
-  getIt.registerFactory<SkillListCubit>(
-    () => SkillListCubit(getIt<GetSkillsUseCase>()),
+  getIt.registerFactory<SkillListBloc>(
+    () => SkillListBloc(getIt<GetSkillsUseCase>()),
   );
 }

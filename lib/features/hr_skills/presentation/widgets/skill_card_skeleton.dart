@@ -55,6 +55,8 @@ class SkillCardSkeleton extends StatelessWidget {
               ],
             ),
           ),
+          SizedBox(width: AppSpacing.sm),
+          SizedBox.square(dimension: Responsive.adapt(SkillCard.chevronSize)),
         ],
       ),
     );
