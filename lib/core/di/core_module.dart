@@ -16,6 +16,10 @@ import 'package:orbit/core/network/session/session_expired_notifier.dart';
 import 'package:orbit/core/router/pending_signup_session.dart';
 import 'package:orbit/core/services/app_directories.dart';
 import 'package:orbit/core/services/app_directories_impl.dart';
+import 'package:orbit/core/services/file_opener_service.dart';
+import 'package:orbit/core/services/file_opener_service_impl.dart';
+import 'package:orbit/core/services/file_share_service.dart';
+import 'package:orbit/core/services/file_share_service_impl.dart';
 import 'package:orbit/core/services/crm_data_change_service.dart';
 import 'package:orbit/core/services/stream_crm_data_change_service.dart';
 import 'package:orbit/core/services/url_launcher_service.dart';
@@ -81,4 +85,13 @@ Future<void> initCoreModule(GetIt getIt) async {
   // App-specific file locations over `path_provider`; features that save
   // files (HR document downloads) ask this instead of the package.
   getIt.registerLazySingleton<AppDirectories>(() => const AppDirectoriesImpl());
+
+  // Open / share a saved file with other apps; over `open_filex` and
+  // `share_plus`, which only these implementations import.
+  getIt.registerLazySingleton<FileOpenerService>(
+    () => const FileOpenerServiceImpl(),
+  );
+  getIt.registerLazySingleton<FileShareService>(
+    () => const FileShareServiceImpl(),
+  );
 }
