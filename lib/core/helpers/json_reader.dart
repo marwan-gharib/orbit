@@ -52,6 +52,30 @@ abstract final class JsonReader {
     throw FormatException('Missing number "$key".');
   }
 
+  static bool requiredBool(Map<String, dynamic> json, String key) {
+    final value = json[key];
+    if (value is bool) return value;
+    throw FormatException('Missing bool "$key".');
+  }
+
+  /// Like [requiredNum], but a missing or null value stays null.
+  static num? optionalNum(Map<String, dynamic> json, String key) =>
+      json[key] == null ? null : requiredNum(json, key);
+
+  /// The list stored under [key].
+  static List<Object?> requiredList(Map<String, dynamic> json, String key) {
+    final value = json[key];
+    if (value is List) return value;
+    throw FormatException('Missing list "$key".');
+  }
+
+  /// The list of objects under [key], each parsed by [itemFromJson].
+  static List<T> objectList<T>(
+    Map<String, dynamic> json,
+    String key,
+    T Function(Map<String, dynamic> json) itemFromJson,
+  ) => [for (final item in requiredList(json, key)) itemFromJson(object(item))];
+
   /// A date-only field, normalized to a UTC calendar day ([WireDates]).
   static DateTime requiredDate(Map<String, dynamic> json, String key) =>
       WireDates.parseDateOnly(requiredString(json, key));

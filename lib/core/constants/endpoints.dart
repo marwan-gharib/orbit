@@ -74,4 +74,20 @@ abstract final class Endpoints {
   /// Paged career history; with `?history_id=` the same route returns one
   /// entry wrapped in `{history: ...}`.
   static const String hrEmployeeHistory = '/hr/employee-history/';
+
+  // HR — organisation, leave, recruitment, appraisals, payroll, dashboard.
+  static const String hrWorkSchedules = '/hr/work-schedules/';
+  static const String hrPublicHolidays = '/hr/public-holidays/';
+  static const String hrLeaveTypes = '/hr/leave-types/';
+  static const String hrLeaveBalances = '/hr/leave-balances/';
+  static const String hrLeaveRequests = '/hr/leave-requests/';
+  static const String hrLeavePreview = '/hr/leave-requests/preview/';
+  static const String hrDepartments = '/hr/departments/';
+  static const String hrJobPositions = '/hr/job-positions/';
+  static const String hrRecruitmentJobs = '/hr/recruitment-jobs/';
+  static const String hrApplicants = '/hr/applicants/';
+  static const String hrApplicantCv = '/hr/applicants/cv/';
+  static const String hrAppraisals = '/hr/appraisals/';
+  static const String hrPayrolls = '/hr/payrolls/';
+  static const String hrDashboard = '/hr/dashboard/';
 }

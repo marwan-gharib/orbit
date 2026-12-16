@@ -64,6 +64,12 @@ abstract final class AppConsts {
   /// App-documents sub-folder that holds downloaded HR documents.
   static const String hrDocumentsDirectory = 'hr_documents';
 
+  /// App-documents sub-folder that holds downloaded applicant CVs.
+  static const String hrApplicantCvDirectory = 'hr_applicant_cvs';
+
+  /// Name of a CV the server sent without one: the prefix plus applicant id.
+  static const String hrApplicantCvFallbackPrefix = 'cv_';
+
   /// Employee-name lookups that may run at the same time.
   static const int hrNameLookupConcurrency = 4;
 
