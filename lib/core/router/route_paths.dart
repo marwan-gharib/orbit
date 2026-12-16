@@ -33,4 +33,20 @@ abstract final class RoutePaths {
   static const String hrSkillCategories = '/hr/skill-categories';
 
   static const String hrSkills = '/hr/skills';
+
+  static const String hrEmployeeSkills = '/hr/employee-skills';
+
+  static const String hrAttendance = '/hr/attendance';
+
+  static const String hrContracts = '/hr/contracts';
+
+  static const String hrContractDetails = '/hr/contracts/:id';
+
+  static const String hrDocuments = '/hr/documents';
+
+  static const String hrDocumentDetails = '/hr/documents/:id';
+
+  static const String hrHistory = '/hr/history';
+
+  static const String hrHistoryDetails = '/hr/history/:id';
 }

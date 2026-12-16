@@ -33,4 +33,20 @@ abstract final class RouteNames {
   static const String hrSkillCategories = 'hrSkillCategories';
 
   static const String hrSkills = 'hrSkills';
+
+  static const String hrEmployeeSkills = 'hrEmployeeSkills';
+
+  static const String hrAttendance = 'hrAttendance';
+
+  static const String hrContracts = 'hrContracts';
+
+  static const String hrContractDetails = 'hrContractDetails';
+
+  static const String hrDocuments = 'hrDocuments';
+
+  static const String hrDocumentDetails = 'hrDocumentDetails';
+
+  static const String hrHistory = 'hrHistory';
+
+  static const String hrHistoryDetails = 'hrHistoryDetails';
 }
