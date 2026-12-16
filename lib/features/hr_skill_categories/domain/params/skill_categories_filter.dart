@@ -20,6 +20,15 @@ final class SkillCategoriesFilter extends Equatable {
     name: name != null ? name() : this.name,
   );
 
+  /// The same filter with [query] as its name search (blank clears it).
+  SkillCategoriesFilter withSearch(String query) {
+    final trimmed = query.trim();
+    return SkillCategoriesFilter(
+      skillCategoryId: skillCategoryId,
+      name: trimmed.isEmpty ? null : trimmed,
+    );
+  }
+
   @override
   List<Object?> get props => [skillCategoryId, name];
 }

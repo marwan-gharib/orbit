@@ -1,20 +1,22 @@
 import 'package:orbit/core/constants/app_consts.dart';
-import 'package:orbit/core/paging/paged_list_cubit.dart';
+import 'package:orbit/core/paging/paged_list_bloc.dart';
 import 'package:orbit/core/utils/api_result.dart';
 import 'package:orbit/core/utils/paged_result.dart';
 import 'package:orbit/features/hr_skill_categories/domain/entities/skill_category_entity.dart';
-import 'package:orbit/features/hr_skill_categories/domain/params/skill_categories_filter.dart';
 import 'package:orbit/features/hr_skill_categories/domain/params/get_skill_categories_params.dart';
+import 'package:orbit/features/hr_skill_categories/domain/params/skill_categories_filter.dart';
 import 'package:orbit/features/hr_skill_categories/domain/usecases/get_skill_categories_usecase.dart';
 
-/// Paginated skill categories list with filters (no search, so a Cubit
-/// is enough: STATE-1). Paging, filtering and refresh live in the base class.
-final class SkillCategoryListCubit
-    extends PagedListCubit<SkillCategoryEntity, SkillCategoriesFilter> {
-  SkillCategoryListCubit(this._getSkillCategories)
+/// Paginated skill categories list with search-as-you-type, so it is a Bloc
+/// (STATE-1: the search is debounced). Paging, filtering, search and refresh
+/// live in the base class.
+final class SkillCategoryListBloc
+    extends PagedListBloc<SkillCategoryEntity, SkillCategoriesFilter> {
+  SkillCategoryListBloc(this._getSkillCategories)
     : super(
         initialFilter: const SkillCategoriesFilter(),
         pageSize: AppConsts.hrListPageSize,
+        searchDebounce: AppConsts.hrSearchDebounce,
       );
 
   final GetSkillCategoriesUseCase _getSkillCategories;
@@ -27,4 +29,10 @@ final class SkillCategoryListCubit
   }) => _getSkillCategories(
     GetSkillCategoriesParams(filter: filter, page: page, pageSize: pageSize),
   );
+
+  @override
+  SkillCategoriesFilter withSearch(
+    SkillCategoriesFilter filter,
+    String query,
+  ) => filter.withSearch(query);
 }

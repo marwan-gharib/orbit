@@ -1,18 +1,18 @@
 # HR Skill Categories
 
-> Last verified: 2026-11-27
+> Last verified: 2026-12-15
 > Path: `lib/features/hr_skill_categories/`
 
 ## 1. Purpose
 Read-only list of the skill categories used to group skills in the HR module.
 
 ## 2. Screens & routes
-- `/hr/skill-categories` — `SkillCategoryListScreen`: name search (on submit), paginated list; tapping a category opens `/hr/skills?categoryId=…&categoryName=…`.
+- `/hr/skill-categories` — `SkillCategoryListScreen`: name search (as you type, debounced), paginated list; tapping a category opens `/hr/skills?categoryId=…&categoryName=…`.
 
 ## 3. File map
 | Layer | Key files (relative to feature root) | Responsibility |
 |-------|--------------------------------------|----------------|
-| presentation | cubits/skill_category_list/skill_category_list_cubit.dart | list holder over `PagedListCubit` |
+| presentation | blocs/skill_category_list/skill_category_list_bloc.dart | list holder over `PagedListBloc` |
 | domain | entities/skill_category_entity.dart, repositories/skill_categories_repository.dart, usecases/get_skill_categories_usecase.dart, params/skill_categories_filter.dart + get_skill_categories_params.dart | contract and use case |
 | data | datasources/remote/skill_categories_remote_data_source.dart, models/skill_category_model.dart, repositories/skill_categories_repository_impl.dart | HTTP, parsing, error mapping |
 | presentation (UI) | screens/skill_category_list_screen.dart; widgets/skill_category_card(+_skeleton); mappers/skill_category_view_mapper; view_models/skill_category_view_model | screen and skeleton |
@@ -33,7 +33,7 @@ Read-only list of the skill categories used to group skills in the HR module.
 | `Endpoints.hrSkillCategories` (no trailing slash) | GET | `SkillCategoriesRemoteDataSource.getSkillCategories` | none (always fetched) |
 
 ## 7. State
-- Cubit: `SkillCategoryListCubit` — Cubit (reason: filters but no search-as-you-type; extends `PagedListCubit`)
+- Bloc: `SkillCategoryListBloc` — Bloc (reason: debounced search-as-you-type; extends `PagedListBloc`)
 - States: core `PagedListState`: `Initial`, `Loading`, `Success(items, hasMore, nextPage, totalItems, isLoadingMore, loadMoreFailure)`, `Empty`, `Error(Failure)`
 - Transitions: `load([filter])` / `applyFilter` → `Loading` → `Success`/`Empty`/`Error`; `loadMore()` → `Success(isLoadingMore)` → `Success`; `refresh()` keeps a shown list until the new page arrives
 - Pagination: page number, `AppConsts.hrListPageSize`, `hasMore` from the backend `next`
@@ -60,3 +60,4 @@ None. Skipped on purpose for this delivery (explicit request); add them before r
 ## 13. Changelog
 - 2026-11-29 — UI added: skill category list with name search and skeletons.
 - 2026-11-27 — Created: data, domain and Cubit/Bloc layers from the HR Postman collection (part 1); no UI.
+- 2026-12-15 — Name search runs as you type; SkillCategoryListCubit replaced by SkillCategoryListBloc.
