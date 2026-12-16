@@ -11,6 +11,7 @@ import 'package:orbit/core/widgets/details/info_row_skeleton.dart';
 import 'package:orbit/core/widgets/details/section_card_skeleton.dart';
 import 'package:orbit/core/widgets/lists/skeleton_pill.dart';
 import 'package:orbit/core/widgets/lists/skeleton_text.dart';
+import 'package:orbit/features/hr_employees/presentation/models/employee_related_section.dart';
 import 'package:orbit/features/hr_employees/presentation/widgets/employee_details_view.dart';
 
 /// Placeholder with the exact layout of `EmployeeDetailsView`: same header
@@ -89,6 +90,14 @@ class EmployeeDetailsSkeleton extends StatelessWidget {
           ],
         ),
       ),
+      SectionCardSkeleton(
+        child: Column(
+          children: [
+            for (final _ in EmployeeRelatedSection.values)
+              _RelatedRowSkeleton(textStyle: textStyles.bodyLarge),
+          ],
+        ),
+      ),
     ];
 
     return ShimmerScope(
@@ -102,4 +111,30 @@ class EmployeeDetailsSkeleton extends StatelessWidget {
       ),
     );
   }
+}
+
+class _RelatedRowSkeleton extends StatelessWidget {
+  const _RelatedRowSkeleton({required this.textStyle});
+
+  final TextStyle textStyle;
+
+  static const double _labelWidthFactor = 0.4;
+  static const double _chevronSize = 24;
+
+  @override
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: const BoxConstraints(minHeight: kMinInteractiveDimension),
+    child: Row(
+      children: [
+        ShimmerBox.circle(
+          width: Responsive.adapt(EmployeeDetailsView.relatedIconSize),
+        ),
+        SizedBox(width: AppSpacing.md),
+        Expanded(
+          child: SkeletonText(style: textStyle, widthFactor: _labelWidthFactor),
+        ),
+        SizedBox.square(dimension: Responsive.adapt(_chevronSize)),
+      ],
+    ),
+  );
 }

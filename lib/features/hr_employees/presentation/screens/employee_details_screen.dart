@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:orbit/core/animations/animations.dart';
 import 'package:orbit/core/extensions/context_extensions.dart';
@@ -49,6 +50,12 @@ class EmployeeDetailsScreen extends StatelessWidget {
                     EmployeeDetailsView(
                       key: const ValueKey<int>(1),
                       employee: EmployeeViewMapper.map(employee, t),
+                      onOpenRelated: (section) => context.push(
+                        section.location(
+                          employee.id,
+                          EmployeeViewMapper.map(employee, t).fullName,
+                        ),
+                      ),
                     ),
                   EmployeeDetailsError(:final failure) => ScrollableCenter(
                     key: const ValueKey<int>(2),

@@ -25,14 +25,12 @@ class EmployeeFilterSheet extends StatefulWidget {
 
 class _EmployeeFilterSheetState extends State<EmployeeFilterSheet> {
   late EmployeeGender? _gender = widget.filter.gender;
-  late EmploymentStatus? _status = widget.filter.employmentStatus;
   late EmploymentType? _type = widget.filter.employmentType;
   late DateTime? _hireDate = widget.filter.hireDate;
 
   void _apply() => context.pop(
     widget.filter.copyWith(
       gender: () => _gender,
-      employmentStatus: () => _status,
       employmentType: () => _type,
       hireDate: () => _hireDate,
     ),
@@ -40,7 +38,6 @@ class _EmployeeFilterSheetState extends State<EmployeeFilterSheet> {
 
   void _reset() => setState(() {
     _gender = null;
-    _status = null;
     _type = null;
     _hireDate = null;
   });
@@ -61,20 +58,6 @@ class _EmployeeFilterSheetState extends State<EmployeeFilterSheet> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
         children: [
-          FilterChoiceGroup<EmploymentStatus>(
-            label: l.status,
-            selected: _status,
-            onChanged: (value) => setState(() => _status = value),
-            choices: [
-              for (final status in EmploymentStatus.values)
-                if (status != EmploymentStatus.unknown)
-                  FilterChoice(
-                    value: status,
-                    label: EmployeeLabels.status(status, t),
-                  ),
-            ],
-          ),
-          gap,
           FilterChoiceGroup<EmploymentType>(
             label: l.type,
             selected: _type,

@@ -1,14 +1,14 @@
 # HR Employees
 
-> Last verified: 2026-11-27
+> Last verified: 2026-12-15
 > Path: `lib/features/hr_employees/`
 
 ## 1. Purpose
 Read-only employee directory (filterable list, one-employee lookup) and the implementation of the core `EmployeeNameProvider`, so other HR features can show employee names without importing this feature.
 
 ## 2. Screens & routes
-- `/hr/employees` — `EmployeeListScreen`: search box (exact match in a chosen field), filter sheet (status, type, gender, hire date), removable filter chips, paginated list with skeletons.
-- `/hr/employees/:id` — `EmployeeDetailsScreen`: header, contact, employment and personal sections; national id masked until revealed; long press copies a value.
+- `/hr/employees` — `EmployeeListScreen`: scrollable status chip row (All first) with a filter button, filter sheet (type, gender, hire date), removable filter chips, paginated list with skeletons.
+- `/hr/employees/:id` — `EmployeeDetailsScreen`: header, contact, employment and personal sections, and Related records (opens attendance, skills, contracts, documents and history scoped to the employee); national id masked until revealed; a revealed value can be copied with a long press.
 
 ## 3. File map
 | Layer | Key files (relative to feature root) | Responsibility |
@@ -16,7 +16,7 @@ Read-only employee directory (filterable list, one-employee lookup) and the impl
 | presentation | cubits/employee_list/employee_list_cubit.dart, cubits/employee_details/… | list and detail holders |
 | domain | entities/employee_entity.dart + employee_enums.dart, repositories/employees_repository.dart, usecases/get_employees_usecase.dart + get_employee_usecase.dart, params/employees_filter.dart + get_employees_params.dart | contract and use cases |
 | data | datasources/remote/employees_remote_data_source.dart, models/employee_model.dart + employee_wire.dart, repositories/employees_repository_impl.dart, services/employee_name_provider_impl.dart | HTTP, parsing, name cache |
-| presentation (UI) | screens/employee_list_screen.dart + employee_details_screen.dart; widgets/employee_card(+_skeleton), employee_search_bar, employee_filter_sheet, employee_details_view(+_skeleton); mappers/employee_view_mapper, employee_labels, employee_active_filters; models/employee_search_field; view_models/employee_view_model | screens, loading skeletons with the same layout, view-model mapping |
+| presentation (UI) | screens/employee_list_screen.dart + employee_details_screen.dart; widgets/employee_card(+_skeleton), employee_status_bar, employee_filter_sheet, employee_details_view(+_skeleton); mappers/employee_view_mapper, employee_labels, employee_active_filters; models/employee_related_section; view_models/employee_view_model | screens, loading skeletons with the same layout, view-model mapping |
 
 ## 4. Entities & models
 | Entity | Key fields | Model (data) | Notes |
@@ -36,7 +36,7 @@ Read-only employee directory (filterable list, one-employee lookup) and the impl
 | `Endpoints.authEmployees` (trailing slash) | GET | `EmployeesRemoteDataSource.getEmployees` / `getEmployee` (page size 1) | none; names are cached by `EmployeeNameProviderImpl` |
 
 ## 7. State
-- Cubits: `EmployeeListCubit` — Cubit (no search param; extends `PagedListCubit`), `EmployeeDetailsCubit` (single load)
+- Cubits: `EmployeeListCubit` — Cubit (no search; extends `PagedListCubit`), `EmployeeDetailsCubit` (single load)
 - States: core `PagedListState`; details `EmployeeDetailsLoading`, `EmployeeDetailsSuccess(employee)`, `EmployeeDetailsError(Failure)`
 - Transitions: as in the base class; details `load(employeeId)`
 - Pagination: page number, `AppConsts.hrListPageSize`, `hasMore` from `next`
@@ -48,7 +48,7 @@ Read-only employee directory (filterable list, one-employee lookup) and the impl
 - DI file: `core/di/hr_employees_injection.dart`
 
 ## 9. Localization
-Strings live under `hr.employees.*` and `hr.common.*` in `assets/i18n/en.i18n.json` (English only for now).
+Strings live under `hr.employees.*` and `hr.common.*` (incl. `hr.common.all`) in `assets/i18n/en.i18n.json` (English only for now).
 
 ## 10. Business rules & edge cases
 - `EmployeeNameProviderImpl` (data/services) keeps only `id → full name`; concurrent lookups for one id share a call, at most `AppConsts.hrNameLookupConcurrency` lookups run at once across all callers, a failed lookup is never cached, and the cache empties itself whenever `SessionExpiredNotifier.currentGeneration` changes (logout, expiry, new sign-in). `invalidate(id)` and `clear()` exist for explicit resets.
@@ -64,5 +64,7 @@ None. Skipped on purpose for this delivery (explicit request); add them before r
 - The debug network logger prints response bodies, so phone, national id and wage can appear in debug logs; the cache itself never stores them.
 
 ## 13. Changelog
+- 2026-12-01 — Employee details gain a Related records section (attendance, skills, contracts, documents, history) that opens each list scoped to the employee.
 - 2026-11-29 — UI added: employee list and details screens, search, filters, skeletons.
 - 2026-11-27 — Created: data, domain and Cubit/Bloc layers from the HR Postman collection (part 1); no UI.
+- 2026-12-15 — First-name search removed (the backend does not support it). The header is now a status chip row plus the filter button; list cards no longer show late while scrolling (core list rows).
