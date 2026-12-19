@@ -11,6 +11,8 @@ import 'package:orbit/core/router/route_names.dart';
 import 'package:orbit/core/router/route_paths.dart';
 import 'package:orbit/features/hr_attendance/presentation/cubits/attendance_list/attendance_list_cubit.dart';
 import 'package:orbit/features/hr_attendance/presentation/screens/attendance_list_screen.dart';
+import 'package:orbit/features/hr_dashboard/presentation/cubits/hr_dashboard/hr_dashboard_cubit.dart';
+import 'package:orbit/features/hr_dashboard/presentation/widgets/hr_dashboard_tab.dart';
 import 'package:orbit/features/hr_employee_documents/domain/params/documents_filter.dart';
 import 'package:orbit/features/hr_employee_documents/presentation/blocs/document_list/document_list_bloc.dart';
 import 'package:orbit/features/hr_employee_documents/presentation/cubits/document_details/document_details_cubit.dart';
@@ -34,8 +36,8 @@ import 'package:orbit/features/hr_employment_contracts/presentation/blocs/contra
 import 'package:orbit/features/hr_employment_contracts/presentation/cubits/contract_details/contract_details_cubit.dart';
 import 'package:orbit/features/hr_employment_contracts/presentation/screens/contract_details_screen.dart';
 import 'package:orbit/features/hr_employment_contracts/presentation/screens/contract_list_screen.dart';
-import 'package:orbit/features/hr_hub/presentation/screens/hr_hub_screen.dart';
 import 'package:orbit/features/hr_hub/presentation/screens/hr_invalid_route_screen.dart';
+import 'package:orbit/features/hr_hub/presentation/widgets/hr_shell.dart';
 import 'package:orbit/features/hr_skill_categories/domain/params/skill_categories_filter.dart';
 import 'package:orbit/features/hr_skill_categories/presentation/blocs/skill_category_list/skill_category_list_bloc.dart';
 import 'package:orbit/features/hr_skill_categories/presentation/screens/skill_category_list_screen.dart';
@@ -49,7 +51,16 @@ import 'package:orbit/features/hr_skills/presentation/screens/skill_list_screen.
 /// first filter of the screen it opens.
 abstract final class HrRoutes {
   static final List<RouteBase> routes = [
-    _route(RoutePaths.hr, RouteNames.hr, (_) => const HrHubScreen()),
+    _route(
+      RoutePaths.hr,
+      RouteNames.hr,
+      (_) => HrShell(
+        dashboardTab: BlocProvider(
+          create: (_) => getIt<HrDashboardCubit>()..load(),
+          child: const HrDashboardTab(),
+        ),
+      ),
+    ),
     _route(
       RoutePaths.hrEmployees,
       RouteNames.hrEmployees,
