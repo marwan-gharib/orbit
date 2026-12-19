@@ -4,12 +4,12 @@ import 'package:orbit/core/theme/app_spacing.dart';
 import 'package:orbit/core/theme/extensions/colors_extension.dart';
 import 'package:orbit/core/theme/extensions/text_styles_extension.dart';
 import 'package:orbit/core/widgets/charts/charts.dart';
+import 'package:orbit/core/widgets/dashboard/dashboard_legend_item.dart';
 
 import '../../domain/entities/dashboard_stage_slice_entity.dart';
 import '../constants/dashboard_layout_constants.dart';
 import '../pure/dashboard_insights.dart';
 import '../pure/dashboard_palette.dart';
-import 'dashboard_legend_item.dart';
 
 /// Stage mix as a donut (tap a slice for its figure) with a legend that
 /// shows each stage's share of the total.

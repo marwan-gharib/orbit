@@ -6,11 +6,11 @@ import 'package:orbit/core/theme/app_spacing.dart';
 import 'package:orbit/core/theme/extensions/colors_extension.dart';
 import 'package:orbit/core/theme/extensions/text_styles_extension.dart';
 import 'package:orbit/core/utils/formatters.dart';
+import 'package:orbit/core/widgets/dashboard/animated_progress_ring.dart';
 
 import '../../domain/entities/dashboard_overview_entity.dart';
 import '../constants/dashboard_layout_constants.dart';
 import '../pure/dashboard_insights.dart';
-import 'dashboard_ring.dart';
 
 /// Top card: the open pipeline value (counts up) next to a ring showing how
 /// much of it the weighted forecast covers.
@@ -72,9 +72,11 @@ class DashboardHeroCard extends StatelessWidget {
             Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                DashboardRing(
+                AnimatedProgressRing(
                   fraction: forecastCoverage(overview),
                   color: colors.primary,
+                  size: DashboardLayoutConstants.heroRingSize,
+                  strokeWidth: DashboardLayoutConstants.heroRingStroke,
                 ),
                 SizedBox(height: AppSpacing.xs),
                 Text(

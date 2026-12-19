@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:orbit/core/responsive/responsive.dart';
 import 'package:orbit/core/theme/app_spacing.dart';
 import 'package:orbit/core/theme/extensions/colors_extension.dart';
 import 'package:orbit/core/theme/extensions/text_styles_extension.dart';
 
-import '../constants/dashboard_layout_constants.dart';
-
 /// One legend row: colour dot, label (start) and value (end).
 class DashboardLegendItem extends StatelessWidget {
+  static const double _dotSize = 10;
+
   const DashboardLegendItem({
     super.key,
     required this.color,
@@ -32,8 +33,8 @@ class DashboardLegendItem extends StatelessWidget {
       child: Row(
         children: [
           Container(
-            width: DashboardLayoutConstants.legendDot,
-            height: DashboardLayoutConstants.legendDot,
+            width: Responsive.adapt(_dotSize),
+            height: Responsive.adapt(_dotSize),
             decoration: BoxDecoration(color: color, shape: BoxShape.circle),
           ),
           SizedBox(width: AppSpacing.sm),

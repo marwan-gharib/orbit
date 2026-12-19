@@ -124,6 +124,20 @@ final class Formatters {
     return (unit: RelativeTimeUnit.days, value: difference.inDays);
   }
 
+  /// Short month name (`Jan`), for chart axes.
+  static String monthShort(DateTime date) => _monthName(date.month);
+
+  /// Short month with the two-digit year (`Jan 26`), for chart axes that
+  /// span a year boundary.
+  static String monthYear(DateTime date) =>
+      '${_monthName(date.month)} ${(date.year % 100).toString().padLeft(2, '0')}';
+
+  /// Day and short month (`4 Jan`).
+  static String dayMonth(DateTime date) => _shortDate(date);
+
+  /// A whole percentage from a 0..1 [fraction] (`72%`).
+  static String percent(num fraction) => '${(fraction * 100).round()}%';
+
   static String _shortDate(DateTime date) {
     final month = _monthName(date.month);
     return '${date.day} $month';
