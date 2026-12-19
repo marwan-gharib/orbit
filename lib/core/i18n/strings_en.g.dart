@@ -335,6 +335,8 @@ class Translations$hr$en {
 	late final Translations$hr$contracts$en contracts = Translations$hr$contracts$en._(_root);
 	late final Translations$hr$documents$en documents = Translations$hr$documents$en._(_root);
 	late final Translations$hr$history$en history = Translations$hr$history$en._(_root);
+	late final Translations$hr$shell$en shell = Translations$hr$shell$en._(_root);
+	late final Translations$hr$dashboard$en dashboard = Translations$hr$dashboard$en._(_root);
 }
 
 // Path: app.homePlaceholder
@@ -1071,9 +1073,6 @@ class Translations$hr$hub$en {
 	/// en: 'Human resources'
 	String get title => 'Human resources';
 
-	/// en: 'People, skills and records in one place'
-	String get subtitle => 'People, skills and records in one place';
-
 	late final Translations$hr$hub$employees$en employees = Translations$hr$hub$employees$en._(_root);
 	late final Translations$hr$hub$skillCategories$en skillCategories = Translations$hr$hub$skillCategories$en._(_root);
 	late final Translations$hr$hub$skills$en skills = Translations$hr$hub$skills$en._(_root);
@@ -1389,6 +1388,57 @@ class Translations$hr$history$en {
 	late final Translations$hr$history$type$en type = Translations$hr$history$type$en._(_root);
 	late final Translations$hr$history$chips$en chips = Translations$hr$history$chips$en._(_root);
 	late final Translations$hr$history$details$en details = Translations$hr$history$details$en._(_root);
+}
+
+// Path: hr.shell
+class Translations$hr$shell$en {
+	Translations$hr$shell$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	late final Translations$hr$shell$tabs$en tabs = Translations$hr$shell$tabs$en._(_root);
+	late final Translations$hr$shell$people$en people = Translations$hr$shell$people$en._(_root);
+	late final Translations$hr$shell$time$en time = Translations$hr$shell$time$en._(_root);
+	late final Translations$hr$shell$talent$en talent = Translations$hr$shell$talent$en._(_root);
+}
+
+// Path: hr.dashboard
+class Translations$hr$dashboard$en {
+	Translations$hr$dashboard$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'HR overview'
+	String get title => 'HR overview';
+
+	/// en: 'Headcount, attendance, payroll and hiring at a glance'
+	String get subtitle => 'Headcount, attendance, payroll and hiring at a glance';
+
+	/// en: 'Try again'
+	String get retry => 'Try again';
+
+	/// en: 'Dismiss'
+	String get dismiss => 'Dismiss';
+
+	/// en: 'Couldn't refresh the dashboard. Showing the last figures.'
+	String get refreshFailedNotice => 'Couldn\'t refresh the dashboard. Showing the last figures.';
+
+	late final Translations$hr$dashboard$empty$en empty = Translations$hr$dashboard$empty$en._(_root);
+	late final Translations$hr$dashboard$filters$en filters = Translations$hr$dashboard$filters$en._(_root);
+	late final Translations$hr$dashboard$common$en common = Translations$hr$dashboard$common$en._(_root);
+	late final Translations$hr$dashboard$hero$en hero = Translations$hr$dashboard$hero$en._(_root);
+	late final Translations$hr$dashboard$kpi$en kpi = Translations$hr$dashboard$kpi$en._(_root);
+	late final Translations$hr$dashboard$trends$en trends = Translations$hr$dashboard$trends$en._(_root);
+	late final Translations$hr$dashboard$attendance$en attendance = Translations$hr$dashboard$attendance$en._(_root);
+	late final Translations$hr$dashboard$attention$en attention = Translations$hr$dashboard$attention$en._(_root);
+	late final Translations$hr$dashboard$hiresExits$en hiresExits = Translations$hr$dashboard$hiresExits$en._(_root);
+	late final Translations$hr$dashboard$workforce$en workforce = Translations$hr$dashboard$workforce$en._(_root);
+	late final Translations$hr$dashboard$departments$en departments = Translations$hr$dashboard$departments$en._(_root);
+	late final Translations$hr$dashboard$payroll$en payroll = Translations$hr$dashboard$payroll$en._(_root);
+	late final Translations$hr$dashboard$pipeline$en pipeline = Translations$hr$dashboard$pipeline$en._(_root);
 }
 
 // Path: auth.login.a11y
@@ -2977,6 +3027,495 @@ class Translations$hr$history$details$en {
 	String get recordedAt => 'Recorded on';
 }
 
+// Path: hr.shell.tabs
+class Translations$hr$shell$tabs$en {
+	Translations$hr$shell$tabs$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Dashboard'
+	String get dashboard => 'Dashboard';
+
+	/// en: 'People'
+	String get people => 'People';
+
+	/// en: 'Time'
+	String get time => 'Time';
+
+	/// en: 'Talent & pay'
+	String get talent => 'Talent & pay';
+}
+
+// Path: hr.shell.people
+class Translations$hr$shell$people$en {
+	Translations$hr$shell$people$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'People & organisation'
+	String get title => 'People & organisation';
+
+	/// en: 'Employees, contracts, documents and skills'
+	String get subtitle => 'Employees, contracts, documents and skills';
+}
+
+// Path: hr.shell.time
+class Translations$hr$shell$time$en {
+	Translations$hr$shell$time$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Time & attendance'
+	String get title => 'Time & attendance';
+
+	/// en: 'Attendance, leave and working schedules'
+	String get subtitle => 'Attendance, leave and working schedules';
+}
+
+// Path: hr.shell.talent
+class Translations$hr$shell$talent$en {
+	Translations$hr$shell$talent$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Talent & payroll'
+	String get title => 'Talent & payroll';
+
+	/// en: 'Recruitment, appraisals and payroll'
+	String get subtitle => 'Recruitment, appraisals and payroll';
+
+	/// en: 'Coming in the next update'
+	String get soonTitle => 'Coming in the next update';
+
+	/// en: 'Recruitment, appraisals and payroll screens are on their way. Their figures already show on the dashboard.'
+	String get soonMessage => 'Recruitment, appraisals and payroll screens are on their way. Their figures already show on the dashboard.';
+}
+
+// Path: hr.dashboard.empty
+class Translations$hr$dashboard$empty$en {
+	Translations$hr$dashboard$empty$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Nothing to show yet'
+	String get title => 'Nothing to show yet';
+
+	/// en: 'Figures appear here once employees, attendance and payroll are recorded.'
+	String get message => 'Figures appear here once employees, attendance and payroll are recorded.';
+}
+
+// Path: hr.dashboard.filters
+class Translations$hr$dashboard$filters$en {
+	Translations$hr$dashboard$filters$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Dashboard filters'
+	String get sheetTitle => 'Dashboard filters';
+
+	/// en: '6 months'
+	String get months6 => '6 months';
+
+	/// en: '12 months'
+	String get months12 => '12 months';
+
+	/// en: 'Branch'
+	String get branch => 'Branch';
+
+	/// en: 'Date'
+	String get date => 'Date';
+
+	/// en: 'Days in the attendance trend'
+	String get days => 'Days in the attendance trend';
+
+	/// en: 'Currency'
+	String get currency => 'Currency';
+
+	/// en: '3-letter code, e.g. EGP'
+	String get currencyHint => '3-letter code, e.g. EGP';
+
+	/// en: 'Use a 3-letter currency code.'
+	String get currencyInvalid => 'Use a 3-letter currency code.';
+
+	/// en: '(one) {{n} day} (other) {{n} days}'
+	String daysOption({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} day',
+		other: '${n} days',
+	);
+}
+
+// Path: hr.dashboard.common
+class Translations$hr$dashboard$common$en {
+	Translations$hr$dashboard$common$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'No data for this period.'
+	String get empty => 'No data for this period.';
+
+	/// en: 'Total'
+	String get total => 'Total';
+
+	/// en: 'Not set'
+	String get unknown => 'Not set';
+
+	/// en: 'Others'
+	String get others => 'Others';
+
+	/// en: 'Donut'
+	String get viewDonut => 'Donut';
+
+	/// en: 'Bars'
+	String get viewBars => 'Bars';
+
+	/// en: 'Line'
+	String get viewLine => 'Line';
+
+	/// en: 'List'
+	String get viewList => 'List';
+
+	/// en: 'Funnel'
+	String get viewFunnel => 'Funnel';
+
+	/// en: 'Rings'
+	String get viewRings => 'Rings';
+
+	/// en: 'Table'
+	String get viewTable => 'Table';
+
+	/// en: 'Grid'
+	String get viewGrid => 'Grid';
+
+	/// en: 'Net'
+	String get viewNet => 'Net';
+
+	/// en: '(one) {{n} employee} (other) {{n} employees}'
+	String employeesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} employee',
+		other: '${n} employees',
+	);
+}
+
+// Path: hr.dashboard.hero
+class Translations$hr$dashboard$hero$en {
+	Translations$hr$dashboard$hero$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Total headcount'
+	String get headcount => 'Total headcount';
+
+	/// en: 'As of {date}'
+	String asOf({required Object date}) => 'As of ${date}';
+
+	/// en: '{value} this month'
+	String deltaMonth({required Object value}) => '${value} this month';
+
+	/// en: 'Attendance today'
+	String get attendanceToday => 'Attendance today';
+
+	/// en: 'No change data'
+	String get noDelta => 'No change data';
+}
+
+// Path: hr.dashboard.kpi
+class Translations$hr$dashboard$kpi$en {
+	Translations$hr$dashboard$kpi$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Headcount'
+	String get headcount => 'Headcount';
+
+	/// en: 'Attendance'
+	String get attendance => 'Attendance';
+
+	/// en: 'Turnover'
+	String get turnover => 'Turnover';
+
+	/// en: 'Payroll'
+	String get payroll => 'Payroll';
+
+	/// en: '(one) {{n} exit} (other) {{n} exits}'
+	String exits({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} exit',
+		other: '${n} exits',
+	);
+
+	/// en: '{checkedIn} of {total} in'
+	String checkedInHint({required Object checkedIn, required Object total}) => '${checkedIn} of ${total} in';
+
+	/// en: '{value} pts'
+	String deltaPoints({required Object value}) => '${value} pts';
+
+	/// en: '{value}%'
+	String deltaPercent({required Object value}) => '${value}%';
+
+	/// en: 'vs last month'
+	String get vsLastMonth => 'vs last month';
+
+	/// en: 'For {month}'
+	String payrollMonth({required Object month}) => 'For ${month}';
+}
+
+// Path: hr.dashboard.trends
+class Translations$hr$dashboard$trends$en {
+	Translations$hr$dashboard$trends$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'KPI trends'
+	String get title => 'KPI trends';
+
+	/// en: 'Last months at a glance'
+	String get subtitle => 'Last months at a glance';
+
+	/// en: 'Headcount'
+	String get metricHeadcount => 'Headcount';
+
+	/// en: 'Attendance'
+	String get metricAttendance => 'Attendance';
+
+	/// en: 'Payroll'
+	String get metricPayroll => 'Payroll';
+}
+
+// Path: hr.dashboard.attendance
+class Translations$hr$dashboard$attendance$en {
+	Translations$hr$dashboard$attendance$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Attendance'
+	String get title => 'Attendance';
+
+	/// en: '{checkedIn} of {total} employees · {rate}'
+	String subtitle({required Object checkedIn, required Object total, required Object rate}) => '${checkedIn} of ${total} employees · ${rate}';
+
+	/// en: 'Public holiday: attendance isn't expected today.'
+	String get holidayNotice => 'Public holiday: attendance isn\'t expected today.';
+
+	/// en: 'Today'
+	String get sectionToday => 'Today';
+
+	/// en: 'Daily trend'
+	String get sectionTrend => 'Daily trend';
+
+	/// en: 'Present'
+	String get present => 'Present';
+
+	/// en: 'Late'
+	String get late => 'Late';
+
+	/// en: 'On leave'
+	String get onLeave => 'On leave';
+
+	/// en: 'Absent'
+	String get absent => 'Absent';
+
+	/// en: 'Holiday'
+	String get holiday => 'Holiday';
+
+	/// en: 'Rate'
+	String get rate => 'Rate';
+}
+
+// Path: hr.dashboard.attention
+class Translations$hr$dashboard$attention$en {
+	Translations$hr$dashboard$attention$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Needs attention'
+	String get title => 'Needs attention';
+
+	/// en: 'Items waiting for an action'
+	String get subtitle => 'Items waiting for an action';
+
+	/// en: 'All clear'
+	String get allClear => 'All clear';
+
+	/// en: 'Nothing is waiting for your attention.'
+	String get allClearMessage => 'Nothing is waiting for your attention.';
+
+	/// en: 'Registration requests'
+	String get registrations => 'Registration requests';
+
+	/// en: 'Documents expiring'
+	String get documents => 'Documents expiring';
+
+	/// en: 'Contracts ending'
+	String get contracts => 'Contracts ending';
+
+	/// en: 'Appraisals in progress'
+	String get appraisals => 'Appraisals in progress';
+
+	/// en: 'Payroll drafts'
+	String get payrolls => 'Payroll drafts';
+
+	/// en: '(one) {{n} item} (other) {{n} items}'
+	String total({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} item',
+		other: '${n} items',
+	);
+}
+
+// Path: hr.dashboard.hiresExits
+class Translations$hr$dashboard$hiresExits$en {
+	Translations$hr$dashboard$hiresExits$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Hires & exits'
+	String get title => 'Hires & exits';
+
+	/// en: 'Monthly movement of the workforce'
+	String get subtitle => 'Monthly movement of the workforce';
+
+	/// en: 'Hires'
+	String get hires => 'Hires';
+
+	/// en: 'Exits'
+	String get exits => 'Exits';
+
+	/// en: 'Net'
+	String get net => 'Net';
+
+	/// en: 'Net change'
+	String get totalNet => 'Net change';
+}
+
+// Path: hr.dashboard.workforce
+class Translations$hr$dashboard$workforce$en {
+	Translations$hr$dashboard$workforce$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Workforce mix'
+	String get title => 'Workforce mix';
+
+	/// en: 'How the team is made up'
+	String get subtitle => 'How the team is made up';
+
+	/// en: 'Employment'
+	String get employmentType => 'Employment';
+
+	/// en: 'Gender'
+	String get gender => 'Gender';
+
+	/// en: 'Status'
+	String get status => 'Status';
+
+	/// en: 'Branch'
+	String get branch => 'Branch';
+}
+
+// Path: hr.dashboard.departments
+class Translations$hr$dashboard$departments$en {
+	Translations$hr$dashboard$departments$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Headcount by department'
+	String get title => 'Headcount by department';
+
+	/// en: 'Where people work'
+	String get subtitle => 'Where people work';
+}
+
+// Path: hr.dashboard.payroll
+class Translations$hr$dashboard$payroll$en {
+	Translations$hr$dashboard$payroll$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Payroll trend'
+	String get title => 'Payroll trend';
+
+	/// en: 'Monthly total in {currency}'
+	String subtitle({required Object currency}) => 'Monthly total in ${currency}';
+
+	/// en: 'This month'
+	String get current => 'This month';
+
+	/// en: 'Payslips this month'
+	String get statusLabel => 'Payslips this month';
+
+	/// en: 'Draft'
+	String get draft => 'Draft';
+
+	/// en: 'Approved'
+	String get approved => 'Approved';
+
+	/// en: 'Paid'
+	String get paid => 'Paid';
+
+	/// en: 'Cancelled'
+	String get cancelled => 'Cancelled';
+
+	/// en: '{label} · {count}'
+	String statusCount({required Object label, required Object count}) => '${label} · ${count}';
+
+	/// en: 'Payroll in other currencies isn't included in these totals.'
+	String get otherCurrencies => 'Payroll in other currencies isn\'t included in these totals.';
+}
+
+// Path: hr.dashboard.pipeline
+class Translations$hr$dashboard$pipeline$en {
+	Translations$hr$dashboard$pipeline$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Hiring pipeline'
+	String get title => 'Hiring pipeline';
+
+	/// en: 'Open jobs and candidates by stage'
+	String get subtitle => 'Open jobs and candidates by stage';
+
+	/// en: 'Open jobs'
+	String get openJobs => 'Open jobs';
+
+	/// en: 'Open positions'
+	String get openPositions => 'Open positions';
+
+	/// en: 'Candidates'
+	String get candidates => 'Candidates';
+}
+
 // Path: crm.crmOpportunities.detail.tabs
 class Translations$crm$crmOpportunities$detail$tabs$en {
 	Translations$crm$crmOpportunities$detail$tabs$en._(this._root);
@@ -3476,7 +4015,6 @@ extension on Translations {
 			'hr.common.dash' => '—',
 			'hr.common.viewEmployee' => 'View employee',
 			'hr.hub.title' => 'Human resources',
-			'hr.hub.subtitle' => 'People, skills and records in one place',
 			'hr.hub.employees.title' => 'Employees',
 			'hr.hub.employees.description' => 'Directory, roles and employment details',
 			'hr.hub.skillCategories.title' => 'Skill categories',
@@ -3626,9 +4164,9 @@ extension on Translations {
 			'hr.contracts.filter.startTo' => 'Starts until',
 			'hr.contracts.filter.endFrom' => 'Ends from',
 			'hr.contracts.filter.endTo' => 'Ends until',
+			'hr.contracts.type.permanent' => 'Permanent',
 			_ => null,
 		} ?? switch (path) {
-			'hr.contracts.type.permanent' => 'Permanent',
 			'hr.contracts.type.fixedTerm' => 'Fixed term',
 			'hr.contracts.type.temporary' => 'Temporary',
 			'hr.contracts.type.intern' => 'Intern',
@@ -3752,6 +4290,119 @@ extension on Translations {
 			'hr.history.details.code' => 'Employee code',
 			'hr.history.details.recordedBy' => 'Recorded by',
 			'hr.history.details.recordedAt' => 'Recorded on',
+			'hr.shell.tabs.dashboard' => 'Dashboard',
+			'hr.shell.tabs.people' => 'People',
+			'hr.shell.tabs.time' => 'Time',
+			'hr.shell.tabs.talent' => 'Talent & pay',
+			'hr.shell.people.title' => 'People & organisation',
+			'hr.shell.people.subtitle' => 'Employees, contracts, documents and skills',
+			'hr.shell.time.title' => 'Time & attendance',
+			'hr.shell.time.subtitle' => 'Attendance, leave and working schedules',
+			'hr.shell.talent.title' => 'Talent & payroll',
+			'hr.shell.talent.subtitle' => 'Recruitment, appraisals and payroll',
+			'hr.shell.talent.soonTitle' => 'Coming in the next update',
+			'hr.shell.talent.soonMessage' => 'Recruitment, appraisals and payroll screens are on their way. Their figures already show on the dashboard.',
+			'hr.dashboard.title' => 'HR overview',
+			'hr.dashboard.subtitle' => 'Headcount, attendance, payroll and hiring at a glance',
+			'hr.dashboard.retry' => 'Try again',
+			'hr.dashboard.dismiss' => 'Dismiss',
+			'hr.dashboard.refreshFailedNotice' => 'Couldn\'t refresh the dashboard. Showing the last figures.',
+			'hr.dashboard.empty.title' => 'Nothing to show yet',
+			'hr.dashboard.empty.message' => 'Figures appear here once employees, attendance and payroll are recorded.',
+			'hr.dashboard.filters.sheetTitle' => 'Dashboard filters',
+			'hr.dashboard.filters.months6' => '6 months',
+			'hr.dashboard.filters.months12' => '12 months',
+			'hr.dashboard.filters.branch' => 'Branch',
+			'hr.dashboard.filters.date' => 'Date',
+			'hr.dashboard.filters.days' => 'Days in the attendance trend',
+			'hr.dashboard.filters.currency' => 'Currency',
+			'hr.dashboard.filters.currencyHint' => '3-letter code, e.g. EGP',
+			'hr.dashboard.filters.currencyInvalid' => 'Use a 3-letter currency code.',
+			'hr.dashboard.filters.daysOption' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} day', other: '${n} days', ), 
+			'hr.dashboard.common.empty' => 'No data for this period.',
+			'hr.dashboard.common.total' => 'Total',
+			'hr.dashboard.common.unknown' => 'Not set',
+			'hr.dashboard.common.others' => 'Others',
+			'hr.dashboard.common.viewDonut' => 'Donut',
+			'hr.dashboard.common.viewBars' => 'Bars',
+			'hr.dashboard.common.viewLine' => 'Line',
+			'hr.dashboard.common.viewList' => 'List',
+			'hr.dashboard.common.viewFunnel' => 'Funnel',
+			'hr.dashboard.common.viewRings' => 'Rings',
+			'hr.dashboard.common.viewTable' => 'Table',
+			'hr.dashboard.common.viewGrid' => 'Grid',
+			'hr.dashboard.common.viewNet' => 'Net',
+			'hr.dashboard.common.employeesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} employee', other: '${n} employees', ), 
+			'hr.dashboard.hero.headcount' => 'Total headcount',
+			'hr.dashboard.hero.asOf' => ({required Object date}) => 'As of ${date}',
+			'hr.dashboard.hero.deltaMonth' => ({required Object value}) => '${value} this month',
+			'hr.dashboard.hero.attendanceToday' => 'Attendance today',
+			'hr.dashboard.hero.noDelta' => 'No change data',
+			'hr.dashboard.kpi.headcount' => 'Headcount',
+			'hr.dashboard.kpi.attendance' => 'Attendance',
+			'hr.dashboard.kpi.turnover' => 'Turnover',
+			'hr.dashboard.kpi.payroll' => 'Payroll',
+			'hr.dashboard.kpi.exits' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} exit', other: '${n} exits', ), 
+			'hr.dashboard.kpi.checkedInHint' => ({required Object checkedIn, required Object total}) => '${checkedIn} of ${total} in',
+			'hr.dashboard.kpi.deltaPoints' => ({required Object value}) => '${value} pts',
+			'hr.dashboard.kpi.deltaPercent' => ({required Object value}) => '${value}%',
+			'hr.dashboard.kpi.vsLastMonth' => 'vs last month',
+			'hr.dashboard.kpi.payrollMonth' => ({required Object month}) => 'For ${month}',
+			'hr.dashboard.trends.title' => 'KPI trends',
+			'hr.dashboard.trends.subtitle' => 'Last months at a glance',
+			'hr.dashboard.trends.metricHeadcount' => 'Headcount',
+			'hr.dashboard.trends.metricAttendance' => 'Attendance',
+			'hr.dashboard.trends.metricPayroll' => 'Payroll',
+			'hr.dashboard.attendance.title' => 'Attendance',
+			'hr.dashboard.attendance.subtitle' => ({required Object checkedIn, required Object total, required Object rate}) => '${checkedIn} of ${total} employees · ${rate}',
+			'hr.dashboard.attendance.holidayNotice' => 'Public holiday: attendance isn\'t expected today.',
+			'hr.dashboard.attendance.sectionToday' => 'Today',
+			'hr.dashboard.attendance.sectionTrend' => 'Daily trend',
+			'hr.dashboard.attendance.present' => 'Present',
+			'hr.dashboard.attendance.late' => 'Late',
+			'hr.dashboard.attendance.onLeave' => 'On leave',
+			'hr.dashboard.attendance.absent' => 'Absent',
+			'hr.dashboard.attendance.holiday' => 'Holiday',
+			'hr.dashboard.attendance.rate' => 'Rate',
+			'hr.dashboard.attention.title' => 'Needs attention',
+			'hr.dashboard.attention.subtitle' => 'Items waiting for an action',
+			'hr.dashboard.attention.allClear' => 'All clear',
+			'hr.dashboard.attention.allClearMessage' => 'Nothing is waiting for your attention.',
+			'hr.dashboard.attention.registrations' => 'Registration requests',
+			'hr.dashboard.attention.documents' => 'Documents expiring',
+			'hr.dashboard.attention.contracts' => 'Contracts ending',
+			'hr.dashboard.attention.appraisals' => 'Appraisals in progress',
+			'hr.dashboard.attention.payrolls' => 'Payroll drafts',
+			'hr.dashboard.attention.total' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} item', other: '${n} items', ), 
+			'hr.dashboard.hiresExits.title' => 'Hires & exits',
+			'hr.dashboard.hiresExits.subtitle' => 'Monthly movement of the workforce',
+			'hr.dashboard.hiresExits.hires' => 'Hires',
+			'hr.dashboard.hiresExits.exits' => 'Exits',
+			'hr.dashboard.hiresExits.net' => 'Net',
+			'hr.dashboard.hiresExits.totalNet' => 'Net change',
+			'hr.dashboard.workforce.title' => 'Workforce mix',
+			'hr.dashboard.workforce.subtitle' => 'How the team is made up',
+			'hr.dashboard.workforce.employmentType' => 'Employment',
+			'hr.dashboard.workforce.gender' => 'Gender',
+			'hr.dashboard.workforce.status' => 'Status',
+			'hr.dashboard.workforce.branch' => 'Branch',
+			'hr.dashboard.departments.title' => 'Headcount by department',
+			'hr.dashboard.departments.subtitle' => 'Where people work',
+			'hr.dashboard.payroll.title' => 'Payroll trend',
+			'hr.dashboard.payroll.subtitle' => ({required Object currency}) => 'Monthly total in ${currency}',
+			'hr.dashboard.payroll.current' => 'This month',
+			'hr.dashboard.payroll.statusLabel' => 'Payslips this month',
+			'hr.dashboard.payroll.draft' => 'Draft',
+			'hr.dashboard.payroll.approved' => 'Approved',
+			'hr.dashboard.payroll.paid' => 'Paid',
+			'hr.dashboard.payroll.cancelled' => 'Cancelled',
+			'hr.dashboard.payroll.statusCount' => ({required Object label, required Object count}) => '${label} · ${count}',
+			'hr.dashboard.payroll.otherCurrencies' => 'Payroll in other currencies isn\'t included in these totals.',
+			'hr.dashboard.pipeline.title' => 'Hiring pipeline',
+			'hr.dashboard.pipeline.subtitle' => 'Open jobs and candidates by stage',
+			'hr.dashboard.pipeline.openJobs' => 'Open jobs',
+			'hr.dashboard.pipeline.openPositions' => 'Open positions',
+			'hr.dashboard.pipeline.candidates' => 'Candidates',
 			_ => null,
 		};
 	}

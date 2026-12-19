@@ -7,10 +7,10 @@ import 'package:orbit/core/theme/extensions/colors_extension.dart';
 import 'package:orbit/core/theme/extensions/text_styles_extension.dart';
 import 'package:orbit/core/utils/formatters.dart';
 import 'package:orbit/core/widgets/app_card.dart';
+import 'package:orbit/core/widgets/dashboard/dashboard_card_header.dart';
 
 import '../../domain/entities/dashboard_stage_slice_entity.dart';
 import '../constants/dashboard_layout_constants.dart';
-import 'dashboard_card_header.dart';
 import 'pipeline_bars_view.dart';
 import 'pipeline_donut_view.dart';
 import 'pipeline_funnel_view.dart';

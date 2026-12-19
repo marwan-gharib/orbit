@@ -47,7 +47,7 @@ Update it whenever `core/` gains, loses, or changes a reusable piece (DOC-6).
 - `DownloadCancelToken` + `DownloadProgressCallback` — core/utils/download_cancel_token.dart — client-agnostic cancel handle and progress signature for downloads.
 - `PagedResultMapping.mapItems` — core/utils/paged_result_extensions.dart — converts a `PagedResult<Model>` into `PagedResult<Entity>` keeping the paging state.
 - `Validators` — core/utils/validators.dart
-- `Formatters` — core/utils/formatters.dart — `currency`/`money`/`compact` (compact for chart axes and count chips), the single CRM date format (`crmDate`, e.g. `19 Oct 2026`) and locale-free relative timestamps (`relativeParts` → `RelativeTimeUnit`/`RelativeTimeParts`, so features choose the localized copy)
+- `Formatters` — core/utils/formatters.dart — `currency`/`money`/`compact` (compact for chart axes and count chips), chart-axis labels (`monthShort`, `monthYear`, `dayMonth`), `percent` for a 0..1 fraction, the single CRM date format (`crmDate`, e.g. `19 Oct 2026`) and locale-free relative timestamps (`relativeParts` → `RelativeTimeUnit`/`RelativeTimeParts`, so features choose the localized copy)
 - `diffList<T>()` — core/utils/list_diff.dart — pure id-based list diff for animated list views (used by the notes thread, interactions feed and opportunities highlight ids)
 
 ## Helpers
@@ -92,6 +92,7 @@ Update it whenever `core/` gains, loses, or changes a reusable piece (DOC-6).
 - `ConfirmDialog` (confirmation dialog using AppDialog + showAppDialog) — core/widgets/confirm_dialog.dart
 - `ProgressRing` (sweep ring driven by external progress) — core/widgets/progress_ring.dart
 - `HighlightFlash` (one-shot accent flash overlay) — core/widgets/highlight_flash.dart
+- Dashboard card parts — `DashboardCardHeader`, `DashboardLegendItem`, `AnimatedProgressRing` — core/widgets/dashboard/ (exported by `core/widgets/widgets.dart`) — title/subtitle header, coloured legend row and a ring that sweeps and counts up, shared by the CRM and HR dashboards.
 - Charts — `AppBarChart`, `AppDonutChart`, `AppLineChart` (+ `ChartData`, `ChartScale`, shared painting) — core/widgets/charts/ (barrel `charts.dart`, also exported by `core/widgets/widgets.dart`) — `CustomPainter`-drawn charts, no chart package; scale maths separated for testing.
 - Barrel: `core/widgets/widgets.dart`
 

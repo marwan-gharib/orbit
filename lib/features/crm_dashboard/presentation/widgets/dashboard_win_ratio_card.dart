@@ -6,11 +6,11 @@ import 'package:orbit/core/theme/extensions/colors_extension.dart';
 import 'package:orbit/core/theme/extensions/text_styles_extension.dart';
 import 'package:orbit/core/widgets/app_card.dart';
 import 'package:orbit/core/widgets/charts/charts.dart';
+import 'package:orbit/core/widgets/dashboard/dashboard_card_header.dart';
+import 'package:orbit/core/widgets/dashboard/dashboard_legend_item.dart';
 
 import '../../domain/entities/dashboard_win_ratio_entity.dart';
 import '../constants/dashboard_layout_constants.dart';
-import 'dashboard_card_header.dart';
-import 'dashboard_legend_item.dart';
 
 /// Won vs lost as a donut with the win percentage counting up in its hole,
 /// plus a legend with the two counts. Tap a slice to see its count.

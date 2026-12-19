@@ -33,6 +33,18 @@ NEW / CHANGED
    Try: Add an interaction in Interactions feed, then open an opportunity detail that shares the customer.
    Expect: Detail's Interactions tab silently reloads with the new interaction.
 
+9. HR module is now a tabbed screen: Dashboard, People, Time, Talent & pay, with a floating bar that hides while you scroll down.
+   Try: Open HR from Home, switch tabs by tapping and by swiping, scroll down and up.
+   Expect: The bar slides away on scroll down and back on scroll up; each tab keeps its scroll position; the Talent & pay tab says it is coming soon.
+
+10. HR Dashboard: figures for headcount, attendance, hires and exits, workforce mix, departments, payroll and hiring.
+   Try: Open the Dashboard tab, switch the chips on each card (donut, bars, line, list, funnel, rings, table), pick 6 or 12 months, open Filters and set branch, date, days or currency, pull down to refresh.
+   Expect: A loading skeleton shaped like the cards, then figures that count up; charts change smoothly when you switch views; a failed refresh keeps the old figures with a dismissible notice.
+
+11. HR Dashboard "Needs attention": counters that open the matching list.
+   Try: Tap Documents expiring or Contracts ending.
+   Expect: The documents or contracts list opens; counters without a screen yet do nothing.
+
 FIXED
 1. CRM Module entry: Home screen now shows a "CRM" button to enter the CRM module.
    Try: From Home, tap the CRM button.

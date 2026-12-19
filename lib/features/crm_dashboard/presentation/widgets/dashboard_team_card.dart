@@ -4,11 +4,11 @@ import 'package:orbit/core/theme/app_spacing.dart';
 import 'package:orbit/core/theme/extensions/colors_extension.dart';
 import 'package:orbit/core/theme/extensions/text_styles_extension.dart';
 import 'package:orbit/core/widgets/app_card.dart';
+import 'package:orbit/core/widgets/dashboard/dashboard_card_header.dart';
 
 import '../../domain/entities/dashboard_salesperson_entity.dart';
 import '../constants/dashboard_layout_constants.dart';
 import '../pure/dashboard_insights.dart';
-import 'dashboard_card_header.dart';
 import 'dashboard_team_row.dart';
 
 /// Sales team leaderboard, ranked by won revenue.

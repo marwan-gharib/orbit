@@ -1,19 +1,19 @@
 # HR Hub
 
-> Last verified: 2026-11-29
+> Last verified: 2026-12-18
 > Path: `lib/features/hr_hub/`
 
 ## 1. Purpose
-Entry screen of the HR module: a header and one card per HR section. It only navigates (by route path); it has no data of its own.
+Entry of the HR module: a tabbed shell (Dashboard, People, Time, Talent & pay) with a floating navigation bar. The section tabs list one card per HR section and only navigate (by route path); the Dashboard tab is supplied by the route.
 
 ## 2. Screens & routes
-- `/hr` — `HrHubScreen`: header card and a card per section (Employees, Attendance, Contracts, Documents, Career history, Skill categories, Skills, Employee skills).
+- `/hr` — `HrShell`: four tabs kept alive. People: Employees, Contracts, Documents, Career history, Skill categories, Skills, Employee skills. Time: Attendance. Talent & pay: a "coming soon" note until its screens exist. Dashboard: the tab passed in by the route.
 - `HrInvalidRouteScreen` — shown by the HR route table when an id in a link is not a number.
 
 ## 3. File map
 | Layer | Key files (relative to feature root) | Responsibility |
 |-------|--------------------------------------|----------------|
-| presentation | screens/hr_hub_screen.dart, screens/hr_invalid_route_screen.dart, widgets/hr_section_card.dart | hub and section card |
+| presentation | widgets/hr_shell.dart, widgets/hr_sections_tab.dart, widgets/hr_tab_header.dart, widgets/hr_section.dart, widgets/hr_section_card.dart, screens/hr_invalid_route_screen.dart, constants/hr_shell_layout.dart | shell, section tabs, header, section model and card |
 
 ## 4. Entities & models
 None.
@@ -25,19 +25,21 @@ None.
 None.
 
 ## 7. State
-Stateless; no Cubit.
+None of its own. The shell owns a `TabController` and whether the bar is visible; the dashboard cubit is provided by the route (DI-4).
 
 ## 8. Dependencies
 - Depends on (core): core/widgets, core/animations, core/router (RoutePaths), core/i18n, core/theme, core/responsive
-- Depends on (features): none (links to the other HR sections by route path only)
+- Depends on (features): none (links to the other HR sections by route path only; the dashboard tab arrives as a constructor widget)
 - Used by (features): none; opened from the temporary Home entry
 - DI file: none
 
 ## 9. Localization
-Strings live under `hr.hub.*` and `hr.common.*`.
+Strings live under `hr.hub.*`, `hr.shell.*` and `hr.common.*`.
 
 ## 10. Business rules & edge cases
-- The section list is a plain list in the screen; a new HR section adds one entry and one route.
+- Each tab's section list is a plain list in the shell; a new HR section adds one entry to a tab and one route.
+- The bar hides on downward scroll and returns on upward scroll or when a tab is tapped.
+- Talent & pay shows a "coming soon" note until recruitment, appraisals and payroll have screens.
 - Text wraps or clips (title 2 lines, description 3 lines) so cards fit any width and font scale.
 
 ## 11. Tests
@@ -47,5 +49,6 @@ None. Skipped on purpose for this delivery (explicit request).
 - none
 
 ## 13. Changelog
+- 2026-12-18 — Replaced the hub screen with the tabbed shell (Dashboard, People, Time, Talent & pay).
 - 2026-12-01 — Added Attendance, Contracts, Documents, Career history and Employee skills sections.
 - 2026-11-29 — Created with the Employees, Skill categories and Skills sections.

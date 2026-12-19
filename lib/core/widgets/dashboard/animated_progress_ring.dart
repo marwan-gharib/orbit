@@ -7,24 +7,30 @@ import 'package:orbit/core/theme/extensions/colors_extension.dart';
 import 'package:orbit/core/theme/extensions/text_styles_extension.dart';
 import 'package:orbit/core/widgets/progress_ring.dart';
 
-import '../constants/dashboard_layout_constants.dart';
-
 /// A progress ring that sweeps from 0 with its percentage counting up.
-/// [fraction] is 0..1.
-class DashboardRing extends StatelessWidget {
-  const DashboardRing({
+/// [fraction] is 0..1; [size] and [strokeWidth] are already adapted to the
+/// screen by the caller.
+class AnimatedProgressRing extends StatelessWidget {
+  const AnimatedProgressRing({
     super.key,
     required this.fraction,
     required this.color,
+    required this.size,
+    required this.strokeWidth,
+    this.textStyle,
   });
 
   final double fraction;
   final Color color;
+  final double size;
+  final double strokeWidth;
+
+  /// Style of the centred percentage; defaults to a bold `titleMedium`.
+  final TextStyle? textStyle;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final size = DashboardLayoutConstants.heroRingSize;
     final target = fraction.clamp(0.0, 1.0);
 
     return ProgressDriver(
@@ -39,7 +45,7 @@ class DashboardRing extends StatelessWidget {
             ProgressRing(
               size: size,
               progress: target * AppCurves.standard.transform(progress),
-              strokeWidth: DashboardLayoutConstants.heroRingStroke,
+              strokeWidth: strokeWidth,
               trackColor: colors.surfaceContainerHighest,
               progressColor: color,
             ),
@@ -47,10 +53,12 @@ class DashboardRing extends StatelessWidget {
               value: target * 100,
               progress: progress,
               formatter: (n) => '${n.round()}%',
-              style: context.textStyles.titleMedium.copyWith(
-                fontWeight: FontWeight.w700,
-                color: color,
-              ),
+              style:
+                  textStyle ??
+                  context.textStyles.titleMedium.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: color,
+                  ),
             ),
           ],
         ),

@@ -30,13 +30,12 @@ closings by month and the sales team ranking. All figures come from one
 | presentation | pure/dashboard_insights.dart, dashboard_palette.dart | Display-only derivations; stage colours |
 | presentation | widgets/dashboard_tab.dart | Owns the cubit (DI); skeleton / figures / error switch |
 | presentation | widgets/dashboard_view.dart | Pull-to-refresh, progress line, refresh notice, staggered cards, empty state |
-| presentation | widgets/dashboard_hero_card.dart, dashboard_ring.dart | Open pipeline count-up + forecast-coverage ring |
+| presentation | widgets/dashboard_hero_card.dart | Open pipeline count-up + forecast-coverage ring |
 | presentation | widgets/dashboard_kpi_grid.dart, dashboard_kpi_card.dart | 4 KPI tiles: won, weighted, average deal, past close date (pulsing) |
-| presentation | widgets/dashboard_win_ratio_card.dart, dashboard_legend_item.dart | Won/lost donut, count-up percentage in the hole, tappable slices; legend |
+| presentation | widgets/dashboard_win_ratio_card.dart | Won/lost donut, count-up percentage in the hole, tappable slices; legend |
 | presentation | widgets/dashboard_pipeline_card.dart, pipeline_funnel_view.dart, pipeline_donut_view.dart, pipeline_bars_view.dart | Stage data as funnel/donut/bars, by value or count |
 | presentation | widgets/dashboard_closings_card.dart | Deal vs weighted value by month, bars or trend line |
 | presentation | widgets/dashboard_team_card.dart, dashboard_team_row.dart | Leaderboard ranked by won revenue, animated bars |
-| presentation | widgets/dashboard_card_header.dart | Shared card header |
 | presentation | widgets/dashboard_refresh_notice.dart | Dismissible silent-refresh failure notice |
 | presentation | widgets/dashboard_skeleton.dart, dashboard_skeleton_cards.dart | Skeleton shaped like the dashboard |
 
@@ -106,6 +105,7 @@ Widget tests use `MockDashboardCubit` + `whenListen` (real cubits never resume f
 - The past-close-date KPI does not navigate (the opportunities list has no overdue filter yet).
 
 ## 13. Changelog
+- 2026-12-18 — The card header, legend item and progress ring moved to `core/widgets/dashboard/` (shared with the HR dashboard).
 
 - 2026-11-15 — Test suite restored (66 tests: models, datasource, repository, usecase, cubit with request guards, insights, tab + refresh notice widgets); charts tests restored under `test/core/widgets/charts/`; Tests section rewritten, Known-issue gap entry removed.
 - 2026-11-12 — Doc repaired against the working tree: restructured to the 13 template sections, entities/models and file map expanded to the real files (card header, legend item, refresh notice added), Tests corrected to none (suite absent from the working tree — moved to Known issues), endpoint by constant name.
