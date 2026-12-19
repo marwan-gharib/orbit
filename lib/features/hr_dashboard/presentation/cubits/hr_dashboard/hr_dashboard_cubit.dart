@@ -3,7 +3,10 @@ import 'package:orbit/features/hr_dashboard/domain/params/dashboard_filter.dart'
 import 'package:orbit/features/hr_dashboard/domain/usecases/get_hr_dashboard_usecase.dart';
 import 'package:orbit/features/hr_dashboard/presentation/cubits/hr_dashboard/hr_dashboard_state.dart';
 
-/// Loads the dashboard; a newer request always wins (STATE-6).
+/// Loads the dashboard. A newer request always wins (STATE-6). Changing the
+/// filter or refreshing keeps the figures on screen; a failed reload leaves
+/// them as they were (with the failure attached) and restores the filter
+/// that matches what is shown.
 class HrDashboardCubit extends Cubit<HrDashboardState> {
   HrDashboardCubit(this._getDashboard) : super(const HrDashboardLoading());
 
@@ -13,30 +16,61 @@ class HrDashboardCubit extends Cubit<HrDashboardState> {
 
   DashboardFilter get filter => _filter;
 
-  Future<void> load([DashboardFilter? filter]) async {
-    if (filter != null) _filter = filter;
+  /// First load, or a retry after a full-screen error.
+  Future<void> load() async {
     emit(const HrDashboardLoading());
-    await _fetch();
+    await _fetch(_filter);
   }
 
-  /// Reloads while the current overview stays on screen.
-  Future<void> refresh() async {
-    if (state is! HrDashboardSuccess) emit(const HrDashboardLoading());
-    await _fetch();
+  /// Applies [filter] and reloads.
+  Future<void> applyFilter(DashboardFilter filter) {
+    if (filter == _filter && state is HrDashboardSuccess) return refresh();
+    return _reload(filter);
   }
 
-  Future<void> _fetch() async {
-    final seq = ++_requestSeq;
-    final result = await _getDashboard(_filter);
-    if (isClosed || seq != _requestSeq) return;
+  /// Reloads with the current filter (pull to refresh).
+  Future<void> refresh() => _reload(_filter);
+
+  Future<void> _reload(DashboardFilter filter) async {
     final current = state;
+    if (current is HrDashboardSuccess) {
+      emit(
+        HrDashboardSuccess(
+          current.overview,
+          current.filter,
+          isRefreshing: true,
+        ),
+      );
+    } else {
+      emit(const HrDashboardLoading());
+    }
+    await _fetch(filter);
+  }
+
+  Future<void> _fetch(DashboardFilter filter) async {
+    final seq = ++_requestSeq;
+    final shown = state;
+    final result = await _getDashboard(filter);
+    if (isClosed || seq != _requestSeq) return;
     result.fold(
-      (failure) => emit(
-        current is HrDashboardSuccess
-            ? HrDashboardSuccess(current.overview, refreshFailure: failure)
-            : HrDashboardError(failure),
-      ),
-      (overview) => emit(HrDashboardSuccess(overview)),
+      (failure) {
+        if (shown is HrDashboardSuccess) {
+          _filter = shown.filter;
+          emit(
+            HrDashboardSuccess(
+              shown.overview,
+              shown.filter,
+              refreshFailure: failure,
+            ),
+          );
+        } else {
+          emit(HrDashboardError(failure));
+        }
+      },
+      (overview) {
+        _filter = filter;
+        emit(HrDashboardSuccess(overview, filter));
+      },
     );
   }
 }

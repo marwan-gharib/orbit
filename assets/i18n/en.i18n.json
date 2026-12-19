@@ -478,7 +478,6 @@
     },
     "hub": {
       "title": "Human resources",
-      "subtitle": "People, skills and records in one place",
       "employees": {
         "title": "Employees",
         "description": "Directory, roles and employment details"
@@ -883,6 +882,169 @@
         "code": "Employee code",
         "recordedBy": "Recorded by",
         "recordedAt": "Recorded on"
+      }
+    },
+    "shell": {
+      "tabs": {
+        "dashboard": "Dashboard",
+        "people": "People",
+        "time": "Time",
+        "talent": "Talent & pay"
+      },
+      "people": {
+        "title": "People & organisation",
+        "subtitle": "Employees, contracts, documents and skills"
+      },
+      "time": {
+        "title": "Time & attendance",
+        "subtitle": "Attendance, leave and working schedules"
+      },
+      "talent": {
+        "title": "Talent & payroll",
+        "subtitle": "Recruitment, appraisals and payroll",
+        "soonTitle": "Coming in the next update",
+        "soonMessage": "Recruitment, appraisals and payroll screens are on their way. Their figures already show on the dashboard."
+      }
+    },
+    "dashboard": {
+      "title": "HR overview",
+      "subtitle": "Headcount, attendance, payroll and hiring at a glance",
+      "retry": "Try again",
+      "dismiss": "Dismiss",
+      "refreshFailedNotice": "Couldn't refresh the dashboard. Showing the last figures.",
+      "empty": {
+        "title": "Nothing to show yet",
+        "message": "Figures appear here once employees, attendance and payroll are recorded."
+      },
+      "filters": {
+        "sheetTitle": "Dashboard filters",
+        "months6": "6 months",
+        "months12": "12 months",
+        "branch": "Branch",
+        "date": "Date",
+        "days": "Days in the attendance trend",
+        "currency": "Currency",
+        "currencyHint": "3-letter code, e.g. EGP",
+        "currencyInvalid": "Use a 3-letter currency code.",
+        "daysOption": {
+          "one": "{n} day",
+          "other": "{n} days"
+        }
+      },
+      "common": {
+        "empty": "No data for this period.",
+        "total": "Total",
+        "unknown": "Not set",
+        "others": "Others",
+        "viewDonut": "Donut",
+        "viewBars": "Bars",
+        "viewLine": "Line",
+        "viewList": "List",
+        "viewFunnel": "Funnel",
+        "viewRings": "Rings",
+        "viewTable": "Table",
+        "viewGrid": "Grid",
+        "viewNet": "Net",
+        "employeesCount": {
+          "one": "{n} employee",
+          "other": "{n} employees"
+        }
+      },
+      "hero": {
+        "headcount": "Total headcount",
+        "asOf": "As of {date}",
+        "deltaMonth": "{value} this month",
+        "attendanceToday": "Attendance today",
+        "noDelta": "No change data"
+      },
+      "kpi": {
+        "headcount": "Headcount",
+        "attendance": "Attendance",
+        "turnover": "Turnover",
+        "payroll": "Payroll",
+        "exits": {
+          "one": "{n} exit",
+          "other": "{n} exits"
+        },
+        "checkedInHint": "{checkedIn} of {total} in",
+        "deltaPoints": "{value} pts",
+        "deltaPercent": "{value}%",
+        "vsLastMonth": "vs last month",
+        "payrollMonth": "For {month}"
+      },
+      "trends": {
+        "title": "KPI trends",
+        "subtitle": "Last months at a glance",
+        "metricHeadcount": "Headcount",
+        "metricAttendance": "Attendance",
+        "metricPayroll": "Payroll"
+      },
+      "attendance": {
+        "title": "Attendance",
+        "subtitle": "{checkedIn} of {total} employees · {rate}",
+        "holidayNotice": "Public holiday: attendance isn't expected today.",
+        "sectionToday": "Today",
+        "sectionTrend": "Daily trend",
+        "present": "Present",
+        "late": "Late",
+        "onLeave": "On leave",
+        "absent": "Absent",
+        "holiday": "Holiday",
+        "rate": "Rate"
+      },
+      "attention": {
+        "title": "Needs attention",
+        "subtitle": "Items waiting for an action",
+        "allClear": "All clear",
+        "allClearMessage": "Nothing is waiting for your attention.",
+        "registrations": "Registration requests",
+        "documents": "Documents expiring",
+        "contracts": "Contracts ending",
+        "appraisals": "Appraisals in progress",
+        "payrolls": "Payroll drafts",
+        "total": {
+          "one": "{n} item",
+          "other": "{n} items"
+        }
+      },
+      "hiresExits": {
+        "title": "Hires & exits",
+        "subtitle": "Monthly movement of the workforce",
+        "hires": "Hires",
+        "exits": "Exits",
+        "net": "Net",
+        "totalNet": "Net change"
+      },
+      "workforce": {
+        "title": "Workforce mix",
+        "subtitle": "How the team is made up",
+        "employmentType": "Employment",
+        "gender": "Gender",
+        "status": "Status",
+        "branch": "Branch"
+      },
+      "departments": {
+        "title": "Headcount by department",
+        "subtitle": "Where people work"
+      },
+      "payroll": {
+        "title": "Payroll trend",
+        "subtitle": "Monthly total in {currency}",
+        "current": "This month",
+        "statusLabel": "Payslips this month",
+        "draft": "Draft",
+        "approved": "Approved",
+        "paid": "Paid",
+        "cancelled": "Cancelled",
+        "statusCount": "{label} · {count}",
+        "otherCurrencies": "Payroll in other currencies isn't included in these totals."
+      },
+      "pipeline": {
+        "title": "Hiring pipeline",
+        "subtitle": "Open jobs and candidates by stage",
+        "openJobs": "Open jobs",
+        "openPositions": "Open positions",
+        "candidates": "Candidates"
       }
     }
   }
