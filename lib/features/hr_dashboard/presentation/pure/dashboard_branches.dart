@@ -1,5 +1,5 @@
 import 'package:orbit/features/hr_dashboard/domain/entities/dashboard_bucket_entity.dart';
-import 'package:orbit/features/hr_dashboard/presentation/widgets/filters/hr_dashboard_filter_sheet.dart';
+import 'package:orbit/features/hr_dashboard/presentation/widgets/filters/hr_dashboard_filter_panel.dart';
 
 /// The branches the dashboard can be narrowed to, taken from the branch
 /// breakdown of an unfiltered overview. Buckets without a numeric key

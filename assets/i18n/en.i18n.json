@@ -509,6 +509,42 @@
       "history": {
         "title": "Career history",
         "description": "Promotions, transfers and other changes"
+      },
+      "workSchedules": {
+        "title": "Work schedules",
+        "description": "Weekly working hours and daily shifts"
+      },
+      "publicHolidays": {
+        "title": "Public holidays",
+        "description": "Official days off, one-off and yearly"
+      },
+      "departments": {
+        "title": "Departments",
+        "description": "Company structure and department managers"
+      },
+      "jobPositions": {
+        "title": "Job positions",
+        "description": "Roles and how many people each needs"
+      },
+      "recruitmentJobs": {
+        "title": "Recruitment jobs",
+        "description": "Open positions you are hiring for"
+      },
+      "applicants": {
+        "title": "Applicants",
+        "description": "Candidates and where they are in hiring"
+      },
+      "appraisals": {
+        "title": "Appraisals",
+        "description": "Performance reviews and ratings"
+      },
+      "payrolls": {
+        "title": "Payrolls",
+        "description": "Monthly pay records and their status"
+      },
+      "leave": {
+        "title": "Leave requests",
+        "description": "Time-off requests, balances and approvals"
       }
     },
     "employees": {
@@ -901,9 +937,7 @@
       },
       "talent": {
         "title": "Talent & payroll",
-        "subtitle": "Recruitment, appraisals and payroll",
-        "soonTitle": "Coming in the next update",
-        "soonMessage": "Recruitment, appraisals and payroll screens are on their way. Their figures already show on the dashboard."
+        "subtitle": "Recruitment, appraisals and payroll"
       }
     },
     "dashboard": {
@@ -917,20 +951,14 @@
         "message": "Figures appear here once employees, attendance and payroll are recorded."
       },
       "filters": {
-        "sheetTitle": "Dashboard filters",
-        "months6": "6 months",
-        "months12": "12 months",
-        "branch": "Branch",
-        "date": "Date",
-        "days": "Days in the attendance trend",
-        "currency": "Currency",
-        "currencyHint": "3-letter code, e.g. EGP",
-        "currencyInvalid": "Use a 3-letter currency code.",
-        "daysOption": {
-          "one": "{n} day",
-          "other": "{n} days"
-        }
-      },
+          "title": "Overview filters",
+          "period": "Period",
+          "months6": "6 months",
+          "months12": "12 months",
+          "branch": "Branch",
+          "allBranches": "All branches",
+          "summary": "{period} · {branch}"
+        },
       "common": {
         "empty": "No data for this period.",
         "total": "Total",
@@ -1046,6 +1074,452 @@
         "openPositions": "Open positions",
         "candidates": "Candidates"
       }
+    },
+    "workSchedules": {
+      "hoursPerWeek": "{value} h / week",
+      "employeesCount": {
+        "one": "1 employee",
+        "other": "{n} employees"
+      },
+      "contractsCount": {
+        "one": "1 contract",
+        "other": "{n} contracts"
+      },
+      "noBreak": "No break",
+      "breakMinutes": "{n} min break",
+      "timeRange": "{start} – {end}",
+      "details": {
+        "sectionDays": "Working days",
+        "noDays": "No working days are set.",
+        "name": "Name",
+        "timezone": "Timezone",
+        "hours": "Hours per week",
+        "status": "Status",
+        "sectionSchedule": "Schedule",
+        "employees": "Employees",
+        "contracts": "Contracts",
+        "sectionUsage": "In use by",
+        "title": "Work schedule",
+        "loadingLabel": "Loading work schedule"
+      },
+      "days": {
+        "saturday": "Saturday",
+        "sunday": "Sunday",
+        "monday": "Monday",
+        "tuesday": "Tuesday",
+        "wednesday": "Wednesday",
+        "thursday": "Thursday",
+        "friday": "Friday",
+        "unknown": "Unknown"
+      },
+      "status": {
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "quickActive": "Active",
+      "quickInactive": "Inactive",
+      "title": "Work schedules",
+      "summary": {
+        "one": "1 work schedule",
+        "other": "{n} work schedules"
+      },
+      "emptyTitle": "No work schedules yet",
+      "emptyMessage": "Working schedules will show up here.",
+      "searchLabel": "Search work schedules"
+    },
+    "publicHolidays": {
+      "type": {
+        "recurring": "Recurring",
+        "oneOff": "One-off"
+      },
+      "sameDate": "Same date",
+      "yearView": {
+        "title": "Holidays by year",
+        "previous": "Previous year",
+        "next": "Next year",
+        "emptyTitle": "No holidays this year",
+        "emptyMessage": "Nothing is set for this year.",
+        "openTooltip": "View by year",
+        "loadingLabel": "Loading holidays"
+      },
+      "chips": {
+        "recurring": "Type: {value}",
+        "dateFrom": "From {date}",
+        "dateTo": "Until {date}"
+      },
+      "filter": {
+        "recurring": "Type",
+        "recurringOption": "Recurring every year",
+        "oneOffOption": "One-off",
+        "dateFrom": "From",
+        "dateTo": "Until",
+        "title": "Filter public holidays"
+      },
+      "details": {
+        "name": "Name",
+        "date": "Date",
+        "type": "Type",
+        "sectionHoliday": "Holiday",
+        "title": "Public holiday",
+        "loadingLabel": "Loading public holiday"
+      },
+      "title": "Public holidays",
+      "summary": {
+        "one": "1 public holiday",
+        "other": "{n} public holidays"
+      },
+      "emptyTitle": "No public holidays yet",
+      "emptyMessage": "Public holidays will show up here.",
+      "searchLabel": "Search public holidays"
+    },
+    "departments": {
+      "status": {
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "details": {
+        "manager": "Manager",
+        "status": "Status",
+        "created": "Created",
+        "updated": "Last updated",
+        "title": "Department"
+      },
+      "quickActive": "Active",
+      "quickInactive": "Inactive",
+      "title": "Departments",
+      "summary": {
+        "one": "1 department",
+        "other": "{n} departments"
+      },
+      "emptyTitle": "No departments yet",
+      "emptyMessage": "Departments will show up here."
+    },
+    "jobPositions": {
+      "expectedCount": {
+        "one": "1 expected",
+        "other": "{n} expected"
+      },
+      "status": {
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "details": {
+        "expected": "Expected employees",
+        "status": "Status",
+        "created": "Created",
+        "updated": "Last updated",
+        "title": "Job position"
+      },
+      "quickActive": "Active",
+      "quickInactive": "Inactive",
+      "title": "Job positions",
+      "summary": {
+        "one": "1 job position",
+        "other": "{n} job positions"
+      },
+      "emptyTitle": "No job positions yet",
+      "emptyMessage": "Job positions will show up here."
+    },
+    "recruitmentJobs": {
+      "openingsCount": {
+        "one": "1 opening",
+        "other": "{n} openings"
+      },
+      "applicantsCount": {
+        "one": "1 applicant",
+        "other": "{n} applicants"
+      },
+      "viewApplicants": "View applicants",
+      "status": {
+        "draft": "Draft",
+        "open": "Open",
+        "closed": "Closed",
+        "cancelled": "Cancelled",
+        "unknown": "Unknown"
+      },
+      "details": {
+        "position": "Position",
+        "openings": "Openings",
+        "recruiter": "Recruiter",
+        "applicants": "Applicants",
+        "opened": "Opened",
+        "closed": "Closed",
+        "description": "Description",
+        "created": "Created",
+        "title": "Job opening"
+      },
+      "title": "Recruitment jobs",
+      "summary": {
+        "one": "1 recruitment job",
+        "other": "{n} recruitment jobs"
+      },
+      "emptyTitle": "No job openings yet",
+      "emptyMessage": "Job openings will show up here.",
+      "searchLabel": "Search recruitment jobs"
+    },
+    "applicants": {
+      "noInterview": "No interview yet",
+      "interviewOn": "Interview on {date}",
+      "chips": {
+        "jobChip": "Job: {name}",
+        "interviewFrom": "Interview from {date}",
+        "interviewTo": "Interview until {date}"
+      },
+      "cv": {
+        "download": "Download CV",
+        "cancel": "Cancel",
+        "open": "Open CV",
+        "share": "Share CV",
+        "saved": "CV saved",
+        "noApp": "No app can open this file.",
+        "notFound": "The file was not found.",
+        "permission": "Permission denied.",
+        "openFailed": "Couldn't open the file.",
+        "shareFailed": "Couldn't share the file.",
+        "none": "No CV attached"
+      },
+      "stage": {
+        "newApplicant": "New",
+        "screening": "Screening",
+        "interview": "Interview",
+        "offer": "Offer",
+        "hired": "Hired",
+        "refused": "Refused",
+        "unknown": "Unknown"
+      },
+      "filter": {
+        "interviewFrom": "Interview from",
+        "interviewTo": "Interview until",
+        "title": "Filter applicants"
+      },
+      "details": {
+        "email": "Email",
+        "phone": "Phone",
+        "interview": "Interview",
+        "hired": "Hired as employee",
+        "notes": "Notes",
+        "applied": "Applied",
+        "title": "Applicant"
+      },
+      "title": "Applicants",
+      "summary": {
+        "one": "1 applicant",
+        "other": "{n} applicants"
+      },
+      "emptyTitle": "No applicants yet",
+      "emptyMessage": "Applicants will show up here.",
+      "searchLabel": "Search applicants"
+    },
+    "appraisals": {
+      "notRated": "Not rated",
+      "ratingValue": {
+        "one": "{n} star",
+        "other": "{n} stars"
+      },
+      "period": "{start} – {end}",
+      "status": {
+        "draft": "Draft",
+        "inProgress": "In progress",
+        "done": "Done",
+        "cancelled": "Cancelled",
+        "unknown": "Unknown"
+      },
+      "chips": {
+        "rating": "Rating: {value}"
+      },
+      "filter": {
+        "rating": "Rating",
+        "ratingOption": {
+          "one": "{n} star",
+          "other": "{n} stars"
+        },
+        "title": "Filter appraisals"
+      },
+      "details": {
+        "period": "Period",
+        "status": "Status",
+        "rating": "Rating",
+        "reviewer": "Reviewer",
+        "sectionAppraisal": "Appraisal",
+        "goals": "Goals",
+        "employeeFeedback": "Employee feedback",
+        "managerFeedback": "Manager feedback",
+        "sectionFeedback": "Feedback",
+        "employee": "Employee",
+        "created": "Created",
+        "sectionRecord": "Record",
+        "title": "Appraisal",
+        "loadingLabel": "Loading appraisal"
+      },
+      "title": "Appraisals",
+      "summary": {
+        "one": "1 appraisal",
+        "other": "{n} appraisals"
+      },
+      "emptyTitle": "No appraisals yet",
+      "emptyMessage": "Performance appraisals will show up here."
+    },
+    "payrolls": {
+      "period": "{start} – {end}",
+      "notPaidYet": "Not paid yet",
+      "paidOn": "Paid on {date}",
+      "status": {
+        "draft": "Draft",
+        "approved": "Approved",
+        "paid": "Paid",
+        "cancelled": "Cancelled",
+        "unknown": "Unknown"
+      },
+      "details": {
+        "period": "Period",
+        "status": "Status",
+        "payment": "Payment",
+        "sectionPayroll": "Payroll",
+        "baseSalary": "Base salary",
+        "allowances": "Allowances",
+        "deductions": "Deductions",
+        "netPay": "Net pay",
+        "sectionAmounts": "Amounts",
+        "employee": "Employee",
+        "created": "Created",
+        "sectionRecord": "Record",
+        "title": "Payroll",
+        "loadingLabel": "Loading payroll"
+      },
+      "title": "Payrolls",
+      "summary": {
+        "one": "1 payroll",
+        "other": "{n} payrolls"
+      },
+      "emptyTitle": "No payrolls yet",
+      "emptyMessage": "Payroll records will show up here."
+    },
+    "leave": {
+      "period": "{start} – {end}",
+      "daysCount": {
+        "one": "1 day",
+        "other": "{n} days"
+      },
+      "hoursCount": {
+        "one": "1 hour",
+        "other": "{n} hours"
+      },
+      "scope": {
+        "all": "All",
+        "mine": "Mine",
+        "review": "To review"
+      },
+      "balances": {
+        "title": "Leave balances",
+        "openTooltip": "Leave balances",
+        "emptyTitle": "No balances",
+        "emptyMessage": "Leave types with a balance will show up here.",
+        "loadingLabel": "Loading balances",
+        "noLimit": "No limit",
+        "allocated": "Allocated",
+        "used": "Used",
+        "pending": "Pending",
+        "remaining": "Remaining",
+        "validity": "Valid {from} – {to}",
+        "unitDays": "days",
+        "unitHours": "hours",
+        "amount": "{value} {unit}"
+      },
+      "form": {
+        "title": "New leave request",
+        "newRequest": "New request",
+        "type": "Leave type",
+        "from": "From",
+        "fromLabel": "From",
+        "toLabel": "To",
+        "hours": "Hours requested",
+        "hoursHint": "e.g. 2",
+        "hoursInvalid": "Enter the number of hours.",
+        "comment": "Comment (optional)",
+        "saveDraft": "Save as draft",
+        "submit": "Submit request",
+        "typesError": "Couldn't load leave types.",
+        "noTypes": "No leave types are available.",
+        "created": "Request saved",
+        "submitted": "Request submitted"
+      },
+      "preview": {
+        "title": "What this request counts",
+        "counted": "Counted",
+        "weekends": "Weekend days",
+        "holidays": "Public holidays",
+        "requested": "Requested",
+        "balance": "Balance left",
+        "enough": "You have enough balance.",
+        "notEnough": "Not enough balance for this request.",
+        "overlaps": "These dates overlap another request.",
+        "error": "Couldn't preview this request.",
+        "pick": "Pick a type and both dates to see how this request counts."
+      },
+      "actions": {
+        "submit": "Submit",
+        "approve": "Approve",
+        "refuse": "Refuse",
+        "cancel": "Cancel request",
+        "delete": "Delete",
+        "submitTitle": "Submit this request?",
+        "submitMessage": "It will be sent to the approver.",
+        "approveTitle": "Approve this request?",
+        "refuseTitle": "Refuse this request?",
+        "cancelTitle": "Cancel this request?",
+        "cancelMessage": "The request will be cancelled.",
+        "deleteTitle": "Delete this draft?",
+        "deleteMessage": "This draft will be removed for good.",
+        "commentLabel": "Comment (optional)",
+        "back": "Keep it",
+        "doneSubmit": "Request submitted",
+        "doneApprove": "Request approved",
+        "doneRefuse": "Request refused",
+        "doneCancel": "Request cancelled",
+        "doneDelete": "Draft deleted"
+      },
+      "status": {
+        "draft": "Draft",
+        "submitted": "Submitted",
+        "approved": "Approved",
+        "refused": "Refused",
+        "cancelled": "Cancelled",
+        "unknown": "Unknown"
+      },
+      "chips": {
+        "dateFrom": "From {date}",
+        "dateTo": "Until {date}"
+      },
+      "filter": {
+        "dateFrom": "From",
+        "dateTo": "Until",
+        "title": "Filter leave requests"
+      },
+      "details": {
+        "type": "Leave type",
+        "period": "Period",
+        "amount": "Amount",
+        "status": "Status",
+        "sectionRequest": "Request",
+        "approver": "Approver",
+        "employeeComment": "Employee comment",
+        "reviewerComment": "Reviewer comment",
+        "sectionReview": "Review",
+        "employee": "Employee",
+        "created": "Created",
+        "updated": "Last updated",
+        "sectionRecord": "Record",
+        "title": "Leave request",
+        "loadingLabel": "Loading leave request"
+      },
+      "title": "Leave requests",
+      "summary": {
+        "one": "1 leave request",
+        "other": "{n} leave requests"
+      },
+      "emptyTitle": "No leave requests yet",
+      "emptyMessage": "Leave requests will show up here.",
+      "searchLabel": "Search leave requests"
     }
   }
 }

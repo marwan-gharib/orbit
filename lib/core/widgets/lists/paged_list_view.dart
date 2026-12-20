@@ -45,6 +45,7 @@ class PagedListView<T> extends StatelessWidget {
     this.onClearFilters,
     this.summaryBuilder,
     this.skeletonCount = _defaultSkeletonCount,
+    this.bottomPadding,
     super.key,
   }) : assert(
          !isFiltered || (clearFiltersLabel != null && onClearFilters != null),
@@ -52,6 +53,10 @@ class PagedListView<T> extends StatelessWidget {
        );
 
   final PagedListState<T> state;
+
+  /// Space under the last item; defaults to the standard page spacing. Set
+  /// it larger when a floating button covers the end of the list.
+  final double? bottomPadding;
   final Widget Function(BuildContext context, T item, int index) itemBuilder;
 
   /// One skeleton row shaped like the row [itemBuilder] builds.
@@ -104,7 +109,7 @@ class PagedListView<T> extends StatelessWidget {
     AppSpacing.md,
     AppSpacing.sm,
     AppSpacing.md,
-    AppSpacing.xl,
+    bottomPadding ?? AppSpacing.xl,
   );
 
   Widget _loading(BuildContext context) => Semantics(

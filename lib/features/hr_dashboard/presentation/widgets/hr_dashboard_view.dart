@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:orbit/core/animations/loading/animated_progress_bar.dart';
 import 'package:orbit/core/animations/staggered/staggered_list_item.dart';
 import 'package:orbit/core/animations/state/animated_visibility.dart';
-import 'package:orbit/core/animations/overlays/app_bottom_sheet.dart';
 import 'package:orbit/core/errors/failures.dart';
 import 'package:orbit/core/i18n/strings.g.dart';
 import 'package:orbit/core/theme/app_spacing.dart';
@@ -23,8 +22,7 @@ import 'package:orbit/features/hr_dashboard/presentation/widgets/cards/hr_kpi_tr
 import 'package:orbit/features/hr_dashboard/presentation/widgets/cards/hr_payroll_card.dart';
 import 'package:orbit/features/hr_dashboard/presentation/widgets/cards/hr_pipeline_card.dart';
 import 'package:orbit/features/hr_dashboard/presentation/widgets/cards/hr_workforce_card.dart';
-import 'package:orbit/features/hr_dashboard/presentation/widgets/filters/hr_dashboard_filter_bar.dart';
-import 'package:orbit/features/hr_dashboard/presentation/widgets/filters/hr_dashboard_filter_sheet.dart';
+import 'package:orbit/features/hr_dashboard/presentation/widgets/filters/hr_dashboard_filter_panel.dart';
 import 'package:orbit/features/hr_dashboard/presentation/widgets/hr_dashboard_refresh_notice.dart';
 
 /// The dashboard content: filters, pull-to-refresh, a thin progress line
@@ -74,16 +72,6 @@ class _HrDashboardViewState extends State<HrDashboardView> {
     _branches = branchOptions(widget.overview.workforceMix.branch);
   }
 
-  Future<void> _openFilters() async {
-    final result = await AppBottomSheet.show<DashboardFilter>(
-      context: context,
-      isScrollControlled: true,
-      builder: (_) =>
-          HrDashboardFilterSheet(filter: widget.filter, branches: _branches),
-    );
-    if (result != null) widget.onFilterChanged(result);
-  }
-
   @override
   Widget build(BuildContext context) {
     final overview = widget.overview;
@@ -91,19 +79,11 @@ class _HrDashboardViewState extends State<HrDashboardView> {
     final showNotice = failure != null && failure != _dismissed;
 
     final sections = <Widget>[
-      HrDashboardFilterBar(
+      HrDashboardFilterPanel(
         filter: widget.filter,
         shownRangeMonths: overview.rangeMonths,
-        onRangeChanged: (months) => widget.onFilterChanged(
-          DashboardFilter(
-            rangeMonths: months,
-            days: widget.filter.days,
-            branchId: widget.filter.branchId,
-            date: widget.filter.date,
-            currency: widget.filter.currency,
-          ),
-        ),
-        onOpenFilters: _openFilters,
+        branches: _branches,
+        onChanged: widget.onFilterChanged,
       ),
       if (hasNoDashboardData(overview))
         Padding(

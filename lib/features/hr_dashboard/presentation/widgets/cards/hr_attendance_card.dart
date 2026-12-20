@@ -9,7 +9,6 @@ import 'package:orbit/core/animations/selection/selection.dart';
 import 'package:orbit/core/widgets/charts/charts.dart';
 import 'package:orbit/features/hr_dashboard/domain/entities/dashboard_overview_entity.dart';
 import 'package:orbit/features/hr_dashboard/presentation/pure/chart_bucket.dart';
-import 'package:orbit/features/hr_dashboard/presentation/pure/dashboard_insights.dart';
 import 'package:orbit/features/hr_dashboard/presentation/widgets/common/buckets_card_body.dart';
 import 'package:orbit/features/hr_dashboard/presentation/widgets/common/empty_card_note.dart';
 import 'package:orbit/features/hr_dashboard/presentation/widgets/common/hr_dashboard_section.dart';
