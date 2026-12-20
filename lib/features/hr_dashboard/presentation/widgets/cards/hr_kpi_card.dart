@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:orbit/core/i18n/strings.g.dart';
 import 'package:orbit/core/theme/app_radius.dart';
 import 'package:orbit/core/theme/app_spacing.dart';
 import 'package:orbit/core/theme/extensions/colors_extension.dart';
 import 'package:orbit/core/theme/extensions/text_styles_extension.dart';
-import 'package:orbit/core/utils/formatters.dart';
 import 'package:orbit/core/animations/state/animated_counter.dart';
 import 'package:orbit/core/widgets/app_card.dart';
 import 'package:orbit/features/hr_dashboard/presentation/constants/hr_dashboard_layout.dart';

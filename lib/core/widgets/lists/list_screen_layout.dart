@@ -11,6 +11,8 @@ class ListScreenLayout extends StatelessWidget {
     required this.list,
     this.header,
     this.activeFilters,
+    this.actions,
+    this.floatingActionButton,
     super.key,
   });
 
@@ -22,6 +24,12 @@ class ListScreenLayout extends StatelessWidget {
   /// Usually an `ActiveFilterChips`.
   final Widget? activeFilters;
 
+  /// Icon buttons at the end of the app bar.
+  final List<Widget>? actions;
+
+  /// Primary action of the screen, such as "new request".
+  final Widget? floatingActionButton;
+
   /// Usually a `PagedListView`; it must be able to take the remaining height.
   final Widget list;
 
@@ -30,7 +38,8 @@ class ListScreenLayout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(title)),
+      appBar: AppBar(title: Text(title), actions: actions),
+      floatingActionButton: floatingActionButton,
       body: SafeArea(
         child: Align(
           alignment: AlignmentDirectional.topCenter,

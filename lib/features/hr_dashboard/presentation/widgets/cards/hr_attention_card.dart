@@ -1,29 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:orbit/core/i18n/strings.g.dart';
-import 'package:orbit/core/theme/app_radius.dart';
 import 'package:orbit/core/theme/app_spacing.dart';
 import 'package:orbit/core/theme/extensions/colors_extension.dart';
 import 'package:orbit/core/theme/extensions/text_styles_extension.dart';
-import 'package:orbit/core/utils/formatters.dart';
-import 'package:orbit/core/widgets/charts/charts.dart';
-import 'package:orbit/features/hr_dashboard/domain/entities/dashboard_overview_entity.dart';
-import 'package:orbit/features/hr_dashboard/presentation/pure/chart_bucket.dart';
-import 'package:orbit/features/hr_dashboard/presentation/pure/dashboard_insights.dart';
-import 'package:orbit/features/hr_dashboard/presentation/widgets/common/buckets_card_body.dart';
-import 'package:orbit/features/hr_dashboard/presentation/widgets/common/empty_card_note.dart';
 import 'package:orbit/features/hr_dashboard/presentation/widgets/common/hr_dashboard_section.dart';
 import 'package:orbit/features/hr_dashboard/presentation/widgets/common/view_selector.dart';
 import 'package:orbit/features/hr_dashboard/presentation/widgets/common/view_switcher.dart';
-import 'package:orbit/features/hr_dashboard/presentation/widgets/views/series_bars_view.dart';
-import 'package:orbit/features/hr_dashboard/presentation/widgets/views/series_line_view.dart';
-import 'package:orbit/features/hr_dashboard/presentation/widgets/views/series_table_view.dart';
-import 'package:go_router/go_router.dart';
 import 'package:orbit/core/animations/animations.dart';
-import 'package:orbit/core/router/route_paths.dart';
-import 'package:orbit/core/widgets/app_card.dart';
+import 'package:orbit/core/router/hr_route_locations.dart';
 import 'package:orbit/features/hr_dashboard/domain/entities/dashboard_attention_entity.dart';
 import 'package:orbit/features/hr_dashboard/presentation/widgets/cards/attention_tile.dart';
-import 'package:orbit/features/hr_dashboard/presentation/constants/hr_dashboard_layout.dart';
 
 enum _AttentionView { grid, list }
 
@@ -60,28 +46,28 @@ class _HrAttentionCardState extends State<HrAttentionCard> {
         colors.warning,
         t.attention.documents,
         a.documentsExpiring,
-        RoutePaths.hrDocuments,
+        HrRouteLocations.documents(),
       ),
       AttentionItem(
         Icons.event_busy_rounded,
         colors.error,
         t.attention.contracts,
         a.contractsEnding,
-        RoutePaths.hrContracts,
+        HrRouteLocations.contracts(),
       ),
       AttentionItem(
         Icons.rate_review_rounded,
         colors.primary,
         t.attention.appraisals,
         a.appraisalsInProgress,
-        null,
+        HrRouteLocations.appraisals(status: 'inProgress'),
       ),
       AttentionItem(
         Icons.receipt_long_rounded,
         colors.success,
         t.attention.payrolls,
         a.payrollDrafts,
-        null,
+        HrRouteLocations.payrolls(status: 'draft'),
       ),
     ];
 

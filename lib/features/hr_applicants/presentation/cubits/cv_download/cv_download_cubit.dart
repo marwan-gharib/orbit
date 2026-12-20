@@ -75,6 +75,11 @@ class CvDownloadCubit extends Cubit<CvDownloadState> {
     );
   }
 
+  /// Back to idle once the screen has handled the last result.
+  void reset() {
+    if (state is! CvDownloadLoading) emit(const CvDownloadInitial());
+  }
+
   void cancel() {
     final token = _token;
     if (token == null) return;

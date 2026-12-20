@@ -6,9 +6,8 @@ import 'package:orbit/core/animations/state/animated_visibility.dart';
 import 'package:orbit/core/animations/tokens/app_curves.dart';
 import 'package:orbit/core/animations/tokens/app_durations.dart';
 import 'package:orbit/core/i18n/strings.g.dart';
-import 'package:orbit/core/router/route_paths.dart';
 import 'package:orbit/core/theme/extensions/colors_extension.dart';
-import 'package:orbit/features/hr_hub/presentation/widgets/hr_section.dart';
+import 'package:orbit/features/hr_hub/presentation/widgets/hr_shell_sections.dart';
 import 'package:orbit/features/hr_hub/presentation/widgets/hr_sections_tab.dart';
 
 /// The HR shell: Dashboard, People, Time and Talent tabs (state kept alive)
@@ -53,84 +52,6 @@ class _HrShellState extends State<HrShell> with SingleTickerProviderStateMixin {
     return false;
   }
 
-  List<HrSection> _peopleSections(BuildContext context) {
-    final t = context.t.hr.hub;
-    final c = context.colors;
-    return [
-      HrSection(
-        icon: Icons.groups_rounded,
-        title: t.employees.title,
-        description: t.employees.description,
-        accent: c.primaryContainer,
-        onAccent: c.onPrimaryContainer,
-        route: RoutePaths.hrEmployees,
-      ),
-      HrSection(
-        icon: Icons.description_rounded,
-        title: t.contracts.title,
-        description: t.contracts.description,
-        accent: c.secondaryContainer,
-        onAccent: c.onSecondaryContainer,
-        route: RoutePaths.hrContracts,
-      ),
-      HrSection(
-        icon: Icons.folder_rounded,
-        title: t.documents.title,
-        description: t.documents.description,
-        accent: c.warningContainer,
-        onAccent: c.onWarningContainer,
-        route: RoutePaths.hrDocuments,
-      ),
-      HrSection(
-        icon: Icons.history_rounded,
-        title: t.history.title,
-        description: t.history.description,
-        accent: c.primaryContainer,
-        onAccent: c.onPrimaryContainer,
-        route: RoutePaths.hrHistory,
-      ),
-      HrSection(
-        icon: Icons.category_rounded,
-        title: t.skillCategories.title,
-        description: t.skillCategories.description,
-        accent: c.secondaryContainer,
-        onAccent: c.onSecondaryContainer,
-        route: RoutePaths.hrSkillCategories,
-      ),
-      HrSection(
-        icon: Icons.psychology_rounded,
-        title: t.skills.title,
-        description: t.skills.description,
-        accent: c.successContainer,
-        onAccent: c.onSuccessContainer,
-        route: RoutePaths.hrSkills,
-      ),
-      HrSection(
-        icon: Icons.stars_rounded,
-        title: t.employeeSkills.title,
-        description: t.employeeSkills.description,
-        accent: c.warningContainer,
-        onAccent: c.onWarningContainer,
-        route: RoutePaths.hrEmployeeSkills,
-      ),
-    ];
-  }
-
-  List<HrSection> _timeSections(BuildContext context) {
-    final t = context.t.hr.hub;
-    final c = context.colors;
-    return [
-      HrSection(
-        icon: Icons.event_available_rounded,
-        title: t.attendance.title,
-        description: t.attendance.description,
-        accent: c.successContainer,
-        onAccent: c.onSuccessContainer,
-        route: RoutePaths.hrAttendance,
-      ),
-    ];
-  }
-
   @override
   Widget build(BuildContext context) {
     final t = context.t.hr;
@@ -163,9 +84,7 @@ class _HrShellState extends State<HrShell> with SingleTickerProviderStateMixin {
                     title: t.shell.people.title,
                     subtitle: t.shell.people.subtitle,
                     icon: Icons.badge_rounded,
-                    sections: _peopleSections(context),
-                    emptyTitle: t.shell.talent.soonTitle,
-                    emptyMessage: t.shell.talent.soonMessage,
+                    sections: HrShellSections.people(context),
                   ),
                 ),
                 _KeepAlive(
@@ -173,9 +92,7 @@ class _HrShellState extends State<HrShell> with SingleTickerProviderStateMixin {
                     title: t.shell.time.title,
                     subtitle: t.shell.time.subtitle,
                     icon: Icons.schedule_rounded,
-                    sections: _timeSections(context),
-                    emptyTitle: t.shell.talent.soonTitle,
-                    emptyMessage: t.shell.talent.soonMessage,
+                    sections: HrShellSections.time(context),
                   ),
                 ),
                 _KeepAlive(
@@ -183,9 +100,7 @@ class _HrShellState extends State<HrShell> with SingleTickerProviderStateMixin {
                     title: t.shell.talent.title,
                     subtitle: t.shell.talent.subtitle,
                     icon: Icons.workspace_premium_rounded,
-                    sections: const [],
-                    emptyTitle: t.shell.talent.soonTitle,
-                    emptyMessage: t.shell.talent.soonMessage,
+                    sections: HrShellSections.talent(context),
                   ),
                 ),
               ],

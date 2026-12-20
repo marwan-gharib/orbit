@@ -27,6 +27,20 @@ abstract final class HrRouteLocations {
   /// Query parameter of the employee skills list: the skill's display name.
   static const String skillNameParam = 'skillName';
 
+  /// Query parameter of the applicants list: only applicants of this job.
+  static const String jobIdParam = 'jobId';
+
+  /// Query parameter of the applicants list: the job's title, shown on the
+  /// filter chip.
+  static const String jobTitleParam = 'jobTitle';
+
+  /// Query parameter of the year view of public holidays.
+  static const String yearParam = 'year';
+
+  /// Query parameter of the appraisals and payrolls lists: the status to
+  /// start with, by its enum name (for example `inProgress`).
+  static const String statusParam = 'status';
+
   /// Path parameter of the details routes.
   static const String idParam = 'id';
 
@@ -41,6 +55,54 @@ abstract final class HrRouteLocations {
 
   static String historyDetails(int historyId) =>
       _withId(RoutePaths.hrHistoryDetails, historyId);
+
+  static String workScheduleDetails(int scheduleId) =>
+      _withId(RoutePaths.hrWorkScheduleDetails, scheduleId);
+
+  static String publicHolidayDetails(int holidayId) =>
+      _withId(RoutePaths.hrPublicHolidayDetails, holidayId);
+
+  static String publicHolidaysYear(int year) =>
+      _location(RoutePaths.hrPublicHolidaysYear, {yearParam: year});
+
+  static String leaveDetails(int leaveId) =>
+      _withId(RoutePaths.hrLeaveDetails, leaveId);
+
+  static String appraisalDetails(int appraisalId) =>
+      _withId(RoutePaths.hrAppraisalDetails, appraisalId);
+
+  static String payrollDetails(int payrollId) =>
+      _withId(RoutePaths.hrPayrollDetails, payrollId);
+
+  static String applicants({int? jobId, String? jobTitle}) => _location(
+    RoutePaths.hrApplicants,
+    {jobIdParam: jobId, jobTitleParam: jobTitle},
+  );
+
+  static String leave({int? employeeId, String? employeeName}) => _location(
+    RoutePaths.hrLeave,
+    {employeeIdParam: employeeId, employeeNameParam: employeeName},
+  );
+
+  static String appraisals({
+    int? employeeId,
+    String? employeeName,
+    String? status,
+  }) => _location(RoutePaths.hrAppraisals, {
+    employeeIdParam: employeeId,
+    employeeNameParam: employeeName,
+    statusParam: status,
+  });
+
+  static String payrolls({
+    int? employeeId,
+    String? employeeName,
+    String? status,
+  }) => _location(RoutePaths.hrPayrolls, {
+    employeeIdParam: employeeId,
+    employeeNameParam: employeeName,
+    statusParam: status,
+  });
 
   static String skills({int? categoryId, String? categoryName}) => _location(
     RoutePaths.hrSkills,

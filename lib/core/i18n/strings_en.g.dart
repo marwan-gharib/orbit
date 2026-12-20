@@ -337,6 +337,15 @@ class Translations$hr$en {
 	late final Translations$hr$history$en history = Translations$hr$history$en._(_root);
 	late final Translations$hr$shell$en shell = Translations$hr$shell$en._(_root);
 	late final Translations$hr$dashboard$en dashboard = Translations$hr$dashboard$en._(_root);
+	late final Translations$hr$workSchedules$en workSchedules = Translations$hr$workSchedules$en._(_root);
+	late final Translations$hr$publicHolidays$en publicHolidays = Translations$hr$publicHolidays$en._(_root);
+	late final Translations$hr$departments$en departments = Translations$hr$departments$en._(_root);
+	late final Translations$hr$jobPositions$en jobPositions = Translations$hr$jobPositions$en._(_root);
+	late final Translations$hr$recruitmentJobs$en recruitmentJobs = Translations$hr$recruitmentJobs$en._(_root);
+	late final Translations$hr$applicants$en applicants = Translations$hr$applicants$en._(_root);
+	late final Translations$hr$appraisals$en appraisals = Translations$hr$appraisals$en._(_root);
+	late final Translations$hr$payrolls$en payrolls = Translations$hr$payrolls$en._(_root);
+	late final Translations$hr$leave$en leave = Translations$hr$leave$en._(_root);
 }
 
 // Path: app.homePlaceholder
@@ -1081,6 +1090,15 @@ class Translations$hr$hub$en {
 	late final Translations$hr$hub$contracts$en contracts = Translations$hr$hub$contracts$en._(_root);
 	late final Translations$hr$hub$documents$en documents = Translations$hr$hub$documents$en._(_root);
 	late final Translations$hr$hub$history$en history = Translations$hr$hub$history$en._(_root);
+	late final Translations$hr$hub$workSchedules$en workSchedules = Translations$hr$hub$workSchedules$en._(_root);
+	late final Translations$hr$hub$publicHolidays$en publicHolidays = Translations$hr$hub$publicHolidays$en._(_root);
+	late final Translations$hr$hub$departments$en departments = Translations$hr$hub$departments$en._(_root);
+	late final Translations$hr$hub$jobPositions$en jobPositions = Translations$hr$hub$jobPositions$en._(_root);
+	late final Translations$hr$hub$recruitmentJobs$en recruitmentJobs = Translations$hr$hub$recruitmentJobs$en._(_root);
+	late final Translations$hr$hub$applicants$en applicants = Translations$hr$hub$applicants$en._(_root);
+	late final Translations$hr$hub$appraisals$en appraisals = Translations$hr$hub$appraisals$en._(_root);
+	late final Translations$hr$hub$payrolls$en payrolls = Translations$hr$hub$payrolls$en._(_root);
+	late final Translations$hr$hub$leave$en leave = Translations$hr$hub$leave$en._(_root);
 }
 
 // Path: hr.employees
@@ -1439,6 +1457,387 @@ class Translations$hr$dashboard$en {
 	late final Translations$hr$dashboard$departments$en departments = Translations$hr$dashboard$departments$en._(_root);
 	late final Translations$hr$dashboard$payroll$en payroll = Translations$hr$dashboard$payroll$en._(_root);
 	late final Translations$hr$dashboard$pipeline$en pipeline = Translations$hr$dashboard$pipeline$en._(_root);
+}
+
+// Path: hr.workSchedules
+class Translations$hr$workSchedules$en {
+	Translations$hr$workSchedules$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: '{value} h / week'
+	String hoursPerWeek({required Object value}) => '${value} h / week';
+
+	/// en: '(one) {1 employee} (other) {{n} employees}'
+	String employeesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '1 employee',
+		other: '${n} employees',
+	);
+
+	/// en: '(one) {1 contract} (other) {{n} contracts}'
+	String contractsCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '1 contract',
+		other: '${n} contracts',
+	);
+
+	/// en: 'No break'
+	String get noBreak => 'No break';
+
+	/// en: '{n} min break'
+	String breakMinutes({required Object n}) => '${n} min break';
+
+	/// en: '{start} – {end}'
+	String timeRange({required Object start, required Object end}) => '${start} – ${end}';
+
+	late final Translations$hr$workSchedules$details$en details = Translations$hr$workSchedules$details$en._(_root);
+	late final Translations$hr$workSchedules$days$en days = Translations$hr$workSchedules$days$en._(_root);
+	late final Translations$hr$workSchedules$status$en status = Translations$hr$workSchedules$status$en._(_root);
+
+	/// en: 'Active'
+	String get quickActive => 'Active';
+
+	/// en: 'Inactive'
+	String get quickInactive => 'Inactive';
+
+	/// en: 'Work schedules'
+	String get title => 'Work schedules';
+
+	/// en: '(one) {1 work schedule} (other) {{n} work schedules}'
+	String summary({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '1 work schedule',
+		other: '${n} work schedules',
+	);
+
+	/// en: 'No work schedules yet'
+	String get emptyTitle => 'No work schedules yet';
+
+	/// en: 'Working schedules will show up here.'
+	String get emptyMessage => 'Working schedules will show up here.';
+
+	/// en: 'Search work schedules'
+	String get searchLabel => 'Search work schedules';
+}
+
+// Path: hr.publicHolidays
+class Translations$hr$publicHolidays$en {
+	Translations$hr$publicHolidays$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	late final Translations$hr$publicHolidays$type$en type = Translations$hr$publicHolidays$type$en._(_root);
+
+	/// en: 'Same date'
+	String get sameDate => 'Same date';
+
+	late final Translations$hr$publicHolidays$yearView$en yearView = Translations$hr$publicHolidays$yearView$en._(_root);
+	late final Translations$hr$publicHolidays$chips$en chips = Translations$hr$publicHolidays$chips$en._(_root);
+	late final Translations$hr$publicHolidays$filter$en filter = Translations$hr$publicHolidays$filter$en._(_root);
+	late final Translations$hr$publicHolidays$details$en details = Translations$hr$publicHolidays$details$en._(_root);
+
+	/// en: 'Public holidays'
+	String get title => 'Public holidays';
+
+	/// en: '(one) {1 public holiday} (other) {{n} public holidays}'
+	String summary({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '1 public holiday',
+		other: '${n} public holidays',
+	);
+
+	/// en: 'No public holidays yet'
+	String get emptyTitle => 'No public holidays yet';
+
+	/// en: 'Public holidays will show up here.'
+	String get emptyMessage => 'Public holidays will show up here.';
+
+	/// en: 'Search public holidays'
+	String get searchLabel => 'Search public holidays';
+}
+
+// Path: hr.departments
+class Translations$hr$departments$en {
+	Translations$hr$departments$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	late final Translations$hr$departments$status$en status = Translations$hr$departments$status$en._(_root);
+	late final Translations$hr$departments$details$en details = Translations$hr$departments$details$en._(_root);
+
+	/// en: 'Active'
+	String get quickActive => 'Active';
+
+	/// en: 'Inactive'
+	String get quickInactive => 'Inactive';
+
+	/// en: 'Departments'
+	String get title => 'Departments';
+
+	/// en: '(one) {1 department} (other) {{n} departments}'
+	String summary({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '1 department',
+		other: '${n} departments',
+	);
+
+	/// en: 'No departments yet'
+	String get emptyTitle => 'No departments yet';
+
+	/// en: 'Departments will show up here.'
+	String get emptyMessage => 'Departments will show up here.';
+}
+
+// Path: hr.jobPositions
+class Translations$hr$jobPositions$en {
+	Translations$hr$jobPositions$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: '(one) {1 expected} (other) {{n} expected}'
+	String expectedCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '1 expected',
+		other: '${n} expected',
+	);
+
+	late final Translations$hr$jobPositions$status$en status = Translations$hr$jobPositions$status$en._(_root);
+	late final Translations$hr$jobPositions$details$en details = Translations$hr$jobPositions$details$en._(_root);
+
+	/// en: 'Active'
+	String get quickActive => 'Active';
+
+	/// en: 'Inactive'
+	String get quickInactive => 'Inactive';
+
+	/// en: 'Job positions'
+	String get title => 'Job positions';
+
+	/// en: '(one) {1 job position} (other) {{n} job positions}'
+	String summary({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '1 job position',
+		other: '${n} job positions',
+	);
+
+	/// en: 'No job positions yet'
+	String get emptyTitle => 'No job positions yet';
+
+	/// en: 'Job positions will show up here.'
+	String get emptyMessage => 'Job positions will show up here.';
+}
+
+// Path: hr.recruitmentJobs
+class Translations$hr$recruitmentJobs$en {
+	Translations$hr$recruitmentJobs$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: '(one) {1 opening} (other) {{n} openings}'
+	String openingsCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '1 opening',
+		other: '${n} openings',
+	);
+
+	/// en: '(one) {1 applicant} (other) {{n} applicants}'
+	String applicantsCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '1 applicant',
+		other: '${n} applicants',
+	);
+
+	/// en: 'View applicants'
+	String get viewApplicants => 'View applicants';
+
+	late final Translations$hr$recruitmentJobs$status$en status = Translations$hr$recruitmentJobs$status$en._(_root);
+	late final Translations$hr$recruitmentJobs$details$en details = Translations$hr$recruitmentJobs$details$en._(_root);
+
+	/// en: 'Recruitment jobs'
+	String get title => 'Recruitment jobs';
+
+	/// en: '(one) {1 recruitment job} (other) {{n} recruitment jobs}'
+	String summary({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '1 recruitment job',
+		other: '${n} recruitment jobs',
+	);
+
+	/// en: 'No job openings yet'
+	String get emptyTitle => 'No job openings yet';
+
+	/// en: 'Job openings will show up here.'
+	String get emptyMessage => 'Job openings will show up here.';
+
+	/// en: 'Search recruitment jobs'
+	String get searchLabel => 'Search recruitment jobs';
+}
+
+// Path: hr.applicants
+class Translations$hr$applicants$en {
+	Translations$hr$applicants$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'No interview yet'
+	String get noInterview => 'No interview yet';
+
+	/// en: 'Interview on {date}'
+	String interviewOn({required Object date}) => 'Interview on ${date}';
+
+	late final Translations$hr$applicants$chips$en chips = Translations$hr$applicants$chips$en._(_root);
+	late final Translations$hr$applicants$cv$en cv = Translations$hr$applicants$cv$en._(_root);
+	late final Translations$hr$applicants$stage$en stage = Translations$hr$applicants$stage$en._(_root);
+	late final Translations$hr$applicants$filter$en filter = Translations$hr$applicants$filter$en._(_root);
+	late final Translations$hr$applicants$details$en details = Translations$hr$applicants$details$en._(_root);
+
+	/// en: 'Applicants'
+	String get title => 'Applicants';
+
+	/// en: '(one) {1 applicant} (other) {{n} applicants}'
+	String summary({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '1 applicant',
+		other: '${n} applicants',
+	);
+
+	/// en: 'No applicants yet'
+	String get emptyTitle => 'No applicants yet';
+
+	/// en: 'Applicants will show up here.'
+	String get emptyMessage => 'Applicants will show up here.';
+
+	/// en: 'Search applicants'
+	String get searchLabel => 'Search applicants';
+}
+
+// Path: hr.appraisals
+class Translations$hr$appraisals$en {
+	Translations$hr$appraisals$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Not rated'
+	String get notRated => 'Not rated';
+
+	/// en: '(one) {{n} star} (other) {{n} stars}'
+	String ratingValue({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} star',
+		other: '${n} stars',
+	);
+
+	/// en: '{start} – {end}'
+	String period({required Object start, required Object end}) => '${start} – ${end}';
+
+	late final Translations$hr$appraisals$status$en status = Translations$hr$appraisals$status$en._(_root);
+	late final Translations$hr$appraisals$chips$en chips = Translations$hr$appraisals$chips$en._(_root);
+	late final Translations$hr$appraisals$filter$en filter = Translations$hr$appraisals$filter$en._(_root);
+	late final Translations$hr$appraisals$details$en details = Translations$hr$appraisals$details$en._(_root);
+
+	/// en: 'Appraisals'
+	String get title => 'Appraisals';
+
+	/// en: '(one) {1 appraisal} (other) {{n} appraisals}'
+	String summary({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '1 appraisal',
+		other: '${n} appraisals',
+	);
+
+	/// en: 'No appraisals yet'
+	String get emptyTitle => 'No appraisals yet';
+
+	/// en: 'Performance appraisals will show up here.'
+	String get emptyMessage => 'Performance appraisals will show up here.';
+}
+
+// Path: hr.payrolls
+class Translations$hr$payrolls$en {
+	Translations$hr$payrolls$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: '{start} – {end}'
+	String period({required Object start, required Object end}) => '${start} – ${end}';
+
+	/// en: 'Not paid yet'
+	String get notPaidYet => 'Not paid yet';
+
+	/// en: 'Paid on {date}'
+	String paidOn({required Object date}) => 'Paid on ${date}';
+
+	late final Translations$hr$payrolls$status$en status = Translations$hr$payrolls$status$en._(_root);
+	late final Translations$hr$payrolls$details$en details = Translations$hr$payrolls$details$en._(_root);
+
+	/// en: 'Payrolls'
+	String get title => 'Payrolls';
+
+	/// en: '(one) {1 payroll} (other) {{n} payrolls}'
+	String summary({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '1 payroll',
+		other: '${n} payrolls',
+	);
+
+	/// en: 'No payrolls yet'
+	String get emptyTitle => 'No payrolls yet';
+
+	/// en: 'Payroll records will show up here.'
+	String get emptyMessage => 'Payroll records will show up here.';
+}
+
+// Path: hr.leave
+class Translations$hr$leave$en {
+	Translations$hr$leave$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: '{start} – {end}'
+	String period({required Object start, required Object end}) => '${start} – ${end}';
+
+	/// en: '(one) {1 day} (other) {{n} days}'
+	String daysCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '1 day',
+		other: '${n} days',
+	);
+
+	/// en: '(one) {1 hour} (other) {{n} hours}'
+	String hoursCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '1 hour',
+		other: '${n} hours',
+	);
+
+	late final Translations$hr$leave$scope$en scope = Translations$hr$leave$scope$en._(_root);
+	late final Translations$hr$leave$balances$en balances = Translations$hr$leave$balances$en._(_root);
+	late final Translations$hr$leave$form$en form = Translations$hr$leave$form$en._(_root);
+	late final Translations$hr$leave$preview$en preview = Translations$hr$leave$preview$en._(_root);
+	late final Translations$hr$leave$actions$en actions = Translations$hr$leave$actions$en._(_root);
+	late final Translations$hr$leave$status$en status = Translations$hr$leave$status$en._(_root);
+	late final Translations$hr$leave$chips$en chips = Translations$hr$leave$chips$en._(_root);
+	late final Translations$hr$leave$filter$en filter = Translations$hr$leave$filter$en._(_root);
+	late final Translations$hr$leave$details$en details = Translations$hr$leave$details$en._(_root);
+
+	/// en: 'Leave requests'
+	String get title => 'Leave requests';
+
+	/// en: '(one) {1 leave request} (other) {{n} leave requests}'
+	String summary({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '1 leave request',
+		other: '${n} leave requests',
+	);
+
+	/// en: 'No leave requests yet'
+	String get emptyTitle => 'No leave requests yet';
+
+	/// en: 'Leave requests will show up here.'
+	String get emptyMessage => 'Leave requests will show up here.';
+
+	/// en: 'Search leave requests'
+	String get searchLabel => 'Search leave requests';
 }
 
 // Path: auth.login.a11y
@@ -2123,6 +2522,141 @@ class Translations$hr$hub$history$en {
 
 	/// en: 'Promotions, transfers and other changes'
 	String get description => 'Promotions, transfers and other changes';
+}
+
+// Path: hr.hub.workSchedules
+class Translations$hr$hub$workSchedules$en {
+	Translations$hr$hub$workSchedules$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Work schedules'
+	String get title => 'Work schedules';
+
+	/// en: 'Weekly working hours and daily shifts'
+	String get description => 'Weekly working hours and daily shifts';
+}
+
+// Path: hr.hub.publicHolidays
+class Translations$hr$hub$publicHolidays$en {
+	Translations$hr$hub$publicHolidays$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Public holidays'
+	String get title => 'Public holidays';
+
+	/// en: 'Official days off, one-off and yearly'
+	String get description => 'Official days off, one-off and yearly';
+}
+
+// Path: hr.hub.departments
+class Translations$hr$hub$departments$en {
+	Translations$hr$hub$departments$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Departments'
+	String get title => 'Departments';
+
+	/// en: 'Company structure and department managers'
+	String get description => 'Company structure and department managers';
+}
+
+// Path: hr.hub.jobPositions
+class Translations$hr$hub$jobPositions$en {
+	Translations$hr$hub$jobPositions$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Job positions'
+	String get title => 'Job positions';
+
+	/// en: 'Roles and how many people each needs'
+	String get description => 'Roles and how many people each needs';
+}
+
+// Path: hr.hub.recruitmentJobs
+class Translations$hr$hub$recruitmentJobs$en {
+	Translations$hr$hub$recruitmentJobs$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Recruitment jobs'
+	String get title => 'Recruitment jobs';
+
+	/// en: 'Open positions you are hiring for'
+	String get description => 'Open positions you are hiring for';
+}
+
+// Path: hr.hub.applicants
+class Translations$hr$hub$applicants$en {
+	Translations$hr$hub$applicants$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Applicants'
+	String get title => 'Applicants';
+
+	/// en: 'Candidates and where they are in hiring'
+	String get description => 'Candidates and where they are in hiring';
+}
+
+// Path: hr.hub.appraisals
+class Translations$hr$hub$appraisals$en {
+	Translations$hr$hub$appraisals$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Appraisals'
+	String get title => 'Appraisals';
+
+	/// en: 'Performance reviews and ratings'
+	String get description => 'Performance reviews and ratings';
+}
+
+// Path: hr.hub.payrolls
+class Translations$hr$hub$payrolls$en {
+	Translations$hr$hub$payrolls$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Payrolls'
+	String get title => 'Payrolls';
+
+	/// en: 'Monthly pay records and their status'
+	String get description => 'Monthly pay records and their status';
+}
+
+// Path: hr.hub.leave
+class Translations$hr$hub$leave$en {
+	Translations$hr$hub$leave$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Leave requests'
+	String get title => 'Leave requests';
+
+	/// en: 'Time-off requests, balances and approvals'
+	String get description => 'Time-off requests, balances and approvals';
 }
 
 // Path: hr.employees.searchFields
@@ -3091,12 +3625,6 @@ class Translations$hr$shell$talent$en {
 
 	/// en: 'Recruitment, appraisals and payroll'
 	String get subtitle => 'Recruitment, appraisals and payroll';
-
-	/// en: 'Coming in the next update'
-	String get soonTitle => 'Coming in the next update';
-
-	/// en: 'Recruitment, appraisals and payroll screens are on their way. Their figures already show on the dashboard.'
-	String get soonMessage => 'Recruitment, appraisals and payroll screens are on their way. Their figures already show on the dashboard.';
 }
 
 // Path: hr.dashboard.empty
@@ -3122,8 +3650,11 @@ class Translations$hr$dashboard$filters$en {
 
 	// Translations
 
-	/// en: 'Dashboard filters'
-	String get sheetTitle => 'Dashboard filters';
+	/// en: 'Overview filters'
+	String get title => 'Overview filters';
+
+	/// en: 'Period'
+	String get period => 'Period';
 
 	/// en: '6 months'
 	String get months6 => '6 months';
@@ -3134,26 +3665,11 @@ class Translations$hr$dashboard$filters$en {
 	/// en: 'Branch'
 	String get branch => 'Branch';
 
-	/// en: 'Date'
-	String get date => 'Date';
+	/// en: 'All branches'
+	String get allBranches => 'All branches';
 
-	/// en: 'Days in the attendance trend'
-	String get days => 'Days in the attendance trend';
-
-	/// en: 'Currency'
-	String get currency => 'Currency';
-
-	/// en: '3-letter code, e.g. EGP'
-	String get currencyHint => '3-letter code, e.g. EGP';
-
-	/// en: 'Use a 3-letter currency code.'
-	String get currencyInvalid => 'Use a 3-letter currency code.';
-
-	/// en: '(one) {{n} day} (other) {{n} days}'
-	String daysOption({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
-		one: '${n} day',
-		other: '${n} days',
-	);
+	/// en: '{period} · {branch}'
+	String summary({required Object period, required Object branch}) => '${period} · ${branch}';
 }
 
 // Path: hr.dashboard.common
@@ -3514,6 +4030,1026 @@ class Translations$hr$dashboard$pipeline$en {
 
 	/// en: 'Candidates'
 	String get candidates => 'Candidates';
+}
+
+// Path: hr.workSchedules.details
+class Translations$hr$workSchedules$details$en {
+	Translations$hr$workSchedules$details$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Working days'
+	String get sectionDays => 'Working days';
+
+	/// en: 'No working days are set.'
+	String get noDays => 'No working days are set.';
+
+	/// en: 'Name'
+	String get name => 'Name';
+
+	/// en: 'Timezone'
+	String get timezone => 'Timezone';
+
+	/// en: 'Hours per week'
+	String get hours => 'Hours per week';
+
+	/// en: 'Status'
+	String get status => 'Status';
+
+	/// en: 'Schedule'
+	String get sectionSchedule => 'Schedule';
+
+	/// en: 'Employees'
+	String get employees => 'Employees';
+
+	/// en: 'Contracts'
+	String get contracts => 'Contracts';
+
+	/// en: 'In use by'
+	String get sectionUsage => 'In use by';
+
+	/// en: 'Work schedule'
+	String get title => 'Work schedule';
+
+	/// en: 'Loading work schedule'
+	String get loadingLabel => 'Loading work schedule';
+}
+
+// Path: hr.workSchedules.days
+class Translations$hr$workSchedules$days$en {
+	Translations$hr$workSchedules$days$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Saturday'
+	String get saturday => 'Saturday';
+
+	/// en: 'Sunday'
+	String get sunday => 'Sunday';
+
+	/// en: 'Monday'
+	String get monday => 'Monday';
+
+	/// en: 'Tuesday'
+	String get tuesday => 'Tuesday';
+
+	/// en: 'Wednesday'
+	String get wednesday => 'Wednesday';
+
+	/// en: 'Thursday'
+	String get thursday => 'Thursday';
+
+	/// en: 'Friday'
+	String get friday => 'Friday';
+
+	/// en: 'Unknown'
+	String get unknown => 'Unknown';
+}
+
+// Path: hr.workSchedules.status
+class Translations$hr$workSchedules$status$en {
+	Translations$hr$workSchedules$status$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Active'
+	String get active => 'Active';
+
+	/// en: 'Inactive'
+	String get inactive => 'Inactive';
+}
+
+// Path: hr.publicHolidays.type
+class Translations$hr$publicHolidays$type$en {
+	Translations$hr$publicHolidays$type$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Recurring'
+	String get recurring => 'Recurring';
+
+	/// en: 'One-off'
+	String get oneOff => 'One-off';
+}
+
+// Path: hr.publicHolidays.yearView
+class Translations$hr$publicHolidays$yearView$en {
+	Translations$hr$publicHolidays$yearView$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Holidays by year'
+	String get title => 'Holidays by year';
+
+	/// en: 'Previous year'
+	String get previous => 'Previous year';
+
+	/// en: 'Next year'
+	String get next => 'Next year';
+
+	/// en: 'No holidays this year'
+	String get emptyTitle => 'No holidays this year';
+
+	/// en: 'Nothing is set for this year.'
+	String get emptyMessage => 'Nothing is set for this year.';
+
+	/// en: 'View by year'
+	String get openTooltip => 'View by year';
+
+	/// en: 'Loading holidays'
+	String get loadingLabel => 'Loading holidays';
+}
+
+// Path: hr.publicHolidays.chips
+class Translations$hr$publicHolidays$chips$en {
+	Translations$hr$publicHolidays$chips$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Type: {value}'
+	String recurring({required Object value}) => 'Type: ${value}';
+
+	/// en: 'From {date}'
+	String dateFrom({required Object date}) => 'From ${date}';
+
+	/// en: 'Until {date}'
+	String dateTo({required Object date}) => 'Until ${date}';
+}
+
+// Path: hr.publicHolidays.filter
+class Translations$hr$publicHolidays$filter$en {
+	Translations$hr$publicHolidays$filter$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Type'
+	String get recurring => 'Type';
+
+	/// en: 'Recurring every year'
+	String get recurringOption => 'Recurring every year';
+
+	/// en: 'One-off'
+	String get oneOffOption => 'One-off';
+
+	/// en: 'From'
+	String get dateFrom => 'From';
+
+	/// en: 'Until'
+	String get dateTo => 'Until';
+
+	/// en: 'Filter public holidays'
+	String get title => 'Filter public holidays';
+}
+
+// Path: hr.publicHolidays.details
+class Translations$hr$publicHolidays$details$en {
+	Translations$hr$publicHolidays$details$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Name'
+	String get name => 'Name';
+
+	/// en: 'Date'
+	String get date => 'Date';
+
+	/// en: 'Type'
+	String get type => 'Type';
+
+	/// en: 'Holiday'
+	String get sectionHoliday => 'Holiday';
+
+	/// en: 'Public holiday'
+	String get title => 'Public holiday';
+
+	/// en: 'Loading public holiday'
+	String get loadingLabel => 'Loading public holiday';
+}
+
+// Path: hr.departments.status
+class Translations$hr$departments$status$en {
+	Translations$hr$departments$status$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Active'
+	String get active => 'Active';
+
+	/// en: 'Inactive'
+	String get inactive => 'Inactive';
+}
+
+// Path: hr.departments.details
+class Translations$hr$departments$details$en {
+	Translations$hr$departments$details$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Manager'
+	String get manager => 'Manager';
+
+	/// en: 'Status'
+	String get status => 'Status';
+
+	/// en: 'Created'
+	String get created => 'Created';
+
+	/// en: 'Last updated'
+	String get updated => 'Last updated';
+
+	/// en: 'Department'
+	String get title => 'Department';
+}
+
+// Path: hr.jobPositions.status
+class Translations$hr$jobPositions$status$en {
+	Translations$hr$jobPositions$status$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Active'
+	String get active => 'Active';
+
+	/// en: 'Inactive'
+	String get inactive => 'Inactive';
+}
+
+// Path: hr.jobPositions.details
+class Translations$hr$jobPositions$details$en {
+	Translations$hr$jobPositions$details$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Expected employees'
+	String get expected => 'Expected employees';
+
+	/// en: 'Status'
+	String get status => 'Status';
+
+	/// en: 'Created'
+	String get created => 'Created';
+
+	/// en: 'Last updated'
+	String get updated => 'Last updated';
+
+	/// en: 'Job position'
+	String get title => 'Job position';
+}
+
+// Path: hr.recruitmentJobs.status
+class Translations$hr$recruitmentJobs$status$en {
+	Translations$hr$recruitmentJobs$status$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Draft'
+	String get draft => 'Draft';
+
+	/// en: 'Open'
+	String get open => 'Open';
+
+	/// en: 'Closed'
+	String get closed => 'Closed';
+
+	/// en: 'Cancelled'
+	String get cancelled => 'Cancelled';
+
+	/// en: 'Unknown'
+	String get unknown => 'Unknown';
+}
+
+// Path: hr.recruitmentJobs.details
+class Translations$hr$recruitmentJobs$details$en {
+	Translations$hr$recruitmentJobs$details$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Position'
+	String get position => 'Position';
+
+	/// en: 'Openings'
+	String get openings => 'Openings';
+
+	/// en: 'Recruiter'
+	String get recruiter => 'Recruiter';
+
+	/// en: 'Applicants'
+	String get applicants => 'Applicants';
+
+	/// en: 'Opened'
+	String get opened => 'Opened';
+
+	/// en: 'Closed'
+	String get closed => 'Closed';
+
+	/// en: 'Description'
+	String get description => 'Description';
+
+	/// en: 'Created'
+	String get created => 'Created';
+
+	/// en: 'Job opening'
+	String get title => 'Job opening';
+}
+
+// Path: hr.applicants.chips
+class Translations$hr$applicants$chips$en {
+	Translations$hr$applicants$chips$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Job: {name}'
+	String jobChip({required Object name}) => 'Job: ${name}';
+
+	/// en: 'Interview from {date}'
+	String interviewFrom({required Object date}) => 'Interview from ${date}';
+
+	/// en: 'Interview until {date}'
+	String interviewTo({required Object date}) => 'Interview until ${date}';
+}
+
+// Path: hr.applicants.cv
+class Translations$hr$applicants$cv$en {
+	Translations$hr$applicants$cv$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Download CV'
+	String get download => 'Download CV';
+
+	/// en: 'Cancel'
+	String get cancel => 'Cancel';
+
+	/// en: 'Open CV'
+	String get open => 'Open CV';
+
+	/// en: 'Share CV'
+	String get share => 'Share CV';
+
+	/// en: 'CV saved'
+	String get saved => 'CV saved';
+
+	/// en: 'No app can open this file.'
+	String get noApp => 'No app can open this file.';
+
+	/// en: 'The file was not found.'
+	String get notFound => 'The file was not found.';
+
+	/// en: 'Permission denied.'
+	String get permission => 'Permission denied.';
+
+	/// en: 'Couldn't open the file.'
+	String get openFailed => 'Couldn\'t open the file.';
+
+	/// en: 'Couldn't share the file.'
+	String get shareFailed => 'Couldn\'t share the file.';
+
+	/// en: 'No CV attached'
+	String get none => 'No CV attached';
+}
+
+// Path: hr.applicants.stage
+class Translations$hr$applicants$stage$en {
+	Translations$hr$applicants$stage$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'New'
+	String get newApplicant => 'New';
+
+	/// en: 'Screening'
+	String get screening => 'Screening';
+
+	/// en: 'Interview'
+	String get interview => 'Interview';
+
+	/// en: 'Offer'
+	String get offer => 'Offer';
+
+	/// en: 'Hired'
+	String get hired => 'Hired';
+
+	/// en: 'Refused'
+	String get refused => 'Refused';
+
+	/// en: 'Unknown'
+	String get unknown => 'Unknown';
+}
+
+// Path: hr.applicants.filter
+class Translations$hr$applicants$filter$en {
+	Translations$hr$applicants$filter$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Interview from'
+	String get interviewFrom => 'Interview from';
+
+	/// en: 'Interview until'
+	String get interviewTo => 'Interview until';
+
+	/// en: 'Filter applicants'
+	String get title => 'Filter applicants';
+}
+
+// Path: hr.applicants.details
+class Translations$hr$applicants$details$en {
+	Translations$hr$applicants$details$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Email'
+	String get email => 'Email';
+
+	/// en: 'Phone'
+	String get phone => 'Phone';
+
+	/// en: 'Interview'
+	String get interview => 'Interview';
+
+	/// en: 'Hired as employee'
+	String get hired => 'Hired as employee';
+
+	/// en: 'Notes'
+	String get notes => 'Notes';
+
+	/// en: 'Applied'
+	String get applied => 'Applied';
+
+	/// en: 'Applicant'
+	String get title => 'Applicant';
+}
+
+// Path: hr.appraisals.status
+class Translations$hr$appraisals$status$en {
+	Translations$hr$appraisals$status$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Draft'
+	String get draft => 'Draft';
+
+	/// en: 'In progress'
+	String get inProgress => 'In progress';
+
+	/// en: 'Done'
+	String get done => 'Done';
+
+	/// en: 'Cancelled'
+	String get cancelled => 'Cancelled';
+
+	/// en: 'Unknown'
+	String get unknown => 'Unknown';
+}
+
+// Path: hr.appraisals.chips
+class Translations$hr$appraisals$chips$en {
+	Translations$hr$appraisals$chips$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Rating: {value}'
+	String rating({required Object value}) => 'Rating: ${value}';
+}
+
+// Path: hr.appraisals.filter
+class Translations$hr$appraisals$filter$en {
+	Translations$hr$appraisals$filter$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Rating'
+	String get rating => 'Rating';
+
+	/// en: '(one) {{n} star} (other) {{n} stars}'
+	String ratingOption({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} star',
+		other: '${n} stars',
+	);
+
+	/// en: 'Filter appraisals'
+	String get title => 'Filter appraisals';
+}
+
+// Path: hr.appraisals.details
+class Translations$hr$appraisals$details$en {
+	Translations$hr$appraisals$details$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Period'
+	String get period => 'Period';
+
+	/// en: 'Status'
+	String get status => 'Status';
+
+	/// en: 'Rating'
+	String get rating => 'Rating';
+
+	/// en: 'Reviewer'
+	String get reviewer => 'Reviewer';
+
+	/// en: 'Appraisal'
+	String get sectionAppraisal => 'Appraisal';
+
+	/// en: 'Goals'
+	String get goals => 'Goals';
+
+	/// en: 'Employee feedback'
+	String get employeeFeedback => 'Employee feedback';
+
+	/// en: 'Manager feedback'
+	String get managerFeedback => 'Manager feedback';
+
+	/// en: 'Feedback'
+	String get sectionFeedback => 'Feedback';
+
+	/// en: 'Employee'
+	String get employee => 'Employee';
+
+	/// en: 'Created'
+	String get created => 'Created';
+
+	/// en: 'Record'
+	String get sectionRecord => 'Record';
+
+	/// en: 'Appraisal'
+	String get title => 'Appraisal';
+
+	/// en: 'Loading appraisal'
+	String get loadingLabel => 'Loading appraisal';
+}
+
+// Path: hr.payrolls.status
+class Translations$hr$payrolls$status$en {
+	Translations$hr$payrolls$status$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Draft'
+	String get draft => 'Draft';
+
+	/// en: 'Approved'
+	String get approved => 'Approved';
+
+	/// en: 'Paid'
+	String get paid => 'Paid';
+
+	/// en: 'Cancelled'
+	String get cancelled => 'Cancelled';
+
+	/// en: 'Unknown'
+	String get unknown => 'Unknown';
+}
+
+// Path: hr.payrolls.details
+class Translations$hr$payrolls$details$en {
+	Translations$hr$payrolls$details$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Period'
+	String get period => 'Period';
+
+	/// en: 'Status'
+	String get status => 'Status';
+
+	/// en: 'Payment'
+	String get payment => 'Payment';
+
+	/// en: 'Payroll'
+	String get sectionPayroll => 'Payroll';
+
+	/// en: 'Base salary'
+	String get baseSalary => 'Base salary';
+
+	/// en: 'Allowances'
+	String get allowances => 'Allowances';
+
+	/// en: 'Deductions'
+	String get deductions => 'Deductions';
+
+	/// en: 'Net pay'
+	String get netPay => 'Net pay';
+
+	/// en: 'Amounts'
+	String get sectionAmounts => 'Amounts';
+
+	/// en: 'Employee'
+	String get employee => 'Employee';
+
+	/// en: 'Created'
+	String get created => 'Created';
+
+	/// en: 'Record'
+	String get sectionRecord => 'Record';
+
+	/// en: 'Payroll'
+	String get title => 'Payroll';
+
+	/// en: 'Loading payroll'
+	String get loadingLabel => 'Loading payroll';
+}
+
+// Path: hr.leave.scope
+class Translations$hr$leave$scope$en {
+	Translations$hr$leave$scope$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'All'
+	String get all => 'All';
+
+	/// en: 'Mine'
+	String get mine => 'Mine';
+
+	/// en: 'To review'
+	String get review => 'To review';
+}
+
+// Path: hr.leave.balances
+class Translations$hr$leave$balances$en {
+	Translations$hr$leave$balances$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Leave balances'
+	String get title => 'Leave balances';
+
+	/// en: 'Leave balances'
+	String get openTooltip => 'Leave balances';
+
+	/// en: 'No balances'
+	String get emptyTitle => 'No balances';
+
+	/// en: 'Leave types with a balance will show up here.'
+	String get emptyMessage => 'Leave types with a balance will show up here.';
+
+	/// en: 'Loading balances'
+	String get loadingLabel => 'Loading balances';
+
+	/// en: 'No limit'
+	String get noLimit => 'No limit';
+
+	/// en: 'Allocated'
+	String get allocated => 'Allocated';
+
+	/// en: 'Used'
+	String get used => 'Used';
+
+	/// en: 'Pending'
+	String get pending => 'Pending';
+
+	/// en: 'Remaining'
+	String get remaining => 'Remaining';
+
+	/// en: 'Valid {from} – {to}'
+	String validity({required Object from, required Object to}) => 'Valid ${from} – ${to}';
+
+	/// en: 'days'
+	String get unitDays => 'days';
+
+	/// en: 'hours'
+	String get unitHours => 'hours';
+
+	/// en: '{value} {unit}'
+	String amount({required Object value, required Object unit}) => '${value} ${unit}';
+}
+
+// Path: hr.leave.form
+class Translations$hr$leave$form$en {
+	Translations$hr$leave$form$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'New leave request'
+	String get title => 'New leave request';
+
+	/// en: 'New request'
+	String get newRequest => 'New request';
+
+	/// en: 'Leave type'
+	String get type => 'Leave type';
+
+	/// en: 'From'
+	String get from => 'From';
+
+	/// en: 'From'
+	String get fromLabel => 'From';
+
+	/// en: 'To'
+	String get toLabel => 'To';
+
+	/// en: 'Hours requested'
+	String get hours => 'Hours requested';
+
+	/// en: 'e.g. 2'
+	String get hoursHint => 'e.g. 2';
+
+	/// en: 'Enter the number of hours.'
+	String get hoursInvalid => 'Enter the number of hours.';
+
+	/// en: 'Comment (optional)'
+	String get comment => 'Comment (optional)';
+
+	/// en: 'Save as draft'
+	String get saveDraft => 'Save as draft';
+
+	/// en: 'Submit request'
+	String get submit => 'Submit request';
+
+	/// en: 'Couldn't load leave types.'
+	String get typesError => 'Couldn\'t load leave types.';
+
+	/// en: 'No leave types are available.'
+	String get noTypes => 'No leave types are available.';
+
+	/// en: 'Request saved'
+	String get created => 'Request saved';
+
+	/// en: 'Request submitted'
+	String get submitted => 'Request submitted';
+}
+
+// Path: hr.leave.preview
+class Translations$hr$leave$preview$en {
+	Translations$hr$leave$preview$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'What this request counts'
+	String get title => 'What this request counts';
+
+	/// en: 'Counted'
+	String get counted => 'Counted';
+
+	/// en: 'Weekend days'
+	String get weekends => 'Weekend days';
+
+	/// en: 'Public holidays'
+	String get holidays => 'Public holidays';
+
+	/// en: 'Requested'
+	String get requested => 'Requested';
+
+	/// en: 'Balance left'
+	String get balance => 'Balance left';
+
+	/// en: 'You have enough balance.'
+	String get enough => 'You have enough balance.';
+
+	/// en: 'Not enough balance for this request.'
+	String get notEnough => 'Not enough balance for this request.';
+
+	/// en: 'These dates overlap another request.'
+	String get overlaps => 'These dates overlap another request.';
+
+	/// en: 'Couldn't preview this request.'
+	String get error => 'Couldn\'t preview this request.';
+
+	/// en: 'Pick a type and both dates to see how this request counts.'
+	String get pick => 'Pick a type and both dates to see how this request counts.';
+}
+
+// Path: hr.leave.actions
+class Translations$hr$leave$actions$en {
+	Translations$hr$leave$actions$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Submit'
+	String get submit => 'Submit';
+
+	/// en: 'Approve'
+	String get approve => 'Approve';
+
+	/// en: 'Refuse'
+	String get refuse => 'Refuse';
+
+	/// en: 'Cancel request'
+	String get cancel => 'Cancel request';
+
+	/// en: 'Delete'
+	String get delete => 'Delete';
+
+	/// en: 'Submit this request?'
+	String get submitTitle => 'Submit this request?';
+
+	/// en: 'It will be sent to the approver.'
+	String get submitMessage => 'It will be sent to the approver.';
+
+	/// en: 'Approve this request?'
+	String get approveTitle => 'Approve this request?';
+
+	/// en: 'Refuse this request?'
+	String get refuseTitle => 'Refuse this request?';
+
+	/// en: 'Cancel this request?'
+	String get cancelTitle => 'Cancel this request?';
+
+	/// en: 'The request will be cancelled.'
+	String get cancelMessage => 'The request will be cancelled.';
+
+	/// en: 'Delete this draft?'
+	String get deleteTitle => 'Delete this draft?';
+
+	/// en: 'This draft will be removed for good.'
+	String get deleteMessage => 'This draft will be removed for good.';
+
+	/// en: 'Comment (optional)'
+	String get commentLabel => 'Comment (optional)';
+
+	/// en: 'Keep it'
+	String get back => 'Keep it';
+
+	/// en: 'Request submitted'
+	String get doneSubmit => 'Request submitted';
+
+	/// en: 'Request approved'
+	String get doneApprove => 'Request approved';
+
+	/// en: 'Request refused'
+	String get doneRefuse => 'Request refused';
+
+	/// en: 'Request cancelled'
+	String get doneCancel => 'Request cancelled';
+
+	/// en: 'Draft deleted'
+	String get doneDelete => 'Draft deleted';
+}
+
+// Path: hr.leave.status
+class Translations$hr$leave$status$en {
+	Translations$hr$leave$status$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Draft'
+	String get draft => 'Draft';
+
+	/// en: 'Submitted'
+	String get submitted => 'Submitted';
+
+	/// en: 'Approved'
+	String get approved => 'Approved';
+
+	/// en: 'Refused'
+	String get refused => 'Refused';
+
+	/// en: 'Cancelled'
+	String get cancelled => 'Cancelled';
+
+	/// en: 'Unknown'
+	String get unknown => 'Unknown';
+}
+
+// Path: hr.leave.chips
+class Translations$hr$leave$chips$en {
+	Translations$hr$leave$chips$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'From {date}'
+	String dateFrom({required Object date}) => 'From ${date}';
+
+	/// en: 'Until {date}'
+	String dateTo({required Object date}) => 'Until ${date}';
+}
+
+// Path: hr.leave.filter
+class Translations$hr$leave$filter$en {
+	Translations$hr$leave$filter$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'From'
+	String get dateFrom => 'From';
+
+	/// en: 'Until'
+	String get dateTo => 'Until';
+
+	/// en: 'Filter leave requests'
+	String get title => 'Filter leave requests';
+}
+
+// Path: hr.leave.details
+class Translations$hr$leave$details$en {
+	Translations$hr$leave$details$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Leave type'
+	String get type => 'Leave type';
+
+	/// en: 'Period'
+	String get period => 'Period';
+
+	/// en: 'Amount'
+	String get amount => 'Amount';
+
+	/// en: 'Status'
+	String get status => 'Status';
+
+	/// en: 'Request'
+	String get sectionRequest => 'Request';
+
+	/// en: 'Approver'
+	String get approver => 'Approver';
+
+	/// en: 'Employee comment'
+	String get employeeComment => 'Employee comment';
+
+	/// en: 'Reviewer comment'
+	String get reviewerComment => 'Reviewer comment';
+
+	/// en: 'Review'
+	String get sectionReview => 'Review';
+
+	/// en: 'Employee'
+	String get employee => 'Employee';
+
+	/// en: 'Created'
+	String get created => 'Created';
+
+	/// en: 'Last updated'
+	String get updated => 'Last updated';
+
+	/// en: 'Record'
+	String get sectionRecord => 'Record';
+
+	/// en: 'Leave request'
+	String get title => 'Leave request';
+
+	/// en: 'Loading leave request'
+	String get loadingLabel => 'Loading leave request';
 }
 
 // Path: crm.crmOpportunities.detail.tabs
@@ -4031,6 +5567,24 @@ extension on Translations {
 			'hr.hub.documents.description' => 'IDs, certificates and files, ready to download',
 			'hr.hub.history.title' => 'Career history',
 			'hr.hub.history.description' => 'Promotions, transfers and other changes',
+			'hr.hub.workSchedules.title' => 'Work schedules',
+			'hr.hub.workSchedules.description' => 'Weekly working hours and daily shifts',
+			'hr.hub.publicHolidays.title' => 'Public holidays',
+			'hr.hub.publicHolidays.description' => 'Official days off, one-off and yearly',
+			'hr.hub.departments.title' => 'Departments',
+			'hr.hub.departments.description' => 'Company structure and department managers',
+			'hr.hub.jobPositions.title' => 'Job positions',
+			'hr.hub.jobPositions.description' => 'Roles and how many people each needs',
+			'hr.hub.recruitmentJobs.title' => 'Recruitment jobs',
+			'hr.hub.recruitmentJobs.description' => 'Open positions you are hiring for',
+			'hr.hub.applicants.title' => 'Applicants',
+			'hr.hub.applicants.description' => 'Candidates and where they are in hiring',
+			'hr.hub.appraisals.title' => 'Appraisals',
+			'hr.hub.appraisals.description' => 'Performance reviews and ratings',
+			'hr.hub.payrolls.title' => 'Payrolls',
+			'hr.hub.payrolls.description' => 'Monthly pay records and their status',
+			'hr.hub.leave.title' => 'Leave requests',
+			'hr.hub.leave.description' => 'Time-off requests, balances and approvals',
 			'hr.employees.title' => 'Employees',
 			'hr.employees.searchLabel' => ({required Object field}) => 'Search by ${field}',
 			'hr.employees.searchBy' => 'Search by',
@@ -4147,6 +5701,8 @@ extension on Translations {
 			'hr.employeeSkills.level.expert' => 'Expert',
 			'hr.employeeSkills.level.unknown' => 'Unknown',
 			'hr.employeeSkills.chips.level' => ({required Object value}) => 'Level: ${value}',
+			_ => null,
+		} ?? switch (path) {
 			'hr.employeeSkills.chips.years' => ({required Object years}) => 'Experience: ${years} years',
 			'hr.employeeSkills.chips.skill' => ({required Object name}) => 'Skill: ${name}',
 			'hr.contracts.title' => 'Contracts',
@@ -4165,8 +5721,6 @@ extension on Translations {
 			'hr.contracts.filter.endFrom' => 'Ends from',
 			'hr.contracts.filter.endTo' => 'Ends until',
 			'hr.contracts.type.permanent' => 'Permanent',
-			_ => null,
-		} ?? switch (path) {
 			'hr.contracts.type.fixedTerm' => 'Fixed term',
 			'hr.contracts.type.temporary' => 'Temporary',
 			'hr.contracts.type.intern' => 'Intern',
@@ -4300,8 +5854,6 @@ extension on Translations {
 			'hr.shell.time.subtitle' => 'Attendance, leave and working schedules',
 			'hr.shell.talent.title' => 'Talent & payroll',
 			'hr.shell.talent.subtitle' => 'Recruitment, appraisals and payroll',
-			'hr.shell.talent.soonTitle' => 'Coming in the next update',
-			'hr.shell.talent.soonMessage' => 'Recruitment, appraisals and payroll screens are on their way. Their figures already show on the dashboard.',
 			'hr.dashboard.title' => 'HR overview',
 			'hr.dashboard.subtitle' => 'Headcount, attendance, payroll and hiring at a glance',
 			'hr.dashboard.retry' => 'Try again',
@@ -4309,16 +5861,13 @@ extension on Translations {
 			'hr.dashboard.refreshFailedNotice' => 'Couldn\'t refresh the dashboard. Showing the last figures.',
 			'hr.dashboard.empty.title' => 'Nothing to show yet',
 			'hr.dashboard.empty.message' => 'Figures appear here once employees, attendance and payroll are recorded.',
-			'hr.dashboard.filters.sheetTitle' => 'Dashboard filters',
+			'hr.dashboard.filters.title' => 'Overview filters',
+			'hr.dashboard.filters.period' => 'Period',
 			'hr.dashboard.filters.months6' => '6 months',
 			'hr.dashboard.filters.months12' => '12 months',
 			'hr.dashboard.filters.branch' => 'Branch',
-			'hr.dashboard.filters.date' => 'Date',
-			'hr.dashboard.filters.days' => 'Days in the attendance trend',
-			'hr.dashboard.filters.currency' => 'Currency',
-			'hr.dashboard.filters.currencyHint' => '3-letter code, e.g. EGP',
-			'hr.dashboard.filters.currencyInvalid' => 'Use a 3-letter currency code.',
-			'hr.dashboard.filters.daysOption' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} day', other: '${n} days', ), 
+			'hr.dashboard.filters.allBranches' => 'All branches',
+			'hr.dashboard.filters.summary' => ({required Object period, required Object branch}) => '${period} · ${branch}',
 			'hr.dashboard.common.empty' => 'No data for this period.',
 			'hr.dashboard.common.total' => 'Total',
 			'hr.dashboard.common.unknown' => 'Not set',
@@ -4403,6 +5952,314 @@ extension on Translations {
 			'hr.dashboard.pipeline.openJobs' => 'Open jobs',
 			'hr.dashboard.pipeline.openPositions' => 'Open positions',
 			'hr.dashboard.pipeline.candidates' => 'Candidates',
+			'hr.workSchedules.hoursPerWeek' => ({required Object value}) => '${value} h / week',
+			'hr.workSchedules.employeesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '1 employee', other: '${n} employees', ), 
+			'hr.workSchedules.contractsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '1 contract', other: '${n} contracts', ), 
+			'hr.workSchedules.noBreak' => 'No break',
+			'hr.workSchedules.breakMinutes' => ({required Object n}) => '${n} min break',
+			'hr.workSchedules.timeRange' => ({required Object start, required Object end}) => '${start} – ${end}',
+			'hr.workSchedules.details.sectionDays' => 'Working days',
+			'hr.workSchedules.details.noDays' => 'No working days are set.',
+			'hr.workSchedules.details.name' => 'Name',
+			'hr.workSchedules.details.timezone' => 'Timezone',
+			'hr.workSchedules.details.hours' => 'Hours per week',
+			'hr.workSchedules.details.status' => 'Status',
+			'hr.workSchedules.details.sectionSchedule' => 'Schedule',
+			'hr.workSchedules.details.employees' => 'Employees',
+			'hr.workSchedules.details.contracts' => 'Contracts',
+			'hr.workSchedules.details.sectionUsage' => 'In use by',
+			'hr.workSchedules.details.title' => 'Work schedule',
+			'hr.workSchedules.details.loadingLabel' => 'Loading work schedule',
+			'hr.workSchedules.days.saturday' => 'Saturday',
+			'hr.workSchedules.days.sunday' => 'Sunday',
+			'hr.workSchedules.days.monday' => 'Monday',
+			'hr.workSchedules.days.tuesday' => 'Tuesday',
+			'hr.workSchedules.days.wednesday' => 'Wednesday',
+			'hr.workSchedules.days.thursday' => 'Thursday',
+			'hr.workSchedules.days.friday' => 'Friday',
+			'hr.workSchedules.days.unknown' => 'Unknown',
+			'hr.workSchedules.status.active' => 'Active',
+			'hr.workSchedules.status.inactive' => 'Inactive',
+			'hr.workSchedules.quickActive' => 'Active',
+			'hr.workSchedules.quickInactive' => 'Inactive',
+			'hr.workSchedules.title' => 'Work schedules',
+			'hr.workSchedules.summary' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '1 work schedule', other: '${n} work schedules', ), 
+			'hr.workSchedules.emptyTitle' => 'No work schedules yet',
+			'hr.workSchedules.emptyMessage' => 'Working schedules will show up here.',
+			'hr.workSchedules.searchLabel' => 'Search work schedules',
+			'hr.publicHolidays.type.recurring' => 'Recurring',
+			'hr.publicHolidays.type.oneOff' => 'One-off',
+			'hr.publicHolidays.sameDate' => 'Same date',
+			'hr.publicHolidays.yearView.title' => 'Holidays by year',
+			'hr.publicHolidays.yearView.previous' => 'Previous year',
+			'hr.publicHolidays.yearView.next' => 'Next year',
+			'hr.publicHolidays.yearView.emptyTitle' => 'No holidays this year',
+			'hr.publicHolidays.yearView.emptyMessage' => 'Nothing is set for this year.',
+			'hr.publicHolidays.yearView.openTooltip' => 'View by year',
+			'hr.publicHolidays.yearView.loadingLabel' => 'Loading holidays',
+			'hr.publicHolidays.chips.recurring' => ({required Object value}) => 'Type: ${value}',
+			'hr.publicHolidays.chips.dateFrom' => ({required Object date}) => 'From ${date}',
+			'hr.publicHolidays.chips.dateTo' => ({required Object date}) => 'Until ${date}',
+			'hr.publicHolidays.filter.recurring' => 'Type',
+			'hr.publicHolidays.filter.recurringOption' => 'Recurring every year',
+			'hr.publicHolidays.filter.oneOffOption' => 'One-off',
+			'hr.publicHolidays.filter.dateFrom' => 'From',
+			'hr.publicHolidays.filter.dateTo' => 'Until',
+			'hr.publicHolidays.filter.title' => 'Filter public holidays',
+			'hr.publicHolidays.details.name' => 'Name',
+			'hr.publicHolidays.details.date' => 'Date',
+			'hr.publicHolidays.details.type' => 'Type',
+			'hr.publicHolidays.details.sectionHoliday' => 'Holiday',
+			'hr.publicHolidays.details.title' => 'Public holiday',
+			'hr.publicHolidays.details.loadingLabel' => 'Loading public holiday',
+			'hr.publicHolidays.title' => 'Public holidays',
+			'hr.publicHolidays.summary' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '1 public holiday', other: '${n} public holidays', ), 
+			'hr.publicHolidays.emptyTitle' => 'No public holidays yet',
+			'hr.publicHolidays.emptyMessage' => 'Public holidays will show up here.',
+			'hr.publicHolidays.searchLabel' => 'Search public holidays',
+			'hr.departments.status.active' => 'Active',
+			'hr.departments.status.inactive' => 'Inactive',
+			'hr.departments.details.manager' => 'Manager',
+			'hr.departments.details.status' => 'Status',
+			'hr.departments.details.created' => 'Created',
+			'hr.departments.details.updated' => 'Last updated',
+			'hr.departments.details.title' => 'Department',
+			'hr.departments.quickActive' => 'Active',
+			'hr.departments.quickInactive' => 'Inactive',
+			'hr.departments.title' => 'Departments',
+			'hr.departments.summary' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '1 department', other: '${n} departments', ), 
+			'hr.departments.emptyTitle' => 'No departments yet',
+			'hr.departments.emptyMessage' => 'Departments will show up here.',
+			'hr.jobPositions.expectedCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '1 expected', other: '${n} expected', ), 
+			'hr.jobPositions.status.active' => 'Active',
+			'hr.jobPositions.status.inactive' => 'Inactive',
+			'hr.jobPositions.details.expected' => 'Expected employees',
+			'hr.jobPositions.details.status' => 'Status',
+			'hr.jobPositions.details.created' => 'Created',
+			'hr.jobPositions.details.updated' => 'Last updated',
+			'hr.jobPositions.details.title' => 'Job position',
+			'hr.jobPositions.quickActive' => 'Active',
+			'hr.jobPositions.quickInactive' => 'Inactive',
+			'hr.jobPositions.title' => 'Job positions',
+			'hr.jobPositions.summary' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '1 job position', other: '${n} job positions', ), 
+			'hr.jobPositions.emptyTitle' => 'No job positions yet',
+			'hr.jobPositions.emptyMessage' => 'Job positions will show up here.',
+			'hr.recruitmentJobs.openingsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '1 opening', other: '${n} openings', ), 
+			'hr.recruitmentJobs.applicantsCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '1 applicant', other: '${n} applicants', ), 
+			'hr.recruitmentJobs.viewApplicants' => 'View applicants',
+			'hr.recruitmentJobs.status.draft' => 'Draft',
+			'hr.recruitmentJobs.status.open' => 'Open',
+			'hr.recruitmentJobs.status.closed' => 'Closed',
+			'hr.recruitmentJobs.status.cancelled' => 'Cancelled',
+			'hr.recruitmentJobs.status.unknown' => 'Unknown',
+			'hr.recruitmentJobs.details.position' => 'Position',
+			'hr.recruitmentJobs.details.openings' => 'Openings',
+			'hr.recruitmentJobs.details.recruiter' => 'Recruiter',
+			'hr.recruitmentJobs.details.applicants' => 'Applicants',
+			'hr.recruitmentJobs.details.opened' => 'Opened',
+			'hr.recruitmentJobs.details.closed' => 'Closed',
+			'hr.recruitmentJobs.details.description' => 'Description',
+			'hr.recruitmentJobs.details.created' => 'Created',
+			'hr.recruitmentJobs.details.title' => 'Job opening',
+			'hr.recruitmentJobs.title' => 'Recruitment jobs',
+			'hr.recruitmentJobs.summary' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '1 recruitment job', other: '${n} recruitment jobs', ), 
+			'hr.recruitmentJobs.emptyTitle' => 'No job openings yet',
+			'hr.recruitmentJobs.emptyMessage' => 'Job openings will show up here.',
+			'hr.recruitmentJobs.searchLabel' => 'Search recruitment jobs',
+			'hr.applicants.noInterview' => 'No interview yet',
+			'hr.applicants.interviewOn' => ({required Object date}) => 'Interview on ${date}',
+			'hr.applicants.chips.jobChip' => ({required Object name}) => 'Job: ${name}',
+			'hr.applicants.chips.interviewFrom' => ({required Object date}) => 'Interview from ${date}',
+			'hr.applicants.chips.interviewTo' => ({required Object date}) => 'Interview until ${date}',
+			'hr.applicants.cv.download' => 'Download CV',
+			'hr.applicants.cv.cancel' => 'Cancel',
+			'hr.applicants.cv.open' => 'Open CV',
+			'hr.applicants.cv.share' => 'Share CV',
+			'hr.applicants.cv.saved' => 'CV saved',
+			'hr.applicants.cv.noApp' => 'No app can open this file.',
+			'hr.applicants.cv.notFound' => 'The file was not found.',
+			'hr.applicants.cv.permission' => 'Permission denied.',
+			'hr.applicants.cv.openFailed' => 'Couldn\'t open the file.',
+			'hr.applicants.cv.shareFailed' => 'Couldn\'t share the file.',
+			'hr.applicants.cv.none' => 'No CV attached',
+			'hr.applicants.stage.newApplicant' => 'New',
+			'hr.applicants.stage.screening' => 'Screening',
+			'hr.applicants.stage.interview' => 'Interview',
+			'hr.applicants.stage.offer' => 'Offer',
+			'hr.applicants.stage.hired' => 'Hired',
+			'hr.applicants.stage.refused' => 'Refused',
+			'hr.applicants.stage.unknown' => 'Unknown',
+			'hr.applicants.filter.interviewFrom' => 'Interview from',
+			'hr.applicants.filter.interviewTo' => 'Interview until',
+			'hr.applicants.filter.title' => 'Filter applicants',
+			'hr.applicants.details.email' => 'Email',
+			'hr.applicants.details.phone' => 'Phone',
+			'hr.applicants.details.interview' => 'Interview',
+			'hr.applicants.details.hired' => 'Hired as employee',
+			'hr.applicants.details.notes' => 'Notes',
+			'hr.applicants.details.applied' => 'Applied',
+			'hr.applicants.details.title' => 'Applicant',
+			'hr.applicants.title' => 'Applicants',
+			'hr.applicants.summary' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '1 applicant', other: '${n} applicants', ), 
+			'hr.applicants.emptyTitle' => 'No applicants yet',
+			'hr.applicants.emptyMessage' => 'Applicants will show up here.',
+			'hr.applicants.searchLabel' => 'Search applicants',
+			'hr.appraisals.notRated' => 'Not rated',
+			'hr.appraisals.ratingValue' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} star', other: '${n} stars', ), 
+			'hr.appraisals.period' => ({required Object start, required Object end}) => '${start} – ${end}',
+			'hr.appraisals.status.draft' => 'Draft',
+			'hr.appraisals.status.inProgress' => 'In progress',
+			'hr.appraisals.status.done' => 'Done',
+			'hr.appraisals.status.cancelled' => 'Cancelled',
+			'hr.appraisals.status.unknown' => 'Unknown',
+			'hr.appraisals.chips.rating' => ({required Object value}) => 'Rating: ${value}',
+			'hr.appraisals.filter.rating' => 'Rating',
+			'hr.appraisals.filter.ratingOption' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} star', other: '${n} stars', ), 
+			'hr.appraisals.filter.title' => 'Filter appraisals',
+			'hr.appraisals.details.period' => 'Period',
+			'hr.appraisals.details.status' => 'Status',
+			'hr.appraisals.details.rating' => 'Rating',
+			'hr.appraisals.details.reviewer' => 'Reviewer',
+			'hr.appraisals.details.sectionAppraisal' => 'Appraisal',
+			'hr.appraisals.details.goals' => 'Goals',
+			'hr.appraisals.details.employeeFeedback' => 'Employee feedback',
+			'hr.appraisals.details.managerFeedback' => 'Manager feedback',
+			'hr.appraisals.details.sectionFeedback' => 'Feedback',
+			'hr.appraisals.details.employee' => 'Employee',
+			'hr.appraisals.details.created' => 'Created',
+			'hr.appraisals.details.sectionRecord' => 'Record',
+			'hr.appraisals.details.title' => 'Appraisal',
+			'hr.appraisals.details.loadingLabel' => 'Loading appraisal',
+			'hr.appraisals.title' => 'Appraisals',
+			'hr.appraisals.summary' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '1 appraisal', other: '${n} appraisals', ), 
+			'hr.appraisals.emptyTitle' => 'No appraisals yet',
+			'hr.appraisals.emptyMessage' => 'Performance appraisals will show up here.',
+			'hr.payrolls.period' => ({required Object start, required Object end}) => '${start} – ${end}',
+			'hr.payrolls.notPaidYet' => 'Not paid yet',
+			'hr.payrolls.paidOn' => ({required Object date}) => 'Paid on ${date}',
+			'hr.payrolls.status.draft' => 'Draft',
+			'hr.payrolls.status.approved' => 'Approved',
+			'hr.payrolls.status.paid' => 'Paid',
+			'hr.payrolls.status.cancelled' => 'Cancelled',
+			'hr.payrolls.status.unknown' => 'Unknown',
+			'hr.payrolls.details.period' => 'Period',
+			'hr.payrolls.details.status' => 'Status',
+			'hr.payrolls.details.payment' => 'Payment',
+			'hr.payrolls.details.sectionPayroll' => 'Payroll',
+			'hr.payrolls.details.baseSalary' => 'Base salary',
+			'hr.payrolls.details.allowances' => 'Allowances',
+			'hr.payrolls.details.deductions' => 'Deductions',
+			'hr.payrolls.details.netPay' => 'Net pay',
+			'hr.payrolls.details.sectionAmounts' => 'Amounts',
+			'hr.payrolls.details.employee' => 'Employee',
+			'hr.payrolls.details.created' => 'Created',
+			'hr.payrolls.details.sectionRecord' => 'Record',
+			'hr.payrolls.details.title' => 'Payroll',
+			'hr.payrolls.details.loadingLabel' => 'Loading payroll',
+			'hr.payrolls.title' => 'Payrolls',
+			'hr.payrolls.summary' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '1 payroll', other: '${n} payrolls', ), 
+			'hr.payrolls.emptyTitle' => 'No payrolls yet',
+			'hr.payrolls.emptyMessage' => 'Payroll records will show up here.',
+			'hr.leave.period' => ({required Object start, required Object end}) => '${start} – ${end}',
+			'hr.leave.daysCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '1 day', other: '${n} days', ), 
+			'hr.leave.hoursCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '1 hour', other: '${n} hours', ), 
+			'hr.leave.scope.all' => 'All',
+			'hr.leave.scope.mine' => 'Mine',
+			'hr.leave.scope.review' => 'To review',
+			'hr.leave.balances.title' => 'Leave balances',
+			'hr.leave.balances.openTooltip' => 'Leave balances',
+			'hr.leave.balances.emptyTitle' => 'No balances',
+			'hr.leave.balances.emptyMessage' => 'Leave types with a balance will show up here.',
+			'hr.leave.balances.loadingLabel' => 'Loading balances',
+			'hr.leave.balances.noLimit' => 'No limit',
+			'hr.leave.balances.allocated' => 'Allocated',
+			'hr.leave.balances.used' => 'Used',
+			'hr.leave.balances.pending' => 'Pending',
+			'hr.leave.balances.remaining' => 'Remaining',
+			'hr.leave.balances.validity' => ({required Object from, required Object to}) => 'Valid ${from} – ${to}',
+			'hr.leave.balances.unitDays' => 'days',
+			'hr.leave.balances.unitHours' => 'hours',
+			'hr.leave.balances.amount' => ({required Object value, required Object unit}) => '${value} ${unit}',
+			'hr.leave.form.title' => 'New leave request',
+			'hr.leave.form.newRequest' => 'New request',
+			'hr.leave.form.type' => 'Leave type',
+			'hr.leave.form.from' => 'From',
+			'hr.leave.form.fromLabel' => 'From',
+			'hr.leave.form.toLabel' => 'To',
+			'hr.leave.form.hours' => 'Hours requested',
+			'hr.leave.form.hoursHint' => 'e.g. 2',
+			'hr.leave.form.hoursInvalid' => 'Enter the number of hours.',
+			'hr.leave.form.comment' => 'Comment (optional)',
+			'hr.leave.form.saveDraft' => 'Save as draft',
+			'hr.leave.form.submit' => 'Submit request',
+			'hr.leave.form.typesError' => 'Couldn\'t load leave types.',
+			'hr.leave.form.noTypes' => 'No leave types are available.',
+			'hr.leave.form.created' => 'Request saved',
+			'hr.leave.form.submitted' => 'Request submitted',
+			'hr.leave.preview.title' => 'What this request counts',
+			'hr.leave.preview.counted' => 'Counted',
+			'hr.leave.preview.weekends' => 'Weekend days',
+			'hr.leave.preview.holidays' => 'Public holidays',
+			'hr.leave.preview.requested' => 'Requested',
+			'hr.leave.preview.balance' => 'Balance left',
+			'hr.leave.preview.enough' => 'You have enough balance.',
+			'hr.leave.preview.notEnough' => 'Not enough balance for this request.',
+			'hr.leave.preview.overlaps' => 'These dates overlap another request.',
+			'hr.leave.preview.error' => 'Couldn\'t preview this request.',
+			'hr.leave.preview.pick' => 'Pick a type and both dates to see how this request counts.',
+			'hr.leave.actions.submit' => 'Submit',
+			'hr.leave.actions.approve' => 'Approve',
+			'hr.leave.actions.refuse' => 'Refuse',
+			'hr.leave.actions.cancel' => 'Cancel request',
+			'hr.leave.actions.delete' => 'Delete',
+			'hr.leave.actions.submitTitle' => 'Submit this request?',
+			'hr.leave.actions.submitMessage' => 'It will be sent to the approver.',
+			'hr.leave.actions.approveTitle' => 'Approve this request?',
+			_ => null,
+		} ?? switch (path) {
+			'hr.leave.actions.refuseTitle' => 'Refuse this request?',
+			'hr.leave.actions.cancelTitle' => 'Cancel this request?',
+			'hr.leave.actions.cancelMessage' => 'The request will be cancelled.',
+			'hr.leave.actions.deleteTitle' => 'Delete this draft?',
+			'hr.leave.actions.deleteMessage' => 'This draft will be removed for good.',
+			'hr.leave.actions.commentLabel' => 'Comment (optional)',
+			'hr.leave.actions.back' => 'Keep it',
+			'hr.leave.actions.doneSubmit' => 'Request submitted',
+			'hr.leave.actions.doneApprove' => 'Request approved',
+			'hr.leave.actions.doneRefuse' => 'Request refused',
+			'hr.leave.actions.doneCancel' => 'Request cancelled',
+			'hr.leave.actions.doneDelete' => 'Draft deleted',
+			'hr.leave.status.draft' => 'Draft',
+			'hr.leave.status.submitted' => 'Submitted',
+			'hr.leave.status.approved' => 'Approved',
+			'hr.leave.status.refused' => 'Refused',
+			'hr.leave.status.cancelled' => 'Cancelled',
+			'hr.leave.status.unknown' => 'Unknown',
+			'hr.leave.chips.dateFrom' => ({required Object date}) => 'From ${date}',
+			'hr.leave.chips.dateTo' => ({required Object date}) => 'Until ${date}',
+			'hr.leave.filter.dateFrom' => 'From',
+			'hr.leave.filter.dateTo' => 'Until',
+			'hr.leave.filter.title' => 'Filter leave requests',
+			'hr.leave.details.type' => 'Leave type',
+			'hr.leave.details.period' => 'Period',
+			'hr.leave.details.amount' => 'Amount',
+			'hr.leave.details.status' => 'Status',
+			'hr.leave.details.sectionRequest' => 'Request',
+			'hr.leave.details.approver' => 'Approver',
+			'hr.leave.details.employeeComment' => 'Employee comment',
+			'hr.leave.details.reviewerComment' => 'Reviewer comment',
+			'hr.leave.details.sectionReview' => 'Review',
+			'hr.leave.details.employee' => 'Employee',
+			'hr.leave.details.created' => 'Created',
+			'hr.leave.details.updated' => 'Last updated',
+			'hr.leave.details.sectionRecord' => 'Record',
+			'hr.leave.details.title' => 'Leave request',
+			'hr.leave.details.loadingLabel' => 'Loading leave request',
+			'hr.leave.title' => 'Leave requests',
+			'hr.leave.summary' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '1 leave request', other: '${n} leave requests', ), 
+			'hr.leave.emptyTitle' => 'No leave requests yet',
+			'hr.leave.emptyMessage' => 'Leave requests will show up here.',
+			'hr.leave.searchLabel' => 'Search leave requests',
 			_ => null,
 		};
 	}

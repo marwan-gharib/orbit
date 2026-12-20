@@ -49,4 +49,55 @@ abstract final class RoutePaths {
   static const String hrHistory = '/hr/history';
 
   static const String hrHistoryDetails = '/hr/history/:id';
+
+  /// Work schedules list.
+  static const String hrWorkSchedules = '/hr/work-schedules';
+
+  /// One work schedule.
+  static const String hrWorkScheduleDetails = '/hr/work-schedules/:id';
+
+  /// Public holidays list.
+  static const String hrPublicHolidays = '/hr/public-holidays';
+
+  /// One public holiday.
+  static const String hrPublicHolidayDetails = '/hr/public-holidays/:id';
+
+  /// Public holidays of one year (`year` query parameter).
+  static const String hrPublicHolidaysYear = '/hr/public-holidays-year';
+
+  /// Leave requests list.
+  static const String hrLeave = '/hr/leave';
+
+  /// One leave request, with its actions.
+  static const String hrLeaveDetails = '/hr/leave/:id';
+
+  /// New leave request form.
+  static const String hrLeaveNew = '/hr/leave-new';
+
+  /// Leave balances of the signed-in employee.
+  static const String hrLeaveBalances = '/hr/leave-balances';
+
+  /// Departments list.
+  static const String hrDepartments = '/hr/departments';
+
+  /// Job positions list.
+  static const String hrJobPositions = '/hr/job-positions';
+
+  /// Recruitment jobs list.
+  static const String hrRecruitmentJobs = '/hr/recruitment-jobs';
+
+  /// Applicants list.
+  static const String hrApplicants = '/hr/applicants';
+
+  /// Appraisals list.
+  static const String hrAppraisals = '/hr/appraisals';
+
+  /// One appraisal.
+  static const String hrAppraisalDetails = '/hr/appraisals/:id';
+
+  /// Payrolls list.
+  static const String hrPayrolls = '/hr/payrolls';
+
+  /// One payroll.
+  static const String hrPayrollDetails = '/hr/payrolls/:id';
 }

@@ -35,15 +35,31 @@ NEW / CHANGED
 
 9. HR module is now a tabbed screen: Dashboard, People, Time, Talent & pay, with a floating bar that hides while you scroll down.
    Try: Open HR from Home, switch tabs by tapping and by swiping, scroll down and up.
-   Expect: The bar slides away on scroll down and back on scroll up; each tab keeps its scroll position; the Talent & pay tab says it is coming soon.
+   Expect: The bar slides away on scroll down and back on scroll up; each tab keeps its scroll position.
 
 10. HR Dashboard: figures for headcount, attendance, hires and exits, workforce mix, departments, payroll and hiring.
-   Try: Open the Dashboard tab, switch the chips on each card (donut, bars, line, list, funnel, rings, table), pick 6 or 12 months, open Filters and set branch, date, days or currency, pull down to refresh.
+   Try: Open the Dashboard tab, switch the chips on each card (donut, bars, line, list, funnel, rings, table), pick 6 or 12 months, pick a branch at the top, pull down to refresh.
    Expect: A loading skeleton shaped like the cards, then figures that count up; charts change smoothly when you switch views; a failed refresh keeps the old figures with a dismissible notice.
 
 11. HR Dashboard "Needs attention": counters that open the matching list.
-   Try: Tap Documents expiring or Contracts ending.
-   Expect: The documents or contracts list opens; counters without a screen yet do nothing.
+   Try: Tap Documents expiring, Contracts ending, Appraisals in progress or Payroll drafts.
+   Expect: The matching list opens (appraisals and payrolls start on in-progress and draft); Registration requests does nothing.
+
+12. New HR screens: Departments, Job positions, Work schedules, Public holidays, Recruitment jobs, Applicants, Appraisals, Payrolls.
+   Try: Open each from the People, Time and Talent & pay tabs; search, use the chips and Filters, scroll to load more pages, tap a card.
+   Expect: A loading skeleton shaped like the cards; details open in a screen or a bottom sheet; if a later page fails to load, the items stay and an error with Retry appears under them.
+
+13. Leave: requests, balances and the new request form.
+   Try: Open Leave, switch All / Mine / To review, open a request and submit, approve, refuse, cancel or delete it; tap the wallet icon for balances; tap New request, pick a type and dates and watch the preview.
+   Expect: The list reloads after an action with a confirmation message; the preview shows counted days and warnings; a failed action shows the server's message.
+
+14. Applicants: CV download.
+   Try: Open an applicant with a CV and tap Download CV.
+   Expect: Progress with a Cancel button, then the file opens in another app; a message appears if nothing can open it.
+
+15. Public holidays by year.
+   Try: Open Public holidays and tap the calendar icon, then use the arrows.
+   Expect: The holidays of that year; recurring ones show their date in that year.
 
 FIXED
 1. CRM Module entry: Home screen now shows a "CRM" button to enter the CRM module.

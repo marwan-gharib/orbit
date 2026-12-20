@@ -21,7 +21,8 @@ class PendingSignupSession extends ChangeNotifier {
 
   /// Starts (or replaces) the pending session for [email].
   void start(String email, {bool registeredWithGoogle = false}) {
-    if (_email == email && _registeredWithGoogle == registeredWithGoogle) return;
+    if (_email == email && _registeredWithGoogle == registeredWithGoogle)
+      return;
     _email = email;
     _registeredWithGoogle = registeredWithGoogle;
     notifyListeners();
