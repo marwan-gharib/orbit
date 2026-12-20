@@ -1,12 +1,12 @@
-import 'package:flutter/widgets.dart';
-
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:orbit/core/animations/animations.dart';
 import 'package:orbit/core/di/injection_container.dart';
 import 'package:orbit/core/paging/paged_list_event.dart';
 import 'package:orbit/core/router/hr_route_locations.dart';
+import 'package:orbit/core/router/hr_route_support.dart';
+import 'package:orbit/core/router/hr_talent_routes.dart';
+import 'package:orbit/core/router/hr_time_routes.dart';
 import 'package:orbit/core/router/route_names.dart';
 import 'package:orbit/core/router/route_paths.dart';
 import 'package:orbit/features/hr_attendance/presentation/cubits/attendance_list/attendance_list_cubit.dart';
@@ -51,7 +51,9 @@ import 'package:orbit/features/hr_skills/presentation/screens/skill_list_screen.
 /// first filter of the screen it opens.
 abstract final class HrRoutes {
   static final List<RouteBase> routes = [
-    _route(
+    ...HrTimeRoutes.routes,
+    ...HrTalentRoutes.routes,
+    HrRouteSupport.route(
       RoutePaths.hr,
       RouteNames.hr,
       (_) => HrShell(
@@ -61,7 +63,7 @@ abstract final class HrRoutes {
         ),
       ),
     ),
-    _route(
+    HrRouteSupport.route(
       RoutePaths.hrEmployees,
       RouteNames.hrEmployees,
       (_) => BlocProvider(
@@ -69,15 +71,19 @@ abstract final class HrRoutes {
         child: const EmployeeListScreen(),
       ),
     ),
-    _route(RoutePaths.hrEmployeeDetails, RouteNames.hrEmployeeDetails, (state) {
-      final id = _pathId(state);
-      if (id == null) return const HrInvalidRouteScreen();
-      return BlocProvider(
-        create: (_) => getIt<EmployeeDetailsCubit>()..load(id),
-        child: EmployeeDetailsScreen(employeeId: id),
-      );
-    }),
-    _route(
+    HrRouteSupport.route(
+      RoutePaths.hrEmployeeDetails,
+      RouteNames.hrEmployeeDetails,
+      (state) {
+        final id = HrRouteSupport.pathId(state);
+        if (id == null) return const HrInvalidRouteScreen();
+        return BlocProvider(
+          create: (_) => getIt<EmployeeDetailsCubit>()..load(id),
+          child: EmployeeDetailsScreen(employeeId: id),
+        );
+      },
+    ),
+    HrRouteSupport.route(
       RoutePaths.hrSkillCategories,
       RouteNames.hrSkillCategories,
       (_) => BlocProvider(
@@ -87,9 +93,11 @@ abstract final class HrRoutes {
         child: const SkillCategoryListScreen(),
       ),
     ),
-    _route(RoutePaths.hrSkills, RouteNames.hrSkills, (state) {
+    HrRouteSupport.route(RoutePaths.hrSkills, RouteNames.hrSkills, (state) {
       final query = state.uri.queryParameters;
-      final categoryId = _intOf(query[HrRouteLocations.categoryIdParam]);
+      final categoryId = HrRouteSupport.intOf(
+        query[HrRouteLocations.categoryIdParam],
+      );
       return BlocProvider(
         create: (_) => getIt<SkillListBloc>()
           ..add(
@@ -103,25 +111,33 @@ abstract final class HrRoutes {
         ),
       );
     }),
-    _route(RoutePaths.hrEmployeeSkills, RouteNames.hrEmployeeSkills, (state) {
-      final query = state.uri.queryParameters;
-      final scope = _EmployeeScope.of(state);
-      return BlocProvider(
-        create: (_) => getIt<EmployeeSkillListCubit>()
-          ..load(
-            EmployeeSkillsFilter(
-              employeeId: scope.id,
-              skillId: _intOf(query[HrRouteLocations.skillIdParam]),
+    HrRouteSupport.route(
+      RoutePaths.hrEmployeeSkills,
+      RouteNames.hrEmployeeSkills,
+      (state) {
+        final query = state.uri.queryParameters;
+        final scope = HrEmployeeScope.of(state);
+        return BlocProvider(
+          create: (_) => getIt<EmployeeSkillListCubit>()
+            ..load(
+              EmployeeSkillsFilter(
+                employeeId: scope.id,
+                skillId: HrRouteSupport.intOf(
+                  query[HrRouteLocations.skillIdParam],
+                ),
+              ),
             ),
+          child: EmployeeSkillListScreen(
+            employeeName: scope.name,
+            skillName: query[HrRouteLocations.skillNameParam],
           ),
-        child: EmployeeSkillListScreen(
-          employeeName: scope.name,
-          skillName: query[HrRouteLocations.skillNameParam],
-        ),
-      );
-    }),
-    _route(RoutePaths.hrAttendance, RouteNames.hrAttendance, (state) {
-      final scope = _EmployeeScope.of(state);
+        );
+      },
+    ),
+    HrRouteSupport.route(RoutePaths.hrAttendance, RouteNames.hrAttendance, (
+      state,
+    ) {
+      final scope = HrEmployeeScope.of(state);
       return BlocProvider(
         create: (_) =>
             getIt<AttendanceListCubit>()
@@ -132,8 +148,10 @@ abstract final class HrRoutes {
         ),
       );
     }),
-    _route(RoutePaths.hrContracts, RouteNames.hrContracts, (state) {
-      final scope = _EmployeeScope.of(state);
+    HrRouteSupport.route(RoutePaths.hrContracts, RouteNames.hrContracts, (
+      state,
+    ) {
+      final scope = HrEmployeeScope.of(state);
       return BlocProvider(
         create: (_) => getIt<ContractListBloc>()
           ..add(
@@ -144,16 +162,22 @@ abstract final class HrRoutes {
         child: ContractListScreen(employeeName: scope.name),
       );
     }),
-    _route(RoutePaths.hrContractDetails, RouteNames.hrContractDetails, (state) {
-      final id = _pathId(state);
-      if (id == null) return const HrInvalidRouteScreen();
-      return BlocProvider(
-        create: (_) => getIt<ContractDetailsCubit>()..load(id),
-        child: ContractDetailsScreen(contractId: id),
-      );
-    }),
-    _route(RoutePaths.hrDocuments, RouteNames.hrDocuments, (state) {
-      final scope = _EmployeeScope.of(state);
+    HrRouteSupport.route(
+      RoutePaths.hrContractDetails,
+      RouteNames.hrContractDetails,
+      (state) {
+        final id = HrRouteSupport.pathId(state);
+        if (id == null) return const HrInvalidRouteScreen();
+        return BlocProvider(
+          create: (_) => getIt<ContractDetailsCubit>()..load(id),
+          child: ContractDetailsScreen(contractId: id),
+        );
+      },
+    ),
+    HrRouteSupport.route(RoutePaths.hrDocuments, RouteNames.hrDocuments, (
+      state,
+    ) {
+      final scope = HrEmployeeScope.of(state);
       return MultiBlocProvider(
         providers: [
           BlocProvider(
@@ -169,19 +193,25 @@ abstract final class HrRoutes {
         child: DocumentListScreen(employeeName: scope.name),
       );
     }),
-    _route(RoutePaths.hrDocumentDetails, RouteNames.hrDocumentDetails, (state) {
-      final id = _pathId(state);
-      if (id == null) return const HrInvalidRouteScreen();
-      return MultiBlocProvider(
-        providers: [
-          BlocProvider(create: (_) => getIt<DocumentDetailsCubit>()..load(id)),
-          BlocProvider(create: (_) => getIt<DocumentDownloadCubit>()),
-        ],
-        child: DocumentDetailsScreen(documentId: id),
-      );
-    }),
-    _route(RoutePaths.hrHistory, RouteNames.hrHistory, (state) {
-      final scope = _EmployeeScope.of(state);
+    HrRouteSupport.route(
+      RoutePaths.hrDocumentDetails,
+      RouteNames.hrDocumentDetails,
+      (state) {
+        final id = HrRouteSupport.pathId(state);
+        if (id == null) return const HrInvalidRouteScreen();
+        return MultiBlocProvider(
+          providers: [
+            BlocProvider(
+              create: (_) => getIt<DocumentDetailsCubit>()..load(id),
+            ),
+            BlocProvider(create: (_) => getIt<DocumentDownloadCubit>()),
+          ],
+          child: DocumentDetailsScreen(documentId: id),
+        );
+      },
+    ),
+    HrRouteSupport.route(RoutePaths.hrHistory, RouteNames.hrHistory, (state) {
+      final scope = HrEmployeeScope.of(state);
       return BlocProvider(
         create: (_) => getIt<EmployeeHistoryListBloc>()
           ..add(
@@ -192,46 +222,17 @@ abstract final class HrRoutes {
         child: HistoryListScreen(employeeName: scope.name),
       );
     }),
-    _route(RoutePaths.hrHistoryDetails, RouteNames.hrHistoryDetails, (state) {
-      final id = _pathId(state);
-      if (id == null) return const HrInvalidRouteScreen();
-      return BlocProvider(
-        create: (_) => getIt<HistoryEntryDetailsCubit>()..load(id),
-        child: HistoryDetailsScreen(historyId: id),
-      );
-    }),
+    HrRouteSupport.route(
+      RoutePaths.hrHistoryDetails,
+      RouteNames.hrHistoryDetails,
+      (state) {
+        final id = HrRouteSupport.pathId(state);
+        if (id == null) return const HrInvalidRouteScreen();
+        return BlocProvider(
+          create: (_) => getIt<HistoryEntryDetailsCubit>()..load(id),
+          child: HistoryDetailsScreen(historyId: id),
+        );
+      },
+    ),
   ];
-
-  static RouteBase _route(
-    String path,
-    String name,
-    Widget Function(GoRouterState state) builder,
-  ) => AppRoute.create(
-    path: path,
-    name: name,
-    transition: AppPageTransition.sharedAxisHorizontal,
-    builder: (_, state) => builder(state),
-  );
-
-  static int? _intOf(String? value) => int.tryParse(value ?? '');
-
-  static int? _pathId(GoRouterState state) =>
-      _intOf(state.pathParameters[HrRouteLocations.idParam]);
-}
-
-/// The employee a link scoped a list to: the id filters, the name only
-/// labels the filter chip.
-final class _EmployeeScope {
-  const _EmployeeScope(this.id, this.name);
-
-  factory _EmployeeScope.of(GoRouterState state) {
-    final query = state.uri.queryParameters;
-    return _EmployeeScope(
-      HrRoutes._intOf(query[HrRouteLocations.employeeIdParam]),
-      query[HrRouteLocations.employeeNameParam],
-    );
-  }
-
-  final int? id;
-  final String? name;
 }
